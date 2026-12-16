@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://tt0w2v28jpbf"]
+
+[ext_resource type="Script" path="res://Script/AudioManager.gd" id="1"]
+[ext_resource type="AudioStream" path="res://Assets/Interface/menu_theme.wav" id="2"]
+[ext_resource type="AudioStream" path="res://Assets/brackeys_platformer_assets/brackeys_platformer_assets/music/time_for_adventure.mp3" id="3"]
+
+[node name="AudioManager" type="Node"]
+script = ExtResource("1")
+menu_music = ExtResource("2")
+game_music = ExtResource("3")

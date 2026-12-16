@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cdlvpum1lg1j"]
+
+[ext_resource type="Script" uid="uid://bbmkwipw4yy3j" path="res://Script/WaveManager.gd" id="1_4ji1e"]
+
+[node name="WaveManager" type="Node2D" unique_id=286842925]
+script = ExtResource("1_4ji1e")

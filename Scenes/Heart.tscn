@@ -1,0 +1,37 @@
+[gd_scene format=4 uid="uid://7236d5mvhrpv"]
+
+[ext_resource type="Script" path="res://Script/Heart.gd" id="mdk_heart"]
+[ext_resource type="AudioStream" path="res://Assets/brackeys_platformer_assets/brackeys_platformer_assets/sounds/power_up.wav" id="mdk_heal"]
+[ext_resource type="Texture2D" uid="uid://53i3rmbani2n" path="res://Assets/fourSeasonsPlatformer_ [tileset, version 2.0]/fourSeasonsPlatformer_ [tileset, version 2.0]/objects_/items_.png" id="1_eqnwt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eqnwt"]
+atlas = ExtResource("1_eqnwt")
+region = Rect2(32, 32, 16, 16)
+filter_clip = true
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ty7mm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eqnwt")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mh3mx"]
+radius = 5.0990195
+
+[node name="Heart" type="Area2D" unique_id=1611886889]
+script = ExtResource("mdk_heart")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=689166584]
+sprite_frames = SubResource("SpriteFrames_ty7mm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=101598939]
+shape = SubResource("CircleShape2D_mh3mx")
+
+[node name="HeartSound" type="AudioStreamPlayer2D" parent="." unique_id=377229133]
+bus = &"SFX"
+stream = ExtResource("mdk_heal")

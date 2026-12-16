@@ -1,0 +1,828 @@
+[gd_scene format=4 uid="uid://b7v6cmd7bktsf"]
+
+[ext_resource type="PackedScene" path="res://Scenes/GreenSlime.tscn" id="wm_GreenSlime"]
+[ext_resource type="PackedScene" path="res://Scenes/PinkSlime.tscn" id="wm_PinkSlime"]
+[ext_resource type="PackedScene" path="res://Scenes/Bee.tscn" id="wm_Bee"]
+[ext_resource type="PackedScene" path="res://Scenes/Coin.tscn" id="wm_Coin"]
+[ext_resource type="PackedScene" path="res://Scenes/Heart.tscn" id="wm_Heart"]
+[ext_resource type="Script" path="res://Script/HUD.gd" id="mdk_HUD"]
+[ext_resource type="Script" path="res://Script/PauseMenu.gd" id="mdk_Pause"]
+[ext_resource type="Texture2D" uid="uid://dfu3mjbvppn7e" path="res://Assets/fourSeasonsPlatformer_ [tileset, version 2.0]/fourSeasonsPlatformer_ [tileset, version 2.0]/midground_/winter_.png" id="1_s486e"]
+[ext_resource type="PackedScene" uid="uid://bjwuo18iuo4au" path="res://Scenes/Player.tscn" id="2_7yn8b"]
+[ext_resource type="Texture2D" uid="uid://c7nokwsqrsphh" path="res://Assets/fourSeasonsPlatformer_ [tileset, version 2.0]/fourSeasonsPlatformer_ [tileset, version 2.0]/background_/sky_.png" id="2_r08cw"]
+[ext_resource type="Texture2D" uid="uid://bwnwyi6eblw2p" path="res://Assets/fourSeasonsPlatformer_ [tileset, version 2.0]/fourSeasonsPlatformer_ [tileset, version 2.0]/objects_/staticObjects_.png" id="3_5t7yc"]
+[ext_resource type="Texture2D" uid="uid://b0obbolw4dl10" path="res://Assets/fourSeasonsPlatformer_ [tileset, version 2.0]/fourSeasonsPlatformer_ [tileset, version 2.0]/objects_/beehives_.png" id="4_ngcqm"]
+[ext_resource type="Script" uid="uid://dd1fk70x825i6" path="res://Script/KillZone.gd" id="4_qumfl"]
+[ext_resource type="Script" uid="uid://bbmkwipw4yy3j" path="res://Script/WaveManager.gd" id="7_5t7yc"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7yn8b"]
+texture = ExtResource("1_s486e")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+5:0/0 = 0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+6:0/0 = 0
+6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+7:0/0 = 0
+7:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+8:0/0 = 0
+8:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+9:0/0 = 0
+9:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+10:0/0 = 0
+10:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+11:0/0 = 0
+11:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+12:0/0 = 0
+13:0/0 = 0
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.99095726, -8, 0.99095726)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.99095726, -8, 0.99095726)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.99095726, -8, 0.99095726)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.99095726, -8, 0.99095726)
+4:1/0 = 0
+4:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.99095726, -8, 0.99095726)
+5:1/0 = 0
+5:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.99095726, -8, 0.99095726)
+6:1/0 = 0
+6:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.99095726, -8, 0.99095726)
+7:1/0 = 0
+7:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.99095726, -8, 0.99095726)
+8:1/0 = 0
+8:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.99095726, -8, 0.99095726)
+9:1/0 = 0
+9:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.99095726, -8, 0.99095726)
+10:1/0 = 0
+10:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.99095726, -8, 0.99095726)
+11:1/0 = 0
+11:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.99095726, -8, 0.99095726)
+12:1/0 = 0
+13:1/0 = 0
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:2/0 = 0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:2/0 = 0
+4:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:2/0 = 0
+5:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:2/0 = 0
+6:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:2/0 = 0
+7:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:2/0 = 0
+8:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:2/0 = 0
+9:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+10:2/0 = 0
+10:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+11:2/0 = 0
+11:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+12:2/0 = 0
+13:2/0 = 0
+0:3/0 = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:3/0 = 0
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:3/0 = 0
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:3/0 = 0
+3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:3/0 = 0
+4:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:3/0 = 0
+5:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:3/0 = 0
+6:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:3/0 = 0
+7:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:3/0 = 0
+8:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:3/0 = 0
+9:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+10:3/0 = 0
+10:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+11:3/0 = 0
+11:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+12:3/0 = 0
+13:3/0 = 0
+0:4/0 = 0
+0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:4/0 = 0
+1:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:4/0 = 0
+2:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:4/0 = 0
+3:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:4/0 = 0
+4:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:4/0 = 0
+5:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:4/0 = 0
+6:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:4/0 = 0
+7:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:4/0 = 0
+8:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:4/0 = 0
+9:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+10:4/0 = 0
+10:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+11:4/0 = 0
+11:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+12:4/0 = 0
+13:4/0 = 0
+0:5/0 = 0
+0:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+1:5/0 = 0
+1:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+2:5/0 = 0
+2:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+3:5/0 = 0
+3:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+4:5/0 = 0
+4:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+5:5/0 = 0
+5:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+6:5/0 = 0
+6:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+7:5/0 = 0
+7:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+8:5/0 = 0
+8:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+9:5/0 = 0
+9:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+10:5/0 = 0
+10:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+11:5/0 = 0
+11:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+12:5/0 = 0
+13:5/0 = 0
+0:6/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+6:6/0 = 0
+7:6/0 = 0
+8:6/0 = 0
+9:6/0 = 0
+10:6/0 = 0
+11:6/0 = 0
+12:6/0 = 0
+13:6/0 = 0
+0:7/0 = 0
+0:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:7/0 = 0
+1:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:7/0 = 0
+2:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:7/0 = 0
+3:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:7/0 = 0
+4:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:7/0 = 0
+5:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:7/0 = 0
+6:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:7/0 = 0
+7:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:7/0 = 0
+8:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:7/0 = 0
+9:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+10:7/0 = 0
+10:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+11:7/0 = 0
+11:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+12:7/0 = 0
+13:7/0 = 0
+0:8/0 = 0
+0:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:8/0 = 0
+1:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:8/0 = 0
+2:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:8/0 = 0
+3:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:8/0 = 0
+4:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:8/0 = 0
+5:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:8/0 = 0
+6:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:8/0 = 0
+7:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:8/0 = 0
+8:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:8/0 = 0
+9:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+10:8/0 = 0
+10:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+11:8/0 = 0
+11:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+12:8/0 = 0
+13:8/0 = 0
+0:9/0 = 0
+0:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:9/0 = 0
+1:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:9/0 = 0
+2:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:9/0 = 0
+3:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:9/0 = 0
+4:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:9/0 = 0
+5:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:9/0 = 0
+6:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:9/0 = 0
+7:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:9/0 = 0
+8:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:9/0 = 0
+9:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+10:9/0 = 0
+10:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+11:9/0 = 0
+11:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+12:9/0 = 0
+13:9/0 = 0
+0:10/0 = 0
+0:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+1:10/0 = 0
+1:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+2:10/0 = 0
+2:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+3:10/0 = 0
+3:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+4:10/0 = 0
+4:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+5:10/0 = 0
+5:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+6:10/0 = 0
+6:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+7:10/0 = 0
+7:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+8:10/0 = 0
+8:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+9:10/0 = 0
+9:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+10:10/0 = 0
+10:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+11:10/0 = 0
+11:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+12:10/0 = 0
+13:10/0 = 0
+0:11/0 = 0
+1:11/0 = 0
+2:11/0 = 0
+2:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.99095726, -8, 1.0900526)
+3:11/0 = 0
+4:11/0 = 0
+5:11/0 = 0
+6:11/0 = 0
+7:11/0 = 0
+8:11/0 = 0
+9:11/0 = 0
+10:11/0 = 0
+11:11/0 = 0
+12:11/0 = 0
+13:11/0 = 0
+0:12/0 = 0
+0:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:12/0 = 0
+1:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:12/0 = 0
+2:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:12/0 = 0
+3:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:12/0 = 0
+4:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:12/0 = 0
+5:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:12/0 = 0
+6:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:12/0 = 0
+7:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:12/0 = 0
+8:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:12/0 = 0
+9:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+10:12/0 = 0
+10:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+11:12/0 = 0
+11:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+12:12/0 = 0
+13:12/0 = 0
+0:13/0 = 0
+0:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:13/0 = 0
+1:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:13/0 = 0
+2:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:13/0 = 0
+3:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:13/0 = 0
+4:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:13/0 = 0
+5:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:13/0 = 0
+6:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:13/0 = 0
+7:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:13/0 = 0
+8:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:13/0 = 0
+9:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+10:13/0 = 0
+10:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+11:13/0 = 0
+11:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+12:13/0 = 0
+13:13/0 = 0
+0:14/0 = 0
+0:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:14/0 = 0
+1:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:14/0 = 0
+2:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:14/0 = 0
+3:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:14/0 = 0
+4:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:14/0 = 0
+5:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:14/0 = 0
+6:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:14/0 = 0
+7:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:14/0 = 0
+8:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:14/0 = 0
+9:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+10:14/0 = 0
+10:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+11:14/0 = 0
+11:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+12:14/0 = 0
+13:14/0 = 0
+0:15/0 = 0
+0:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+1:15/0 = 0
+1:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+2:15/0 = 0
+2:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+3:15/0 = 0
+3:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+4:15/0 = 0
+4:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+5:15/0 = 0
+5:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+6:15/0 = 0
+6:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+7:15/0 = 0
+7:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+8:15/0 = 0
+8:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+9:15/0 = 0
+9:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+10:15/0 = 0
+10:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+11:15/0 = 0
+11:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -0.99095726, -8, -0.99095726)
+0:16/0 = 0
+1:16/0 = 0
+2:16/0 = 0
+3:16/0 = 0
+4:16/0 = 0
+5:16/0 = 0
+6:16/0 = 0
+7:16/0 = 0
+8:16/0 = 0
+9:16/0 = 0
+10:16/0 = 0
+11:16/0 = 0
+0:17/0 = 0
+0:17/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:17/0 = 0
+1:17/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:17/0 = 0
+2:17/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:17/0 = 0
+3:17/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:17/0 = 0
+4:17/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:17/0 = 0
+5:17/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:17/0 = 0
+6:17/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:17/0 = 0
+7:17/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:17/0 = 0
+8:17/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:17/0 = 0
+9:17/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+10:17/0 = 0
+10:17/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+11:17/0 = 0
+11:17/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:18/0 = 0
+0:18/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:18/0 = 0
+1:18/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:18/0 = 0
+2:18/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:18/0 = 0
+3:18/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:18/0 = 0
+4:18/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:18/0 = 0
+5:18/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:18/0 = 0
+6:18/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:18/0 = 0
+7:18/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:18/0 = 0
+8:18/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:18/0 = 0
+9:18/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+10:18/0 = 0
+10:18/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+11:18/0 = 0
+11:18/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:19/0 = 0
+0:19/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:19/0 = 0
+1:19/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:19/0 = 0
+2:19/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:19/0 = 0
+3:19/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:19/0 = 0
+4:19/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:19/0 = 0
+5:19/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:19/0 = 0
+6:19/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:19/0 = 0
+7:19/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:19/0 = 0
+8:19/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:19/0 = 0
+9:19/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+10:19/0 = 0
+10:19/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+11:19/0 = 0
+11:19/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_ty7mm"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_7yn8b")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_00287"]
+texture = ExtResource("2_r08cw")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+0:6/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_mh3mx"]
+sources/0 = SubResource("TileSetAtlasSource_00287")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ws1hi"]
+texture = ExtResource("3_5t7yc")
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+8:1/0 = 0
+10:1/0 = 0
+12:1/0 = 0
+13:1/0 = 0
+14:1/0 = 0
+15:1/0 = 0
+16:1/0 = 0
+17:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+8:2/0 = 0
+9:2/0 = 0
+10:2/0 = 0
+11:2/0 = 0
+12:2/0 = 0
+13:2/0 = 0
+14:2/0 = 0
+15:2/0 = 0
+16:2/0 = 0
+17:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+8:3/0 = 0
+9:3/0 = 0
+10:3/0 = 0
+11:3/0 = 0
+12:3/0 = 0
+13:3/0 = 0
+14:3/0 = 0
+15:3/0 = 0
+16:3/0 = 0
+17:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+8:4/0 = 0
+9:4/0 = 0
+10:4/0 = 0
+11:4/0 = 0
+12:4/0 = 0
+13:4/0 = 0
+14:4/0 = 0
+15:4/0 = 0
+16:4/0 = 0
+17:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+6:5/0 = 0
+7:5/0 = 0
+8:5/0 = 0
+9:5/0 = 0
+10:5/0 = 0
+11:5/0 = 0
+12:5/0 = 0
+13:5/0 = 0
+14:5/0 = 0
+15:5/0 = 0
+16:5/0 = 0
+17:5/0 = 0
+0:6/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+6:6/0 = 0
+7:6/0 = 0
+8:6/0 = 0
+9:6/0 = 0
+10:6/0 = 0
+11:6/0 = 0
+12:6/0 = 0
+13:6/0 = 0
+14:6/0 = 0
+15:6/0 = 0
+16:6/0 = 0
+17:6/0 = 0
+0:7/0 = 0
+1:7/0 = 0
+2:7/0 = 0
+3:7/0 = 0
+4:7/0 = 0
+5:7/0 = 0
+6:7/0 = 0
+7:7/0 = 0
+8:7/0 = 0
+9:7/0 = 0
+10:7/0 = 0
+11:7/0 = 0
+12:7/0 = 0
+13:7/0 = 0
+14:7/0 = 0
+15:7/0 = 0
+16:7/0 = 0
+0:8/0 = 0
+1:8/0 = 0
+2:8/0 = 0
+4:8/0 = 0
+5:8/0 = 0
+6:8/0 = 0
+7:8/0 = 0
+8:8/0 = 0
+9:8/0 = 0
+10:8/0 = 0
+11:8/0 = 0
+12:8/0 = 0
+13:8/0 = 0
+14:8/0 = 0
+15:8/0 = 0
+16:8/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xicox"]
+texture = ExtResource("4_ngcqm")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_137d1"]
+sources/0 = SubResource("TileSetAtlasSource_ws1hi")
+sources/1 = SubResource("TileSetAtlasSource_xicox")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ty7mm"]
+size = Vector2(2081, 62)
+
+[node name="Map" type="Node2D" unique_id=1194395773]
+position = Vector2(-1, 18)
+
+[node name="MainLevel" type="TileMapLayer" parent="." unique_id=710632097]
+tile_map_data = PackedByteArray("AAD7/wAAAAAAAAMAAAD7/wEAAAAAAAQAAAD8/wAAAAABAAMAAAD8/wEAAAABAAQAAAD9/wAAAAAAAAMAAAD9/wEAAAAAAAQAAAD+/wAAAAABAAMAAAD+/wEAAAABAAQAAAD//wAAAAAAAAMAAAD//wEAAAAAAAQAAAAAAAAAAAABAAMAAAAAAAEAAAABAAQAAAABAAAAAAAAAAMAAAABAAEAAAAAAAQAAAACAAAAAAABAAMAAAACAAEAAAABAAQAAAADAAAAAAAAAAMAAAADAAEAAAAAAAQAAAAEAAAAAAABAAMAAAAEAAEAAAABAAQAAAAGAAAAAAAAAAMAAAAGAAEAAAAAAAQAAAAHAAAAAAABAAMAAAAHAAEAAAABAAQAAAAFAAAAAAACAAEAAAD6/wAAAAACAAAAAAD5/wEAAAACAAEAAAD4/wEAAAACAAAAAAD3/wIAAAACAAIAAAD2/wIAAAACAAIAAAD1/wIAAAACAAIAAAD0/wIAAAACAAIAAADz/wIAAAACAAIAAADx/wIAAAAAAAIAAADy/wIAAAABAAIAAADv/wIAAAAAAAIAAADw/wIAAAABAAIAAADt/wIAAAAAAAIAAADu/wIAAAABAAIAAADr/wIAAAAAAAIAAADs/wIAAAABAAIAAADp/wIAAAAAAAIAAADq/wIAAAABAAIAAADn/wIAAAAAAAIAAADo/wIAAAABAAIAAAAIAAAAAAACAAIAAAAJAAAAAAACAAIAAAAKAAAAAAACAAIAAAALAAAAAAACAAIAAAAMAAAAAAACAAIAAAANAAAAAAACAAIAAAAOAAAAAAACAAIAAAAPAAAAAAACAAIAAAAQAAAAAAACAAIAAAARAAAAAAACAAIAAAASAAAAAAACAAIAAAATAAAAAAACAAIAAAAUAAAAAAACAAIAAAAVAAAAAAACAAIAAAAWAAAAAAACAAIAAAAXAAAAAAACAAIAAAAYAAAAAAACAAIAAAAZAAAAAAACAAIAAADn////AAADAAcAAADo////AAAEAAcAAADq//3/AAADAAcAAADr//3/AAAEAAcAAADt//v/AAADAAcAAADu//v/AAAEAAcAAADw//n/AAADAAcAAADx//n/AAAEAAcAAADz//f/AAAGAAcAAADz//j/AAAGAAgAAADz//n/AAAGAAkAAAD0//f/AAAHAAcAAAD0//j/AAAHAAgAAAD0//n/AAAHAAkAAAD1//f/AAAIAAcAAAD1//j/AAAIAAgAAAD1//n/AAAIAAkAAAD2//f/AAAGAAcAAAD2//j/AAAGAAgAAAD2//n/AAAGAAkAAAD3//f/AAAHAAcAAAD3//j/AAAHAAgAAAD3//n/AAAHAAkAAAD4//f/AAAIAAcAAAD4//j/AAAIAAgAAAD4//n/AAAIAAkAAAD5//f/AAAGAAcAAAD5//j/AAAGAAgAAAD5//n/AAAGAAkAAAD6//f/AAAHAAcAAAD6//j/AAAHAAgAAAD6//n/AAAHAAkAAAD7//f/AAAIAAcAAAD7//j/AAAIAAgAAAD7//n/AAAIAAkAAAAAAPf/AAAGAAcAAAAAAPj/AAAGAAgAAAAAAPn/AAAGAAkAAAABAPf/AAAHAAcAAAABAPj/AAAHAAgAAAABAPn/AAAHAAkAAAACAPf/AAAIAAcAAAACAPj/AAAIAAgAAAACAPn/AAAIAAkAAAADAPf/AAAGAAcAAAADAPj/AAAGAAgAAAADAPn/AAAGAAkAAAAEAPf/AAAHAAcAAAAEAPj/AAAHAAgAAAAEAPn/AAAHAAkAAAAFAPf/AAAIAAcAAAAFAPj/AAAIAAgAAAAFAPn/AAAIAAkAAAAGAPf/AAAGAAcAAAAGAPj/AAAGAAgAAAAGAPn/AAAGAAkAAAAHAPf/AAAHAAcAAAAHAPj/AAAHAAgAAAAHAPn/AAAHAAkAAAAIAPf/AAAIAAcAAAAIAPj/AAAIAAgAAAAIAPn/AAAIAAkAAAAJAPf/AAAGAAcAAAAJAPj/AAAGAAgAAAAJAPn/AAAGAAkAAAAKAPf/AAAHAAcAAAAKAPj/AAAHAAgAAAAKAPn/AAAHAAkAAAALAPf/AAAIAAcAAAALAPj/AAAIAAgAAAALAPn/AAAIAAkAAAD2//3/AAAAAAcAAAD3//3/AAABAAcAAAD4//3/AAAAAAcAAAD5//3/AAABAAcAAAD6//3/AAAAAAcAAAD7//3/AAABAAcAAAAAAPz/AAAAAAcAAAABAPz/AAABAAcAAAACAPz/AAAAAAcAAAADAPz/AAABAAcAAAAEAPz/AAAAAAcAAAAFAPz/AAABAAcAAAAGAPz/AAAAAAcAAAAHAPz/AAABAAcAAAANAPn/AAADAAcAAAAOAPn/AAAEAAcAAAAQAPv/AAADAAcAAAARAPv/AAAEAAcAAAATAP3/AAADAAcAAAAUAP3/AAAEAAcAAAAVAP3/AAADAAcAAAAWAP3/AAAEAAcAAAALAP3/AAACAAcAAAA=")
+tile_set = SubResource("TileSet_ty7mm")
+
+[node name="Background" type="TileMapLayer" parent="MainLevel" unique_id=468560652]
+collision_enabled = false
+navigation_enabled = false
+z_index = -1
+tile_map_data = PackedByteArray("AADa//r/AAAAAAIAAADb//r/AAAAAAIAAADc//r/AAAAAAIAAADc//v/AAAAAAIAAADd//v/AAAAAAIAAADe//v/AAAAAAIAAADf//v/AAAAAAIAAADg//v/AAAAAAIAAADh//z/AAAAAAIAAADi//z/AAAAAAIAAADa//v/AAAAAAIAAADb//v/AAAAAAIAAADa//z/AAAAAAIAAADb//z/AAAAAAIAAADc//z/AAAAAAIAAADd//r/AAAAAAIAAADd//z/AAAAAAIAAADe//r/AAAAAAIAAADe//z/AAAAAAIAAADf//r/AAAAAAIAAADf//z/AAAAAAIAAADg//r/AAAAAAIAAADg//z/AAAAAAIAAADh//r/AAAAAAIAAADh//v/AAAAAAIAAADi//r/AAAAAAIAAADi//v/AAAAAAIAAADj//r/AAAAAAIAAADj//v/AAAAAAIAAADj//z/AAAAAAIAAADk//r/AAAAAAIAAADk//v/AAAAAAIAAADk//z/AAAAAAIAAADl//r/AAAAAAIAAADl//v/AAAAAAIAAADl//z/AAAAAAIAAADm//r/AAAAAAIAAADm//v/AAAAAAIAAADm//z/AAAAAAIAAADn//r/AAAAAAIAAADn//v/AAAAAAIAAADn//z/AAAAAAIAAADo//r/AAAAAAIAAADo//v/AAAAAAIAAADo//z/AAAAAAIAAADp//r/AAAAAAIAAADp//v/AAAAAAIAAADp//z/AAAAAAIAAADq//r/AAAAAAIAAADq//v/AAAAAAIAAADq//z/AAAAAAIAAADr//r/AAAAAAIAAADr//v/AAAAAAIAAADr//z/AAAAAAIAAADs//r/AAAAAAIAAADs//v/AAAAAAIAAADs//z/AAAAAAIAAADt//r/AAAAAAIAAADt//v/AAAAAAIAAADt//z/AAAAAAIAAADu//r/AAAAAAIAAADu//v/AAAAAAIAAADu//z/AAAAAAIAAADv//r/AAAAAAIAAADv//v/AAAAAAIAAADv//z/AAAAAAIAAADw//r/AAAAAAIAAADw//v/AAAAAAIAAADw//z/AAAAAAIAAADx//r/AAAAAAIAAADx//v/AAAAAAIAAADx//z/AAAAAAIAAADy//r/AAAAAAIAAADy//v/AAAAAAIAAADy//z/AAAAAAIAAADz//r/AAAAAAIAAADz//v/AAAAAAIAAADz//z/AAAAAAIAAAD0//r/AAAAAAIAAAD0//v/AAAAAAIAAAD0//z/AAAAAAIAAAD1//r/AAAAAAIAAAD1//v/AAAAAAIAAAD1//z/AAAAAAIAAAD2//r/AAAAAAIAAAD2//v/AAAAAAIAAAD2//z/AAAAAAIAAAD3//r/AAAAAAIAAAD3//v/AAAAAAIAAAD3//z/AAAAAAIAAAD4//r/AAAAAAIAAAD4//v/AAAAAAIAAAD4//z/AAAAAAIAAAD5//r/AAAAAAIAAAD5//v/AAAAAAIAAAD5//z/AAAAAAIAAAD6//r/AAAAAAIAAAD6//v/AAAAAAIAAAD6//z/AAAAAAIAAAD7//r/AAAAAAIAAAD7//v/AAAAAAIAAAD7//z/AAAAAAIAAAD8//r/AAAAAAIAAAD8//v/AAAAAAIAAAD8//z/AAAAAAIAAAD9//r/AAAAAAIAAAD9//v/AAAAAAIAAAD9//z/AAAAAAIAAAD+//r/AAAAAAIAAAD+//v/AAAAAAIAAAD+//z/AAAAAAIAAAD///r/AAAAAAIAAAD///v/AAAAAAIAAAD///z/AAAAAAIAAAAAAPr/AAAAAAIAAAAAAPv/AAAAAAIAAAAAAPz/AAAAAAIAAAABAPr/AAAAAAIAAAABAPv/AAAAAAIAAAABAPz/AAAAAAIAAAACAPr/AAAAAAIAAAACAPv/AAAAAAIAAAACAPz/AAAAAAIAAAADAPr/AAAAAAIAAAADAPv/AAAAAAIAAAADAPz/AAAAAAIAAAAEAPr/AAAAAAIAAAAEAPv/AAAAAAIAAAAEAPz/AAAAAAIAAAAFAPr/AAAAAAIAAAAFAPv/AAAAAAIAAAAFAPz/AAAAAAIAAAAGAPr/AAAAAAIAAAAGAPv/AAAAAAIAAAAGAPz/AAAAAAIAAAAHAPr/AAAAAAIAAAAHAPv/AAAAAAIAAAAHAPz/AAAAAAIAAAAIAPr/AAAAAAIAAAAIAPv/AAAAAAIAAAAIAPz/AAAAAAIAAAAJAPr/AAAAAAIAAAAJAPv/AAAAAAIAAAAJAPz/AAAAAAIAAAAKAPr/AAAAAAIAAAAKAPv/AAAAAAIAAAAKAPz/AAAAAAIAAAALAPr/AAAAAAIAAAALAPv/AAAAAAIAAAALAPz/AAAAAAIAAAAMAPr/AAAAAAIAAAAMAPv/AAAAAAIAAAAMAPz/AAAAAAIAAAANAPr/AAAAAAIAAAANAPv/AAAAAAIAAAANAPz/AAAAAAIAAAAOAPr/AAAAAAIAAAAOAPv/AAAAAAIAAAAOAPz/AAAAAAIAAAAPAPr/AAAAAAIAAAAPAPv/AAAAAAIAAAAPAPz/AAAAAAIAAAAQAPr/AAAAAAIAAAAQAPv/AAAAAAIAAAAQAPz/AAAAAAIAAAARAPr/AAAAAAIAAAARAPv/AAAAAAIAAAARAPz/AAAAAAIAAAASAPr/AAAAAAIAAAASAPv/AAAAAAIAAAASAPz/AAAAAAIAAAATAPr/AAAAAAIAAAATAPv/AAAAAAIAAAATAPz/AAAAAAIAAAAUAPr/AAAAAAIAAAAUAPv/AAAAAAIAAAAUAPz/AAAAAAIAAAAVAPr/AAAAAAIAAAAVAPv/AAAAAAIAAAAVAPz/AAAAAAIAAAAWAPr/AAAAAAIAAAAWAPv/AAAAAAIAAAAWAPz/AAAAAAIAAAAXAPr/AAAAAAIAAAAXAPv/AAAAAAIAAAAXAPz/AAAAAAIAAAAYAPr/AAAAAAIAAAAYAPv/AAAAAAIAAAAYAPz/AAAAAAIAAAAZAPr/AAAAAAIAAAAZAPv/AAAAAAIAAAAZAPz/AAAAAAIAAAAaAPr/AAAAAAIAAAAaAPv/AAAAAAIAAAAaAPz/AAAAAAIAAAAbAPr/AAAAAAIAAAAbAPv/AAAAAAIAAAAbAPz/AAAAAAIAAAAcAPr/AAAAAAIAAAAcAPv/AAAAAAIAAAAcAPz/AAAAAAIAAAAdAPr/AAAAAAIAAAAdAPv/AAAAAAIAAAAdAPz/AAAAAAIAAAAeAPr/AAAAAAIAAAAeAPv/AAAAAAIAAAAeAPz/AAAAAAIAAAAfAPr/AAAAAAIAAAAfAPv/AAAAAAIAAAAfAPz/AAAAAAIAAAAgAPr/AAAAAAIAAAAgAPv/AAAAAAIAAAAgAPz/AAAAAAIAAAAhAPr/AAAAAAIAAAAhAPv/AAAAAAIAAAAhAPz/AAAAAAIAAAAiAPr/AAAAAAIAAAAiAPv/AAAAAAIAAAAiAPz/AAAAAAIAAAAjAPr/AAAAAAIAAAAjAPv/AAAAAAIAAAAjAPz/AAAAAAIAAAAkAPr/AAAAAAIAAAAkAPv/AAAAAAIAAAAkAPz/AAAAAAIAAAAlAPr/AAAAAAIAAAAlAPv/AAAAAAIAAAAlAPz/AAAAAAIAAAAmAPr/AAAAAAIAAAAmAPv/AAAAAAIAAAAmAPz/AAAAAAIAAAAnAPr/AAAAAAIAAAAnAPv/AAAAAAIAAAAnAPz/AAAAAAIAAAAoAPr/AAAAAAIAAAAoAPv/AAAAAAIAAAAoAPz/AAAAAAIAAAApAPr/AAAAAAIAAAApAPv/AAAAAAIAAAApAPz/AAAAAAIAAAAqAPr/AAAAAAIAAAAqAPv/AAAAAAIAAAAqAPz/AAAAAAIAAAArAPr/AAAAAAIAAAArAPv/AAAAAAIAAAArAPz/AAAAAAIAAAAsAPr/AAAAAAIAAAAsAPv/AAAAAAIAAAAsAPz/AAAAAAIAAAAtAPr/AAAAAAIAAAAtAPv/AAAAAAIAAAAtAPz/AAAAAAIAAAAuAPr/AAAAAAIAAAAuAPv/AAAAAAIAAAAuAPz/AAAAAAIAAAAvAPr/AAAAAAIAAAAvAPv/AAAAAAIAAAAvAPz/AAAAAAIAAAAwAPr/AAAAAAIAAAAwAPv/AAAAAAIAAAAwAPz/AAAAAAIAAAAxAPr/AAAAAAIAAAAxAPv/AAAAAAIAAAAxAPz/AAAAAAIAAAAyAPr/AAAAAAIAAAAyAPv/AAAAAAIAAAAyAPz/AAAAAAIAAADV//r/AAAAAAIAAADV//v/AAAAAAIAAADV//z/AAAAAAIAAADW//r/AAAAAAIAAADW//v/AAAAAAIAAADW//z/AAAAAAIAAADX//r/AAAAAAIAAADX//v/AAAAAAIAAADX//z/AAAAAAIAAADY//r/AAAAAAIAAADY//v/AAAAAAIAAADY//z/AAAAAAIAAADZ//r/AAAAAAIAAADZ//v/AAAAAAIAAADZ//z/AAAAAAIAAADV//3/AAAAAAMAAADV//7/AAAAAAQAAADV////AAAAAAQAAADV/wAAAAAAAAQAAADW//3/AAAAAAMAAADW//7/AAAAAAQAAADW////AAAAAAQAAADW/wAAAAAAAAQAAADX//3/AAAAAAMAAADX//7/AAAAAAQAAADX////AAAAAAQAAADX/wAAAAAAAAQAAADY//3/AAAAAAMAAADY//7/AAAAAAQAAADY////AAAAAAQAAADY/wAAAAAAAAQAAADZ//3/AAAAAAMAAADZ//7/AAAAAAQAAADZ////AAAAAAQAAADZ/wAAAAAAAAQAAADa//3/AAAAAAMAAADa//7/AAAAAAQAAADa////AAAAAAQAAADa/wAAAAAAAAQAAADb//3/AAAAAAMAAADb//7/AAAAAAQAAADb////AAAAAAQAAADb/wAAAAAAAAQAAADc//3/AAAAAAMAAADc//7/AAAAAAQAAADc////AAAAAAQAAADc/wAAAAAAAAQAAADd//3/AAAAAAMAAADd//7/AAAAAAQAAADd////AAAAAAQAAADd/wAAAAAAAAQAAADe//3/AAAAAAMAAADe//7/AAAAAAQAAADe////AAAAAAQAAADe/wAAAAAAAAQAAADf//3/AAAAAAMAAADf//7/AAAAAAQAAADf////AAAAAAQAAADf/wAAAAAAAAQAAADg//3/AAAAAAMAAADg//7/AAAAAAQAAADg////AAAAAAQAAADg/wAAAAAAAAQAAADh//3/AAAAAAMAAADh//7/AAAAAAQAAADh////AAAAAAQAAADh/wAAAAAAAAQAAADi//3/AAAAAAMAAADi//7/AAAAAAQAAADi////AAAAAAQAAADi/wAAAAAAAAQAAADj//3/AAAAAAMAAADj//7/AAAAAAQAAADj////AAAAAAQAAADj/wAAAAAAAAQAAADk//3/AAAAAAMAAADk//7/AAAAAAQAAADk////AAAAAAQAAADk/wAAAAAAAAQAAADl//3/AAAAAAMAAADl//7/AAAAAAQAAADl////AAAAAAQAAADl/wAAAAAAAAQAAADm//3/AAAAAAMAAADm//7/AAAAAAQAAADm////AAAAAAQAAADm/wAAAAAAAAQAAADn//3/AAAAAAMAAADn//7/AAAAAAQAAADn////AAAAAAQAAADn/wAAAAAAAAQAAADo//3/AAAAAAMAAADo//7/AAAAAAQAAADo////AAAAAAQAAADo/wAAAAAAAAQAAADp//3/AAAAAAMAAADp//7/AAAAAAQAAADp////AAAAAAQAAADp/wAAAAAAAAQAAADq//3/AAAAAAMAAADq//7/AAAAAAQAAADq////AAAAAAQAAADq/wAAAAAAAAQAAADr//3/AAAAAAMAAADr//7/AAAAAAQAAADr////AAAAAAQAAADr/wAAAAAAAAQAAADs//3/AAAAAAMAAADs//7/AAAAAAQAAADs////AAAAAAQAAADs/wAAAAAAAAQAAADt//3/AAAAAAMAAADt//7/AAAAAAQAAADt////AAAAAAQAAADt/wAAAAAAAAQAAADu//3/AAAAAAMAAADu//7/AAAAAAQAAADu////AAAAAAQAAADu/wAAAAAAAAQAAADv//3/AAAAAAMAAADv//7/AAAAAAQAAADv////AAAAAAQAAADv/wAAAAAAAAQAAADw//3/AAAAAAMAAADw//7/AAAAAAQAAADw////AAAAAAQAAADw/wAAAAAAAAQAAADx//3/AAAAAAMAAADx//7/AAAAAAQAAADx////AAAAAAQAAADx/wAAAAAAAAQAAADy//3/AAAAAAMAAADy//7/AAAAAAQAAADy////AAAAAAQAAADy/wAAAAAAAAQAAADz//3/AAAAAAMAAADz//7/AAAAAAQAAADz////AAAAAAQAAADz/wAAAAAAAAQAAAD0//3/AAAAAAMAAAD0//7/AAAAAAQAAAD0////AAAAAAQAAAD0/wAAAAAAAAQAAAD1//3/AAAAAAMAAAD1//7/AAAAAAQAAAD1////AAAAAAQAAAD1/wAAAAAAAAQAAAD2//3/AAAAAAMAAAD2//7/AAAAAAQAAAD2////AAAAAAQAAAD2/wAAAAAAAAQAAAD3//3/AAAAAAMAAAD3//7/AAAAAAQAAAD3////AAAAAAQAAAD3/wAAAAAAAAQAAAD4//3/AAAAAAMAAAD4//7/AAAAAAQAAAD4////AAAAAAQAAAD4/wAAAAAAAAQAAAD5//3/AAAAAAMAAAD5//7/AAAAAAQAAAD5////AAAAAAQAAAD5/wAAAAAAAAQAAAD6//3/AAAAAAMAAAD6//7/AAAAAAQAAAD6////AAAAAAQAAAD6/wAAAAAAAAQAAAD7//3/AAAAAAMAAAD7//7/AAAAAAQAAAD7////AAAAAAQAAAD7/wAAAAAAAAQAAAD8//3/AAAAAAMAAAD8//7/AAAAAAQAAAD8////AAAAAAQAAAD8/wAAAAAAAAQAAAD9//3/AAAAAAMAAAD9//7/AAAAAAQAAAD9////AAAAAAQAAAD9/wAAAAAAAAQAAAD+//3/AAAAAAMAAAD+//7/AAAAAAQAAAD+////AAAAAAQAAAD+/wAAAAAAAAQAAAD///3/AAAAAAMAAAD///7/AAAAAAQAAAD/////AAAAAAQAAAD//wAAAAAAAAQAAAAAAP3/AAAAAAMAAAAAAP7/AAAAAAQAAAAAAP//AAAAAAQAAAAAAAAAAAAAAAQAAAABAP3/AAAAAAMAAAABAP7/AAAAAAQAAAABAP//AAAAAAQAAAABAAAAAAAAAAQAAAACAP3/AAAAAAMAAAACAP7/AAAAAAQAAAACAP//AAAAAAQAAAACAAAAAAAAAAQAAAADAP3/AAAAAAMAAAADAP7/AAAAAAQAAAADAP//AAAAAAQAAAADAAAAAAAAAAQAAAAEAP3/AAAAAAMAAAAEAP7/AAAAAAQAAAAEAP//AAAAAAQAAAAEAAAAAAAAAAQAAAAFAP3/AAAAAAMAAAAFAP7/AAAAAAQAAAAFAP//AAAAAAQAAAAFAAAAAAAAAAQAAAAGAP3/AAAAAAMAAAAGAP7/AAAAAAQAAAAGAP//AAAAAAQAAAAGAAAAAAAAAAQAAAAHAP3/AAAAAAMAAAAHAP7/AAAAAAQAAAAHAP//AAAAAAQAAAAHAAAAAAAAAAQAAAAIAP3/AAAAAAMAAAAIAP7/AAAAAAQAAAAIAP//AAAAAAQAAAAIAAAAAAAAAAQAAAAJAP3/AAAAAAMAAAAJAP7/AAAAAAQAAAAJAP//AAAAAAQAAAAJAAAAAAAAAAQAAAAKAP3/AAAAAAMAAAAKAP7/AAAAAAQAAAAKAP//AAAAAAQAAAAKAAAAAAAAAAQAAAALAP3/AAAAAAMAAAALAP7/AAAAAAQAAAALAP//AAAAAAQAAAALAAAAAAAAAAQAAAAMAP3/AAAAAAMAAAAMAP7/AAAAAAQAAAAMAP//AAAAAAQAAAAMAAAAAAAAAAQAAAANAP3/AAAAAAMAAAANAP7/AAAAAAQAAAANAP//AAAAAAQAAAANAAAAAAAAAAQAAAAOAP3/AAAAAAMAAAAOAP7/AAAAAAQAAAAOAP//AAAAAAQAAAAOAAAAAAAAAAQAAAAPAP3/AAAAAAMAAAAPAP7/AAAAAAQAAAAPAP//AAAAAAQAAAAPAAAAAAAAAAQAAAAQAP3/AAAAAAMAAAAQAP7/AAAAAAQAAAAQAP//AAAAAAQAAAAQAAAAAAAAAAQAAAARAP3/AAAAAAMAAAARAP7/AAAAAAQAAAARAP//AAAAAAQAAAARAAAAAAAAAAQAAAASAP3/AAAAAAMAAAASAP7/AAAAAAQAAAASAP//AAAAAAQAAAASAAAAAAAAAAQAAAATAP3/AAAAAAMAAAATAP7/AAAAAAQAAAATAP//AAAAAAQAAAATAAAAAAAAAAQAAAAUAP3/AAAAAAMAAAAUAP7/AAAAAAQAAAAUAP//AAAAAAQAAAAUAAAAAAAAAAQAAAAVAP3/AAAAAAMAAAAVAP7/AAAAAAQAAAAVAP//AAAAAAQAAAAVAAAAAAAAAAQAAAAWAP3/AAAAAAMAAAAWAP7/AAAAAAQAAAAWAP//AAAAAAQAAAAWAAAAAAAAAAQAAAAXAP3/AAAAAAMAAAAXAP7/AAAAAAQAAAAXAP//AAAAAAQAAAAXAAAAAAAAAAQAAAAYAP3/AAAAAAMAAAAYAP7/AAAAAAQAAAAYAP//AAAAAAQAAAAYAAAAAAAAAAQAAAAZAP3/AAAAAAMAAAAZAP7/AAAAAAQAAAAZAP//AAAAAAQAAAAZAAAAAAAAAAQAAAAaAP3/AAAAAAMAAAAaAP7/AAAAAAQAAAAaAP//AAAAAAQAAAAaAAAAAAAAAAQAAAAbAP3/AAAAAAMAAAAbAP7/AAAAAAQAAAAbAP//AAAAAAQAAAAbAAAAAAAAAAQAAAAcAP3/AAAAAAMAAAAcAP7/AAAAAAQAAAAcAP//AAAAAAQAAAAcAAAAAAAAAAQAAAAdAP3/AAAAAAMAAAAdAP7/AAAAAAQAAAAdAP//AAAAAAQAAAAdAAAAAAAAAAQAAAAeAP3/AAAAAAMAAAAeAP7/AAAAAAQAAAAeAP//AAAAAAQAAAAeAAAAAAAAAAQAAAAfAP3/AAAAAAMAAAAfAP7/AAAAAAQAAAAfAP//AAAAAAQAAAAfAAAAAAAAAAQAAAAgAP3/AAAAAAMAAAAgAP7/AAAAAAQAAAAgAP//AAAAAAQAAAAgAAAAAAAAAAQAAAAhAP3/AAAAAAMAAAAhAP7/AAAAAAQAAAAhAP//AAAAAAQAAAAhAAAAAAAAAAQAAAAiAP3/AAAAAAMAAAAiAP7/AAAAAAQAAAAiAP//AAAAAAQAAAAiAAAAAAAAAAQAAAAjAP3/AAAAAAMAAAAjAP7/AAAAAAQAAAAjAP//AAAAAAQAAAAjAAAAAAAAAAQAAAAkAP3/AAAAAAMAAAAkAP7/AAAAAAQAAAAkAP//AAAAAAQAAAAkAAAAAAAAAAQAAAAlAP3/AAAAAAMAAAAlAP7/AAAAAAQAAAAlAP//AAAAAAQAAAAlAAAAAAAAAAQAAAAmAP3/AAAAAAMAAAAmAP7/AAAAAAQAAAAmAP//AAAAAAQAAAAmAAAAAAAAAAQAAAAnAP3/AAAAAAMAAAAnAP7/AAAAAAQAAAAnAP//AAAAAAQAAAAnAAAAAAAAAAQAAAAoAP3/AAAAAAMAAAAoAP7/AAAAAAQAAAAoAP//AAAAAAQAAAAoAAAAAAAAAAQAAAApAP3/AAAAAAMAAAApAP7/AAAAAAQAAAApAP//AAAAAAQAAAApAAAAAAAAAAQAAAAqAP3/AAAAAAMAAAAqAP7/AAAAAAQAAAAqAP//AAAAAAQAAAAqAAAAAAAAAAQAAAArAP3/AAAAAAMAAAArAP7/AAAAAAQAAAArAP//AAAAAAQAAAArAAAAAAAAAAQAAAAsAP3/AAAAAAMAAAAsAP7/AAAAAAQAAAAsAP//AAAAAAQAAAAsAAAAAAAAAAQAAAAtAP3/AAAAAAMAAAAtAP7/AAAAAAQAAAAtAP//AAAAAAQAAAAtAAAAAAAAAAQAAAAuAP3/AAAAAAMAAAAuAP7/AAAAAAQAAAAuAP//AAAAAAQAAAAuAAAAAAAAAAQAAAAvAP3/AAAAAAMAAAAvAP7/AAAAAAQAAAAvAP//AAAAAAQAAAAvAAAAAAAAAAQAAAAwAP3/AAAAAAMAAAAwAP7/AAAAAAQAAAAwAP//AAAAAAQAAAAwAAAAAAAAAAQAAAAxAP3/AAAAAAMAAAAxAP7/AAAAAAQAAAAxAP//AAAAAAQAAAAxAAAAAAAAAAQAAAAyAP3/AAAAAAMAAAAyAP7/AAAAAAQAAAAyAP//AAAAAAQAAAAyAAAAAAAAAAQAAAAzAPr/AAAAAAIAAAAzAPv/AAAAAAIAAAAzAPz/AAAAAAIAAAAzAP3/AAAAAAMAAAAzAP7/AAAAAAQAAAAzAP//AAAAAAQAAAAzAAAAAAAAAAQAAAA0APr/AAAAAAIAAAA0APv/AAAAAAIAAAA0APz/AAAAAAIAAAA0AP3/AAAAAAMAAAA0AP7/AAAAAAQAAAA0AP//AAAAAAQAAAA0AAAAAAAAAAQAAAA1APr/AAAAAAIAAAA1APv/AAAAAAIAAAA1APz/AAAAAAIAAAA1AP3/AAAAAAMAAAA1AP7/AAAAAAQAAAA1AP//AAAAAAQAAAA1AAAAAAAAAAQAAAA2APr/AAAAAAIAAAA2APv/AAAAAAIAAAA2APz/AAAAAAIAAAA2AP3/AAAAAAMAAAA2AP7/AAAAAAQAAAA2AP//AAAAAAQAAAA2AAAAAAAAAAQAAAA3APr/AAAAAAIAAAA3APv/AAAAAAIAAAA3APz/AAAAAAIAAAA3AP3/AAAAAAMAAAA3AP7/AAAAAAQAAAA3AP//AAAAAAQAAAA3AAAAAAAAAAQAAAA4APr/AAAAAAIAAAA4APv/AAAAAAIAAAA4APz/AAAAAAIAAAA4AP3/AAAAAAMAAAA4AP7/AAAAAAQAAAA4AP//AAAAAAQAAAA4AAAAAAAAAAQAAAA5APr/AAAAAAIAAAA5APv/AAAAAAIAAAA5APz/AAAAAAIAAAA5AP3/AAAAAAMAAAA5AP7/AAAAAAQAAAA5AP//AAAAAAQAAAA5AAAAAAAAAAQAAAA6APr/AAAAAAIAAAA6APv/AAAAAAIAAAA6APz/AAAAAAIAAAA6AP3/AAAAAAMAAAA6AP7/AAAAAAQAAAA6AP//AAAAAAQAAAA6AAAAAAAAAAQAAAA7APr/AAAAAAIAAAA7APv/AAAAAAIAAAA7APz/AAAAAAIAAAA7AP3/AAAAAAMAAAA7AP7/AAAAAAQAAAA7AP//AAAAAAQAAAA7AAAAAAAAAAQAAAA8APr/AAAAAAIAAAA8APv/AAAAAAIAAAA8APz/AAAAAAIAAAA8AP3/AAAAAAMAAAA8AP7/AAAAAAQAAAA8AP//AAAAAAQAAAA8AAAAAAAAAAQAAAA9APr/AAAAAAIAAAA9APv/AAAAAAIAAAA9APz/AAAAAAIAAAA9AP3/AAAAAAMAAAA9AP7/AAAAAAQAAAA9AP//AAAAAAQAAAA9AAAAAAAAAAQAAAA+APr/AAAAAAIAAAA+APv/AAAAAAIAAAA+APz/AAAAAAIAAAA+AP3/AAAAAAMAAAA+AP7/AAAAAAQAAAA+AP//AAAAAAQAAAA+AAAAAAAAAAQAAAA/APr/AAAAAAIAAAA/APv/AAAAAAIAAAA/APz/AAAAAAIAAAA/AP3/AAAAAAMAAAA/AP7/AAAAAAQAAAA/AP//AAAAAAQAAAA/AAAAAAAAAAQAAABAAPr/AAAAAAIAAABAAPv/AAAAAAIAAABAAPz/AAAAAAIAAABAAP3/AAAAAAMAAABAAP7/AAAAAAQAAABAAP//AAAAAAQAAABAAAAAAAAAAAQAAABBAPr/AAAAAAIAAABBAPv/AAAAAAIAAABBAPz/AAAAAAIAAABBAP3/AAAAAAMAAABBAP7/AAAAAAQAAABBAP//AAAAAAQAAABBAAAAAAAAAAQAAABCAPr/AAAAAAIAAABCAPv/AAAAAAIAAABCAPz/AAAAAAIAAABCAP3/AAAAAAMAAABCAP7/AAAAAAQAAABCAP//AAAAAAQAAABCAAAAAAAAAAQAAABDAPr/AAAAAAIAAABDAPv/AAAAAAIAAABDAPz/AAAAAAIAAABDAP3/AAAAAAMAAABDAP7/AAAAAAQAAABDAP//AAAAAAQAAABDAAAAAAAAAAQAAABEAPr/AAAAAAIAAABEAPv/AAAAAAIAAABEAPz/AAAAAAIAAABEAP3/AAAAAAMAAABEAP7/AAAAAAQAAABEAP//AAAAAAQAAABEAAAAAAAAAAQAAABFAPr/AAAAAAIAAABFAPv/AAAAAAIAAABFAPz/AAAAAAIAAABFAP3/AAAAAAMAAABFAP7/AAAAAAQAAABFAP//AAAAAAQAAABFAAAAAAAAAAQAAABGAPr/AAAAAAIAAABGAPv/AAAAAAIAAABGAPz/AAAAAAIAAABGAP3/AAAAAAMAAABGAP7/AAAAAAQAAABGAP//AAAAAAQAAABGAAAAAAAAAAQAAABHAPr/AAAAAAIAAABHAPv/AAAAAAIAAABHAPz/AAAAAAIAAABHAP3/AAAAAAMAAABHAP7/AAAAAAQAAABHAP//AAAAAAQAAABHAAAAAAAAAAQAAADN//r/AAAAAAIAAADN//v/AAAAAAIAAADN//z/AAAAAAIAAADN//3/AAAAAAMAAADN//7/AAAAAAQAAADN////AAAAAAQAAADO//r/AAAAAAIAAADO//v/AAAAAAIAAADO//z/AAAAAAIAAADO//3/AAAAAAMAAADO//7/AAAAAAQAAADO////AAAAAAQAAADP//r/AAAAAAIAAADP//v/AAAAAAIAAADP//z/AAAAAAIAAADP//3/AAAAAAMAAADP//7/AAAAAAQAAADP////AAAAAAQAAADQ//r/AAAAAAIAAADQ//v/AAAAAAIAAADQ//z/AAAAAAIAAADQ//3/AAAAAAMAAADQ//7/AAAAAAQAAADQ////AAAAAAQAAADR//r/AAAAAAIAAADR//v/AAAAAAIAAADR//z/AAAAAAIAAADR//3/AAAAAAMAAADR//7/AAAAAAQAAADR////AAAAAAQAAADS//r/AAAAAAIAAADS//v/AAAAAAIAAADS//z/AAAAAAIAAADS//3/AAAAAAMAAADS//7/AAAAAAQAAADS////AAAAAAQAAADT//r/AAAAAAIAAADT//v/AAAAAAIAAADT//z/AAAAAAIAAADT//3/AAAAAAMAAADT//7/AAAAAAQAAADT////AAAAAAQAAADN/wAAAAAAAAQAAADO/wAAAAAAAAQAAADP/wAAAAAAAAQAAADQ/wAAAAAAAAQAAADR/wAAAAAAAAQAAADS/wAAAAAAAAQAAADT/wAAAAAAAAQAAADU//r/AAAAAAIAAADU//v/AAAAAAIAAADU//z/AAAAAAIAAADU//3/AAAAAAMAAADU//7/AAAAAAQAAADU////AAAAAAQAAADU/wAAAAAAAAQAAADG//r/AAAAAAIAAADG//v/AAAAAAIAAADG//z/AAAAAAIAAADG//3/AAAAAAMAAADG//7/AAAAAAQAAADG////AAAAAAQAAADG/wAAAAAAAAQAAADH//r/AAAAAAIAAADH//v/AAAAAAIAAADH//z/AAAAAAIAAADH//3/AAAAAAMAAADH//7/AAAAAAQAAADH////AAAAAAQAAADH/wAAAAAAAAQAAADI//r/AAAAAAIAAADI//v/AAAAAAIAAADI//z/AAAAAAIAAADI//3/AAAAAAMAAADI//7/AAAAAAQAAADI////AAAAAAQAAADI/wAAAAAAAAQAAADJ//r/AAAAAAIAAADJ//v/AAAAAAIAAADJ//z/AAAAAAIAAADJ//3/AAAAAAMAAADJ//7/AAAAAAQAAADJ////AAAAAAQAAADJ/wAAAAAAAAQAAADK//r/AAAAAAIAAADK//v/AAAAAAIAAADK//z/AAAAAAIAAADK//3/AAAAAAMAAADK//7/AAAAAAQAAADK////AAAAAAQAAADK/wAAAAAAAAQAAADL//r/AAAAAAIAAADL//v/AAAAAAIAAADL//z/AAAAAAIAAADL//3/AAAAAAMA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AADL/wIAAAAAAAQAAADL/wMAAAAAAAQAAADM/wIAAAAAAAQAAADM/wMAAAAAAAQAAADN/wIAAAAAAAQAAADN/wMAAAAAAAQAAADO/wIAAAAAAAQAAADO/wMAAAAAAAQAAADP/wIAAAAAAAQAAADP/wMAAAAAAAQAAADQ/wIAAAAAAAQAAADQ/wMAAAAAAAQAAADR/wIAAAAAAAQAAADR/wMAAAAAAAQAAADS/wIAAAAAAAQAAADS/wMAAAAAAAQAAADT/wIAAAAAAAQAAADT/wMAAAAAAAQAAADU/wIAAAAAAAQAAADU/wMAAAAAAAQAAADV/wIAAAAAAAQAAADV/wMAAAAAAAQAAADW/wIAAAAAAAQAAADW/wMAAAAAAAQAAADX/wIAAAAAAAQAAADX/wMAAAAAAAQAAADY/wIAAAAAAAQAAADY/wMAAAAAAAQAAADZ/wIAAAAAAAQAAADZ/wMAAAAAAAQAAADa/wIAAAAAAAQAAADa/wMAAAAAAAQAAADb/wIAAAAAAAQAAADb/wMAAAAAAAQAAADc/wIAAAAAAAQAAADc/wMAAAAAAAQAAADd/wIAAAAAAAQAAADd/wMAAAAAAAQAAADe/wIAAAAAAAQAAADe/wMAAAAAAAQAAADf/wIAAAAAAAQAAADf/wMAAAAAAAQAAADg/wIAAAAAAAQAAADg/wMAAAAAAAQAAADh/wIAAAAAAAQAAADh/wMAAAAAAAQAAADi/wIAAAAAAAQAAADi/wMAAAAAAAQAAADj/wIAAAAAAAQAAADj/wMAAAAAAAQAAADk/wIAAAAAAAQAAADk/wMAAAAAAAQAAADl/wIAAAAAAAQAAADl/wMAAAAAAAQAAADm/wIAAAAAAAQAAADm/wMAAAAAAAQAAADn/wIAAAAAAAQAAADn/wMAAAAAAAQAAADo/wIAAAAAAAQAAADo/wMAAAAAAAQAAADp/wIAAAAAAAQAAADp/wMAAAAAAAQAAADq/wIAAAAAAAQAAADq/wMAAAAAAAQAAADr/wIAAAAAAAQAAADr/wMAAAAAAAQAAADs/wIAAAAAAAQAAADs/wMAAAAAAAQAAADt/wIAAAAAAAQAAADt/wMAAAAAAAQAAADu/wIAAAAAAAQAAADu/wMAAAAAAAQAAADv/wIAAAAAAAQAAADv/wMAAAAAAAQAAADw/wIAAAAAAAQAAADw/wMAAAAAAAQAAADx/wIAAAAAAAQAAADx/wMAAAAAAAQAAADy/wIAAAAAAAQAAADy/wMAAAAAAAQAAADz/wIAAAAAAAQAAADz/wMAAAAAAAQAAAD0/wIAAAAAAAQAAAD0/wMAAAAAAAQAAAD1/wIAAAAAAAQAAAD1/wMAAAAAAAQAAAD2/wIAAAAAAAQAAAD2/wMAAAAAAAQAAAD3/wIAAAAAAAQAAAD3/wMAAAAAAAQAAAD4/wIAAAAAAAQAAAD4/wMAAAAAAAQAAAD5/wIAAAAAAAQAAAD5/wMAAAAAAAQAAAD6/wIAAAAAAAQAAAD6/wMAAAAAAAQAAAD7/wIAAAAAAAQAAAD7/wMAAAAAAAQAAAD8/wIAAAAAAAQAAAD8/wMAAAAAAAQAAAD9/wIAAAAAAAQAAAD9/wMAAAAAAAQAAAD+/wIAAAAAAAQAAAD+/wMAAAAAAAQAAAD//wIAAAAAAAQAAAD//wMAAAAAAAQAAAAAAAIAAAAAAAQAAAAAAAMAAAAAAAQAAAABAAIAAAAAAAQAAAABAAMAAAAAAAQAAAACAAIAAAAAAAQAAAACAAMAAAAAAAQAAAADAAIAAAAAAAQAAAADAAMAAAAAAAQAAAAEAAIAAAAAAAQAAAAEAAMAAAAAAAQAAAAFAAIAAAAAAAQAAAAFAAMAAAAAAAQAAAAGAAIAAAAAAAQAAAAGAAMAAAAAAAQAAAAHAAIAAAAAAAQAAAAHAAMAAAAAAAQAAAAIAAIAAAAAAAQAAAAIAAMAAAAAAAQAAAAJAAIAAAAAAAQAAAAJAAMAAAAAAAQAAAAKAAIAAAAAAAQAAAAKAAMAAAAAAAQAAAALAAIAAAAAAAQAAAALAAMAAAAAAAQAAAAMAAIAAAAAAAQAAAAMAAMAAAAAAAQAAAANAAIAAAAAAAQAAAANAAMAAAAAAAQAAAAOAAIAAAAAAAQAAAAOAAMAAAAAAAQAAAAPAAIAAAAAAAQAAAAPAAMAAAAAAAQAAAAQAAIAAAAAAAQAAAAQAAMAAAAAAAQAAAARAAIAAAAAAAQAAAARAAMAAAAAAAQAAAASAAIAAAAAAAQAAAASAAMAAAAAAAQAAAATAAIAAAAAAAQAAAATAAMAAAAAAAQAAAAUAAIAAAAAAAQAAAAUAAMAAAAAAAQAAAAVAAIAAAAAAAQAAAAVAAMAAAAAAAQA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AABDAAQAAAAAAAUAAABEAAQAAAAAAAUAAABFAAQAAAAAAAUAAABGAAQAAAAAAAUAAABHAAQAAAAAAAUAAADG/wUAAAAAAAYAAADG/wYAAAAAAAYAAADG/wcAAAAAAAYAAADG/wgAAAAAAAYAAADG/wkAAAAAAAYAAADG/woAAAAAAAYAAADG/wsAAAAAAAYAAADH/wUAAAAAAAYAAADH/wYAAAAAAAYAAADH/wcAAAAAAAYAAADH/wgAAAAAAAYAAADH/wkAAAAAAAYAAADH/woAAAAAAAYAAADH/wsAAAAAAAYAAADI/wUAAAAAAAYAAADI/wYAAAAAAAYAAADI/wcAAAAAAAYAAADI/wgAAAAAAAYAAADI/wkAAAAAAAYAAADI/woAAAAAAAYAAADI/wsAAAAAAAYAAADJ/wUAAAAAAAYAAADJ/wYAAAAAAAYAAADJ/wcAAAAAAAYAAADJ/wgAAAAAAAYAAADJ/wkAAAAAAAYAAADJ/woAAAAAAAYAAADJ/wsAAAAAAAYAAADK/wUAAAAAAAYAAADK/wYAAAAAAAYAAADK/wcAAAAAAAYAAADK/wgAAAAAAAYAAADK/wkAAAAAAAYAAADK/woAAAAAAAYAAADK/wsAAAAAAAYAAADL/wUAAAAAAAYAAADL/wYAAAAAAAYAAADL/wcAAAAAAAYAAADL/wgAAAAAAAYAAADL/wkAAAAAAAYAAADL/woAAAAAAAYAAADL/wsAAAAAAAYAAADM/wUAAAAAAAYAAADM/wYAAAAAAAYAAADM/wcAAAAAAAYAAADM/wgAAAAAAAYAAADM/wkAAAAAAAYAAADM/woAAAAAAAYAAADM/wsAAAAAAAYAAADN/wUAAAAAAAYAAADN/wYAAAAAAAYAAADN/wcAAAAAAAYAAADN/wgAAAAAAAYAAADN/wkAAAAAAAYAAADN/woAAAAAAAYAAADN/wsAAAAAAAYAAADO/wUAAAAAAAYAAADO/wYAAAAAAAYAAADO/wcAAAAAAAYAAADO/wgAAAAAAAYAAADO/wkAAAAAAAYAAADO/woAAAAAAAYAAADO/wsAAAAAAAYAAADP/wUAAAAAAAYAAADP/wYAAAAAAAYAAADP/wcAAAAAAAYAAADP/wgAAAAAAAYAAADP/wkAAAAAAAYAAADP/woAAAAAAAYAAADP/wsAAAAAAAYAAADQ/wUAAAAAAAYAAADQ/wYAAAAAAAYAAADQ/wcAAAAAAAYAAADQ/wgAAAAAAAYAAADQ/wkAAAAAAAYAAADQ/woAAAAAAAYAAADQ/wsAAAAAAAYAAADR/wUAAAAAAAYAAADR/wYAAAAAAAYAAADR/wcAAAAAAAYAAADR/wgAAAAAAAYAAADR/wkAAAAAAAYAAADR/woAAAAAAAYAAADR/wsAAAAAAAYAAADS/wUAAAAAAAYAAADS/wYAAAAAAAYAAADS/wcAAAAAAAYAAADS/wgAAAAAAAYAAADS/wkAAAAAAAYAAADS/woAAAAAAAYAAADS/wsAAAAAAAYAAADT/wUAAAAAAAYAAADT/wYAAAAAAAYAAADT/wcAAAAAAAYAAADT/wgAAAAAAAYAAADT/wkAAAAAAAYAAADT/woAAAAAAAYAAADT/wsAAAAAAAYAAADU/wUAAAAAAAYAAADU/wYAAAAAAAYAAADU/wcAAAAAAAYAAADU/wgAAAAAAAYAAADU/wkAAAAAAAYAAADU/woAAAAAAAYAAADU/wsAAAAAAAYAAADV/wUAAAAAAAYAAADV/wYAAAAAAAYAAADV/wcAAAAAAAYAAADV/wgAAAAAAAYAAADV/wkAAAAAAAYAAADV/woAAAAAAAYAAADV/wsAAAAAAAYAAADW/wUAAAAAAAYAAADW/wYAAAAAAAYAAADW/wcAAAAAAAYAAADW/wgAAAAAAAYAAADW/wkAAAAAAAYAAADW/woAAAAAAAYAAADW/wsAAAAAAAYAAADX/wUAAAAAAAYAAADX/wYAAAAAAAYAAADX/wcAAAAAAAYAAADX/wgAAAAAAAYAAADX/wkAAAAAAAYAAADX/woAAAAAAAYAAADX/wsAAAAAAAYAAADY/wUAAAAAAAYAAADY/wYAAAAAAAYAAADY/wcAAAAAAAYAAADY/wgAAAAAAAYAAADY/wkAAAAAAAYAAADY/woAAAAAAAYAAADY/wsAAAAAAAYAAADZ/wUAAAAAAAYAAADZ/wYAAAAAAAYAAADZ/wcAAAAAAAYAAADZ/wgAAAAAAAYAAADZ/wkAAAAAAAYAAADZ/woAAAAAAAYAAADZ/wsAAAAAAAYAAADa/wUAAAAAAAYAAADa/wYAAAAAAAYAAADa/wcAAAAAAAYAAADa/wgAAAAAAAYAAADa/wkAAAAAAAYAAADa/woAAAAAAAYAAADa/wsAAAAAAAYAAADb/wUAAAAAAAYAAADb/wYAAAAAAAYAAADb/wcAAAAAAAYAAADb/wgAAAAAAAYAAADb/wkAAAAAAAYAAADb/woAAAAAAAYAAADb/wsAAAAAAAYAAADc/wUAAAAAAAYAAADc/wYAAAAAAAYAAADc/wcAAAAAAAYAAADc/wgAAAAAAAYAAADc/wkAAAAAAAYAAADc/woAAAAAAAYAAADc/wsAAAAAAAYAAADd/wUAAAAAAAYAAADd/wYAAAAAAAYAAADd/wcAAAAAAAYAAADd/wgAAAAAAAYAAADd/wkAAAAAAAYAAADd/woAAAAAAAYAAADd/wsAAAAAAAYAAADe/wUAAAAAAAYAAADe/wYAAAAAAAYAAADe/wcAAAAAAAYAAADe/wgAAAAAAAYAAADe/wkAAAAAAAYAAADe/woAAAAAAAYAAADe/wsAAAAAAAYAAADf/wUAAAAAAAYAAADf/wYAAAAAAAYAAADf/wcAAAAAAAYAAADf/wgAAAAAAAYAAADf/wkAAAAAAAYAAADf/woAAAAAAAYAAADf/wsAAAAAAAYAAADg/wUAAAAAAAYAAADg/wYAAAAAAAYAAADg/wcAAAAAAAYAAADg/wgAAAAAAAYAAADg/wkAAAAAAAYAAADg/woAAAAAAAYAAADg/wsAAAAAAAYAAADh/wUAAAAAAAYAAADh/wYAAAAAAAYAAADh/wcAAAAAAAYAAADh/wgAAAAAAAYAAADh/wkAAAAAAAYAAADh/woAAAAAAAYAAADh/wsAAAAAAAYAAADi/wUAAAAAAAYAAADi/wYAAAAAAAYAAADi/wcAAAAAAAYAAADi/wgAAAAAAAYAAADi/wkAAAAAAAYAAADi/woAAAAAAAYAAADi/wsAAAAAAAYAAADj/wUAAAAAAAYAAADj/wYAAAAAAAYAAADj/wcAAAAAAAYAAADj/wgAAAAAAAYAAADj/wkAAAAAAAYAAADj/woAAAAAAAYAAADj/wsAAAAAAAYAAADk/wUAAAAAAAYAAADk/wYAAAAAAAYAAADk/wcAAAAAAAYAAADk/wgAAAAAAAYAAADk/wkAAAAAAAYAAADk/woAAAAAAAYAAADk/wsAAAAAAAYAAADl/wUAAAAAAAYAAADl/wYAAAAAAAYAAADl/wcAAAAAAAYAAADl/wgAAAAAAAYAAADl/wkAAAAAAAYAAADl/woAAAAAAAYAAADl/wsAAAAAAAYAAADm/wUAAAAAAAYAAADm/wYAAAAAAAYAAADm/wcAAAAAAAYAAADm/wgAAAAAAAYAAADm/wkAAAAAAAYAAADm/woAAAAAAAYAAADm/wsAAAAAAAYAAADn/wUAAAAAAAYAAADn/wYAAAAAAAYAAADn/wcAAAAAAAYAAADn/wgAAAAAAAYAAADn/wkAAAAAAAYAAADn/woAAAAAAAYAAADn/wsAAAAAAAYAAADo/wUAAAAAAAYAAADo/wYAAAAAAAYAAADo/wcAAAAAAAYAAADo/wgAAAAAAAYAAADo/wkAAAAAAAYAAADo/woAAAAAAAYAAADo/wsAAAAAAAYAAADp/wUAAAAAAAYAAADp/wYAAAAAAAYAAADp/wcAAAAAAAYAAADp/wgAAAAAAAYAAADp/wkAAAAAAAYAAADp/woAAAAAAAYAAADp/wsAAAAAAAYAAADq/wUAAAAAAAYAAADq/wYAAAAAAAYAAADq/wcAAAAAAAYAAADq/wgAAAAAAAYAAADq/wkAAAAAAAYAAADq/woAAAAAAAYAAADq/wsAAAAAAAYAAADr/wUAAAAAAAYAAADr/wYAAAAAAAYAAADr/wcAAAAAAAYAAADr/wgAAAAAAAYAAADr/wkAAAAAAAYAAADr/woAAAAAAAYAAADr/wsAAAAAAAYAAADs/wUAAAAAAAYAAADs/wYAAAAAAAYAAADs/wcAAAAAAAYAAADs/wgAAAAAAAYAAADs/wkAAAAAAAYAAADs/woAAAAAAAYAAADs/wsAAAAAAAYAAADt/wUAAAAAAAYAAADt/wYAAAAAAAYAAADt/wcAAAAAAAYAAADt/wgAAAAAAAYAAADt/wkAAAAAAAYAAADt/woAAAAAAAYAAADt/wsAAAAAAAYAAADu/wUAAAAAAAYAAADu/wYAAAAAAAYAAADu/wcAAAAAAAYAAADu/wgAAAAAAAYAAADu/wkAAAAAAAYAAADu/woAAAAAAAYAAADu/wsAAAAAAAYAAADv/wUAAAAAAAYAAADv/wYAAAAAAAYAAADv/wcAAAAAAAYAAADv/wgAAAAAAAYAAADv/wkAAAAAAAYAAADv/woAAAAAAAYAAADv/wsAAAAAAAYAAADw/wUAAAAAAAYAAADw/wYAAAAAAAYAAADw/wcAAAAAAAYAAADw/wgAAAAAAAYAAADw/wkAAAAAAAYAAADw/woAAAAAAAYAAADw/wsAAAAAAAYAAADx/wUAAAAAAAYAAADx/wYAAAAAAAYAAADx/wcAAAAAAAYAAADx/wgAAAAAAAYAAADx/wkAAAAAAAYAAADx/woAAAAAAAYAAADx/wsAAAAAAAYAAADy/wUAAAAAAAYAAADy/wYAAAAAAAYAAADy/wcAAAAAAAYAAADy/wgAAAAAAAYAAADy/wkAAAAAAAYAAADy/woAAAAAAAYAAADy/wsAAAAAAAYAAADz/wUAAAAAAAYAAADz/wYAAAAAAAYAAADz/wcAAAAAAAYAAADz/wgAAAAAAAYAAADz/wkAAAAAAAYAAADz/woAAAAAAAYAAADz/wsAAAAAAAYAAAD0/wUAAAAAAAYAAAD0/wYAAAAAAAYAAAD0/wcAAAAAAAYAAAD0/wgAAAAAAAYAAAD0/wkAAAAAAAYAAAD0/woAAAAAAAYAAAD0/wsAAAAAAAYAAAD1/wUAAAAAAAYAAAD1/wYAAAAAAAYAAAD1/wcAAAAAAAYAAAD1/wgAAAAAAAYAAAD1/wkAAAAAAAYAAAD1/woAAAAAAAYAAAD1/wsAAAAAAAYAAAD2/wUAAAAAAAYAAAD2/wYAAAAAAAYAAAD2/wcAAAAAAAYAAAD2/wgAAAAAAAYAAAD2/wkAAAAAAAYAAAD2/woAAAAAAAYAAAD2/wsAAAAAAAYAAAD3/wUAAAAAAAYAAAD3/wYAAAAAAAYAAAD3/wcAAAAAAAYAAAD3/wgAAAAAAAYAAAD3/wkAAAAAAAYAAAD3/woAAAAAAAYAAAD3/wsAAAAAAAYAAAD4/wUAAAAAAAYAAAD4/wYAAAAAAAYAAAD4/wcAAAAAAAYAAAD4/wgAAAAAAAYAAAD4/wkAAAAAAAYAAAD4/woAAAAAAAYAAAD4/wsAAAAAAAYAAAD5/wUAAAAAAAYAAAD5/wYAAAAAAAYAAAD5/wcAAAAAAAYAAAD5/wgAAAAAAAYAAAD5/wkAAAAAAAYAAAD5/woAAAAAAAYAAAD5/wsAAAAAAAYAAAD6/wUAAAAAAAYAAAD6/wYAAAAAAAYAAAD6/wcAAAAAAAYAAAD6/wgAAAAAAAYAAAD6/wkAAAAAAAYAAAD6/woAAAAAAAYAAAD6/wsAAAAAAAYAAAD7/wUAAAAAAAYAAAD7/wYAAAAAAAYAAAD7/wcAAAAAAAYAAAD7/wgAAAAAAAYAAAD7/wkAAAAAAAYAAAD7/woAAAAAAAYAAAD7/wsAAAAAAAYAAAD8/wUAAAAAAAYAAAD8/wYAAAAAAAYAAAD8/wcAAAAAAAYAAAD8/wgAAAAAAAYAAAD8/wkAAAAAAAYAAAD8/woAAAAAAAYAAAD8/wsAAAAAAAYAAAD9/wUAAAAAAAYAAAD9/wYAAAAAAAYAAAD9/wcAAAAAAAYAAAD9/wgAAAAAAAYAAAD9/wkAAAAAAAYAAAD9/woAAAAAAAYAAAD9/wsAAAAAAAYAAAD+/wUAAAAAAAYAAAD+/wYAAAAAAAYAAAD+/wcAAAAAAAYAAAD+/wgAAAAAAAYAAAD+/wkAAAAAAAYAAAD+/woAAAAAAAYAAAD+/wsAAAAAAAYAAAD//wUAAAAAAAYAAAD//wYAAAAAAAYAAAD//wcAAAAAAAYAAAD//wgAAAAAAAYAAAD//wkAAAAAAAYAAAD//woAAAAAAAYAAAD//wsAAAAAAAYAAAAAAAUAAAAAAAYAAAAAAAYAAAAAAAYAAAAAAAcAAAAAAAYAAAAAAAgAAAAAAAYAAAAAAAkAAAAAAAYAAAAAAAoAAAAAAAYAAAAAAAsAAAAAAAYAAAABAAUAAAAAAAYAAAABAAYAAAAAAAYAAAABAAcAAAAAAAYAAAABAAgAAAAAAAYAAAABAAkAAAAAAAYAAAABAAoAAAAAAAYAAAABAAsAAAAAAAYAAAACAAUAAAAAAAYAAAACAAYAAAAAAAYAAAACAAcAAAAAAAYAAAACAAgAAAAAAAYAAAACAAkAAAAAAAYAAAACAAoAAAAAAAYAAAACAAsAAAAAAAYAAAADAAUAAAAAAAYAAAADAAYAAAAAAAYAAAADAAcAAAAAAAYAAAADAAgAAAAAAAYAAAADAAkAAAAAAAYAAAADAAoAAAAAAAYAAAADAAsAAAAAAAYAAAAEAAUAAAAAAAYAAAAEAAYAAAAAAAYAAAAEAAcAAAAAAAYAAAAEAAgAAAAAAAYAAAAEAAkAAAAAAAYAAAAEAAoAAAAAAAYAAAAEAAsAAAAAAAYAAAAFAAUAAAAAAAYAAAAFAAYAAAAAAAYAAAAFAAcAAAAAAAYAAAAFAAgAAAAAAAYAAAAFAAkAAAAAAAYAAAAFAAoAAAAAAAYAAAAFAAsAAAAAAAYAAAAGAAUAAAAAAAYAAAAGAAYAAAAAAAYAAAAGAAcAAAAAAAYAAAAGAAgAAAAAAAYAAAAGAAkAAAAAAAYAAAAGAAoAAAAAAAYAAAAGAAsAAAAAAAYAAAAHAAUAAAAAAAYAAAAHAAYAAAAAAAYAAAAHAAcAAAAAAAYAAAAHAAgAAAAAAAYAAAAHAAkAAAAAAAYAAAAHAAoAAAAAAAYAAAAHAAsAAAAAAAYAAAAIAAUAAAAAAAYAAAAIAAYAAAAAAAYAAAAIAAcAAAAAAAYAAAAIAAgAAAAAAAYAAAAIAAkAAAAAAAYAAAAIAAoAAAAAAAYAAAAIAAsAAAAAAAYAAAAJAAUAAAAAAAYAAAAJAAYAAAAAAAYAAAAJAAcAAAAAAAYAAAAJAAgAAAAAAAYAAAAJAAkAAAAAAAYAAAAJAAoAAAAAAAYAAAAJAAsAAAAAAAYAAAAKAAUAAAAAAAYAAAAKAAYAAAAAAAYAAAAKAAcAAAAAAAYAAAAKAAgAAAAAAAYAAAAKAAkAAAAAAAYAAAAKAAoAAAAAAAYAAAAKAAsAAAAAAAYAAAALAAUAAAAAAAYAAAALAAYAAAAAAAYAAAALAAcAAAAAAAYAAAALAAgAAAAAAAYAAAALAAkAAAAAAAYAAAALAAoAAAAAAAYAAAALAAsAAAAAAAYAAAAMAAUAAAAAAAYAAAAMAAYAAAAAAAYAAAAMAAcAAAAAAAYAAAAMAAgAAAAAAAYAAAAMAAkAAAAAAAYAAAAMAAoAAAAAAAYAAAAMAAsAAAAAAAYAAAANAAUAAAAAAAYAAAANAAYAAAAAAAYAAAANAAcAAAAAAAYAAAANAAgAAAAAAAYAAAANAAkAAAAAAAYAAAANAAoAAAAAAAYAAAANAAsAAAAAAAYAAAAOAAUAAAAAAAYAAAAOAAYAAAAAAAYAAAAOAAcAAAAAAAYAAAAOAAgAAAAAAAYAAAAOAAkAAAAAAAYAAAAOAAoAAAAAAAYAAAAOAAsAAAAAAAYAAAAPAAUAAAAAAAYAAAAPAAYAAAAAAAYAAAAPAAcAAAAAAAYAAAAPAAgAAAAAAAYAAAAPAAkAAAAAAAYAAAAPAAoAAAAAAAYAAAAPAAsAAAAAAAYAAAAQAAUAAAAAAAYAAAAQAAYAAAAAAAYAAAAQAAcAAAAAAAYAAAAQAAgAAAAAAAYAAAAQAAkAAAAAAAYAAAAQAAoAAAAAAAYAAAAQAAsAAAAAAAYAAAARAAUAAAAAAAYAAAARAAYAAAAAAAYAAAARAAcAAAAAAAYAAAARAAgAAAAAAAYAAAARAAkAAAAAAAYAAAARAAoAAAAAAAYAAAARAAsAAAAAAAYAAAASAAUAAAAAAAYAAAASAAYAAAAAAAYAAAASAAcAAAAAAAYAAAASAAgAAAAAAAYAAAASAAkAAAAAAAYAAAASAAoAAAAAAAYAAAASAAsAAAAAAAYAAAATAAUAAAAAAAYAAAATAAYAAAAAAAYAAAATAAcAAAAAAAYAAAATAAgAAAAAAAYAAAATAAkAAAAAAAYAAAATAAoAAAAAAAYAAAATAAsAAAAAAAYAAAAUAAUAAAAAAAYAAAAUAAYAAAAAAAYAAAAUAAcAAAAAAAYAAAAUAAgAAAAAAAYAAAAUAAkAAAAAAAYAAAAUAAoAAAAAAAYAAAAUAAsAAAAAAAYAAAAVAAUAAAAAAAYAAAAVAAYAAAAAAAYAAAAVAAcAAAAAAAYAAAAVAAgAAAAAAAYAAAAVAAkAAAAAAAYAAAAVAAoAAAAAAAYAAAAVAAsAAAAAAAYAAAAWAAUAAAAAAAYAAAAWAAYAAAAAAAYAAAAWAAcAAAAAAAYAAAAWAAgAAAAAAAYAAAAWAAkAAAAAAAYAAAAWAAoAAAAAAAYAAAAWAAsAAAAAAAYAAAAXAAUAAAAAAAYAAAAXAAYAAAAAAAYAAAAXAAcAAAAAAAYAAAAXAAgAAAAAAAYAAAAXAAkAAAAAAAYAAAAXAAoAAAAAAAYAAAAXAAsAAAAAAAYAAAAYAAUAAAAAAAYAAAAYAAYAAAAAAAYAAAAYAAcAAAAAAAYAAAAYAAgAAAAAAAYAAAAYAAkAAAAAAAYAAAAYAAoAAAAAAAYAAAAYAAsAAAAAAAYAAAAZAAUAAAAAAAYAAAAZAAYAAAAAAAYAAAAZAAcAAAAAAAYAAAAZAAgAAAAAAAYAAAAZAAkAAAAAAAYAAAAZAAoAAAAAAAYAAAAZAAsAAAAAAAYAAAAaAAUAAAAAAAYAAAAaAAYAAAAAAAYAAAAaAAcAAAAAAAYAAAAaAAgAAAAAAAYAAAAaAAkAAAAAAAYAAAAaAAoAAAAAAAYAAAAaAAsAAAAAAAYAAAAbAAUAAAAAAAYAAAAbAAYAAAAAAAYAAAAbAAcAAAAAAAYAAAAbAAgAAAAAAAYAAAAbAAkAAAAAAAYAAAAbAAoAAAAAAAYAAAAbAAsAAAAAAAYAAAAcAAUAAAAAAAYAAAAcAAYAAAAAAAYAAAAcAAcAAAAAAAYAAAAcAAgAAAAAAAYAAAAcAAkAAAAAAAYAAAAcAAoAAAAAAAYAAAAcAAsAAAAAAAYAAAAdAAUAAAAAAAYAAAAdAAYAAAAAAAYAAAAdAAcAAAAAAAYAAAAdAAgAAAAAAAYAAAAdAAkAAAAAAAYAAAAdAAoAAAAAAAYAAAAdAAsAAAAAAAYAAAAeAAUAAAAAAAYAAAAeAAYAAAAAAAYAAAAeAAcAAAAAAAYAAAAeAAgAAAAAAAYAAAAeAAkAAAAAAAYAAAAeAAoAAAAAAAYAAAAeAAsAAAAAAAYAAAAfAAUAAAAAAAYAAAAfAAYAAAAAAAYAAAAfAAcAAAAAAAYAAAAfAAgAAAAAAAYAAAAfAAkAAAAAAAYAAAAfAAoAAAAAAAYAAAAfAAsAAAAAAAYAAAAgAAUAAAAAAAYAAAAgAAYAAAAAAAYAAAAgAAcAAAAAAAYAAAAgAAgAAAAAAAYAAAAgAAkAAAAAAAYAAAAgAAoAAAAAAAYAAAAgAAsAAAAAAAYAAAAhAAUAAAAAAAYAAAAhAAYAAAAAAAYAAAAhAAcAAAAAAAYAAAAhAAgAAAAAAAYAAAAhAAkAAAAAAAYAAAAhAAoAAAAAAAYAAAAhAAsAAAAAAAYAAAAiAAUAAAAAAAYAAAAiAAYAAAAAAAYAAAAiAAcAAAAAAAYAAAAiAAgAAAAAAAYAAAAiAAkAAAAAAAYAAAAiAAoAAAAAAAYAAAAiAAsAAAAAAAYAAAAjAAUAAAAAAAYAAAAjAAYAAAAAAAYAAAAjAAcAAAAAAAYAAAAjAAgAAAAAAAYAAAAjAAkAAAAAAAYAAAAjAAoAAAAAAAYAAAAjAAsAAAAAAAYAAAAkAAUAAAAAAAYAAAAkAAYAAAAAAAYAAAAkAAcAAAAAAAYAAAAkAAgAAAAAAAYAAAAkAAkAAAAAAAYAAAAkAAoAAAAAAAYAAAAkAAsAAAAAAAYAAAAlAAUAAAAAAAYAAAAlAAYAAAAAAAYAAAAlAAcAAAAAAAYAAAAlAAgAAAAAAAYAAAAlAAkAAAAAAAYAAAAlAAoAAAAAAAYAAAAlAAsAAAAAAAYAAAAmAAUAAAAAAAYAAAAmAAYAAAAAAAYAAAAmAAcAAAAAAAYAAAAmAAgAAAAAAAYAAAAmAAkAAAAAAAYAAAAmAAoAAAAAAAYAAAAmAAsAAAAAAAYAAAAnAAUAAAAAAAYAAAAnAAYAAAAAAAYAAAAnAAcAAAAAAAYAAAAnAAgAAAAAAAYAAAAnAAkAAAAAAAYAAAAnAAoAAAAAAAYAAAAnAAsAAAAAAAYAAAAoAAUAAAAAAAYAAAAoAAYAAAAAAAYAAAAoAAcAAAAAAAYAAAAoAAgAAAAAAAYAAAAoAAkAAAAAAAYAAAAoAAoAAAAAAAYAAAAoAAsAAAAAAAYAAAApAAUAAAAAAAYAAAApAAYAAAAAAAYAAAApAAcAAAAAAAYAAAApAAgAAAAAAAYAAAApAAkAAAAAAAYAAAApAAoAAAAAAAYAAAApAAsAAAAAAAYAAAAqAAUAAAAAAAYAAAAqAAYAAAAAAAYAAAAqAAcAAAAAAAYAAAAqAAgAAAAAAAYAAAAqAAkAAAAAAAYAAAAqAAoAAAAAAAYAAAAqAAsAAAAAAAYAAAArAAUAAAAAAAYAAAArAAYAAAAAAAYAAAArAAcAAAAAAAYAAAArAAgAAAAAAAYAAAArAAkAAAAAAAYAAAArAAoAAAAAAAYAAAArAAsAAAAAAAYAAAAsAAUAAAAAAAYAAAAsAAYAAAAAAAYAAAAsAAcAAAAAAAYAAAAsAAgAAAAAAAYAAAAsAAkAAAAAAAYAAAAsAAoAAAAAAAYAAAAsAAsAAAAAAAYAAAAtAAUAAAAAAAYAAAAtAAYAAAAAAAYAAAAtAAcAAAAAAAYAAAAtAAgAAAAAAAYAAAAtAAkAAAAAAAYAAAAtAAoAAAAAAAYAAAAtAAsAAAAAAAYAAAAuAAUAAAAAAAYAAAAuAAYAAAAAAAYAAAAuAAcAAAAAAAYAAAAuAAgAAAAAAAYAAAAuAAkAAAAAAAYAAAAuAAoAAAAAAAYAAAAuAAsAAAAAAAYAAAAvAAUAAAAAAAYAAAAvAAYAAAAAAAYAAAAvAAcAAAAAAAYAAAAvAAgAAAAAAAYAAAAvAAkAAAAAAAYAAAAvAAoAAAAAAAYAAAAvAAsAAAAAAAYAAAAwAAUAAAAAAAYAAAAwAAYAAAAAAAYAAAAwAAcAAAAAAAYAAAAwAAgAAAAAAAYAAAAwAAkAAAAAAAYAAAAwAAoAAAAAAAYAAAAwAAsAAAAAAAYAAAAxAAUAAAAAAAYAAAAxAAYAAAAAAAYAAAAxAAcAAAAAAAYAAAAxAAgAAAAAAAYAAAAxAAkAAAAAAAYAAAAxAAoAAAAAAAYAAAAxAAsAAAAAAAYAAAAyAAUAAAAAAAYAAAAyAAYAAAAAAAYAAAAyAAcAAAAAAAYAAAAyAAgAAAAAAAYAAAAyAAkAAAAAAAYAAAAyAAoAAAAAAAYAAAAyAAsAAAAAAAYAAAAzAAUAAAAAAAYAAAAzAAYAAAAAAAYAAAAzAAcAAAAAAAYAAAAzAAgAAAAAAAYAAAAzAAkAAAAAAAYAAAAzAAoAAAAAAAYAAAAzAAsAAAAAAAYAAAA0AAUAAAAAAAYAAAA0AAYAAAAAAAYAAAA0AAcAAAAAAAYAAAA0AAgAAAAAAAYAAAA0AAkAAAAAAAYAAAA0AAoAAAAAAAYAAAA0AAsAAAAAAAYAAAA1AAUAAAAAAAYAAAA1AAYAAAAAAAYAAAA1AAcAAAAAAAYAAAA1AAgAAAAAAAYAAAA1AAkAAAAAAAYAAAA1AAoAAAAAAAYAAAA1AAsAAAAAAAYAAAA2AAUAAAAAAAYAAAA2AAYAAAAAAAYAAAA2AAcAAAAAAAYAAAA2AAgAAAAAAAYAAAA2AAkAAAAAAAYAAAA2AAoAAAAAAAYAAAA2AAsAAAAAAAYAAAA3AAUAAAAAAAYAAAA3AAYAAAAAAAYAAAA3AAcAAAAAAAYAAAA3AAgAAAAAAAYAAAA3AAkAAAAAAAYAAAA3AAoAAAAAAAYAAAA3AAsAAAAAAAYAAAA4AAUAAAAAAAYAAAA4AAYAAAAAAAYAAAA4AAcAAAAAAAYAAAA4AAgAAAAAAAYAAAA4AAkAAAAAAAYAAAA4AAoAAAAAAAYAAAA4AAsAAAAAAAYAAAA5AAUAAAAAAAYAAAA5AAYAAAAAAAYAAAA5AAcAAAAAAAYAAAA5AAgAAAAAAAYAAAA5AAkAAAAAAAYAAAA5AAoAAAAAAAYAAAA5AAsAAAAAAAYAAAA6AAUAAAAAAAYAAAA6AAYAAAAAAAYAAAA6AAcAAAAAAAYAAAA6AAgAAAAAAAYAAAA6AAkAAAAAAAYAAAA6AAoAAAAAAAYAAAA6AAsAAAAAAAYAAAA7AAUAAAAAAAYAAAA7AAYAAAAAAAYAAAA7AAcAAAAAAAYAAAA7AAgAAAAAAAYAAAA7AAkAAAAAAAYAAAA7AAoAAAAAAAYAAAA7AAsAAAAAAAYAAAA8AAUAAAAAAAYAAAA8AAYAAAAAAAYAAAA8AAcAAAAAAAYAAAA8AAgAAAAAAAYAAAA8AAkAAAAAAAYAAAA8AAoAAAAAAAYAAAA8AAsAAAAAAAYAAAA9AAUAAAAAAAYAAAA9AAYAAAAAAAYAAAA9AAcAAAAAAAYAAAA9AAgAAAAAAAYAAAA9AAkAAAAAAAYAAAA9AAoAAAAAAAYAAAA9AAsAAAAAAAYAAAA+AAUAAAAAAAYAAAA+AAYAAAAAAAYAAAA+AAcAAAAAAAYAAAA+AAgAAAAAAAYAAAA+AAkAAAAAAAYAAAA+AAoAAAAAAAYAAAA+AAsAAAAAAAYAAAA/AAUAAAAAAAYAAAA/AAYAAAAAAAYAAAA/AAcAAAAAAAYAAAA/AAgAAAAAAAYAAAA/AAkAAAAAAAYAAAA/AAoAAAAAAAYAAAA/AAsAAAAAAAYAAABAAAUAAAAAAAYAAABAAAYAAAAAAAYAAABAAAcAAAAAAAYAAABAAAgAAAAAAAYAAABAAAkAAAAAAAYAAABAAAoAAAAAAAYAAABAAAsAAAAAAAYAAABBAAUAAAAAAAYAAABBAAYAAAAAAAYAAABBAAcAAAAAAAYAAABBAAgAAAAAAAYAAABBAAkAAAAAAAYAAABBAAoAAAAAAAYAAABBAAsAAAAAAAYAAABCAAUAAAAAAAYAAABCAAYAAAAAAAYAAABCAAcAAAAAAAYAAABCAAgAAAAAAAYAAABCAAkAAAAAAAYAAABCAAoAAAAAAAYAAABCAAsAAAAAAAYAAABDAAUAAAAAAAYAAABDAAYAAAAAAAYAAABDAAcAAAAAAAYAAABDAAgAAAAAAAYAAABDAAkAAAAAAAYAAABDAAoAAAAAAAYAAABDAAsAAAAAAAYAAABEAAUAAAAAAAYAAABEAAYAAAAAAAYAAABEAAcAAAAAAAYAAABEAAgAAAAAAAYAAABEAAkAAAAAAAYAAABEAAoAAAAAAAYAAABEAAsAAAAAAAYAAABFAAUAAAAAAAYAAABFAAYAAAAAAAYAAABFAAcAAAAAAAYAAABFAAgAAAAAAAYAAABFAAkAAAAAAAYAAABFAAoAAAAAAAYAAABFAAsAAAAAAAYAAABGAAUAAAAAAAYAAABGAAYAAAAAAAYAAABGAAcAAAAAAAYAAABGAAgAAAAAAAYAAABGAAkAAAAAAAYAAABGAAoAAAAAAAYAAABGAAsAAAAAAAYAAABHAAUAAAAAAAYAAABHAAYAAAAAAAYAAABHAAcAAAAAAAYAAABHAAgAAAAAAAYAAABHAAkAAAAAAAYAAABHAAoAAAAAAAYAAABHAAsAAAAAAAYAAADG/wwAAAAAAAYAAADG/w0AAAAAAAYAAADG/w4AAAAAAAYAAADG/w8AAAAAAAYAAADG/xAAAAAAAAYAAADG/xEAAAAAAAYAAADH/wwAAAAAAAYAAADH/w0AAAAAAAYAAADH/w4AAAAAAAYAAADH/w8AAAAAAAYAAADH/xAAAAAAAAYAAADH/xEAAAAAAAYAAADI/wwAAAAAAAYAAADI/w0AAAAAAAYAAADI/w4AAAAAAAYAAADI/w8AAAAAAAYAAADI/xAAAAAAAAYAAADI/xEAAAAAAAYAAADJ/wwAAAAAAAYAAADJ/w0AAAAAAAYAAADJ/w4AAAAAAAYAAADJ/w8AAAAAAAYAAADJ/xAAAAAAAAYAAADJ/xEAAAAAAAYAAADK/wwAAAAAAAYAAADK/w0AAAAAAAYAAADK/w4AAAAAAAYAAADK/w8AAAAAAAYAAADK/xAAAAAAAAYAAADK/xEAAAAAAAYAAADL/wwAAAAAAAYAAADL/w0AAAAAAAYAAADL/w4AAAAAAAYAAADL/w8AAAAAAAYAAADL/xAAAAAAAAYAAADL/xEAAAAAAAYAAADM/wwAAAAAAAYAAADM/w0AAAAAAAYAAADM/w4AAAAAAAYAAADM/w8AAAAAAAYAAADM/xAAAAAAAAYAAADM/xEAAAAAAAYAAADN/wwAAAAAAAYAAADN/w0AAAAAAAYAAADN/w4AAAAAAAYAAADN/w8AAAAAAAYAAADN/xAAAAAAAAYAAADN/xEAAAAAAAYAAADO/wwAAAAAAAYAAADO/w0AAAAAAAYAAADO/w4AAAAAAAYAAADO/w8AAAAAAAYAAADO/xAAAAAAAAYAAADO/xEAAAAAAAYAAADP/wwAAAAAAAYAAADP/w0AAAAAAAYAAADP/w4AAAAAAAYAAADP/w8AAAAAAAYAAADP/xAAAAAAAAYAAADP/xEAAAAAAAYAAADQ/wwAAAAAAAYAAADQ/w0AAAAAAAYAAADQ/w4AAAAAAAYAAADQ/w8AAAAAAAYAAADQ/xAAAAAAAAYAAADQ/xEAAAAAAAYAAADR/wwAAAAAAAYAAADR/w0AAAAAAAYAAADR/w4AAAAAAAYAAADR/w8AAAAAAAYAAADR/xAAAAAAAAYAAADR/xEAAAAAAAYAAADS/wwAAAAAAAYAAADS/w0AAAAAAAYAAADS/w4AAAAAAAYAAADS/w8AAAAAAAYAAADS/xAAAAAAAAYAAADS/xEAAAAAAAYAAADT/wwAAAAAAAYAAADT/w0AAAAAAAYAAADT/w4AAAAAAAYAAADT/w8AAAAAAAYAAADT/xAAAAAAAAYAAADT/xEAAAAAAAYAAADU/wwAAAAAAAYAAADU/w0AAAAAAAYAAADU/w4AAAAAAAYAAADU/w8AAAAAAAYAAADU/xAAAAAAAAYAAADU/xEAAAAAAAYAAADV/wwAAAAAAAYAAADV/w0AAAAAAAYAAADV/w4AAAAAAAYAAADV/w8AAAAAAAYAAADV/xAAAAAAAAYAAADV/xEAAAAAAAYAAADW/wwAAAAAAAYAAADW/w0AAAAAAAYAAADW/w4AAAAAAAYAAADW/w8AAAAAAAYAAADW/xAAAAAAAAYAAADW/xEAAAAAAAYAAADX/wwAAAAAAAYAAADX/w0AAAAAAAYAAADX/w4AAAAAAAYAAADX/w8AAAAAAAYAAADX/xAAAAAAAAYAAADX/xEAAAAAAAYAAADY/wwAAAAAAAYAAADY/w0AAAAAAAYAAADY/w4AAAAAAAYAAADY/w8AAAAAAAYAAADY/xAAAAAAAAYAAADY/xEAAAAAAAYAAADZ/wwAAAAAAAYAAADZ/w0AAAAAAAYAAADZ/w4AAAAAAAYAAADZ/w8AAAAAAAYAAADZ/xAAAAAAAAYAAADZ/xEAAAAAAAYAAADa/wwAAAAAAAYAAADa/w0AAAAAAAYAAADa/w4AAAAAAAYAAADa/w8AAAAAAAYAAADa/xAAAAAAAAYAAADa/xEAAAAAAAYAAADb/wwAAAAAAAYAAADb/w0AAAAAAAYAAADb/w4AAAAAAAYAAADb/w8AAAAAAAYAAADb/xAAAAAAAAYAAADb/xEAAAAAAAYAAADc/wwAAAAAAAYAAADc/w0AAAAAAAYAAADc/w4AAAAAAAYAAADc/w8AAAAAAAYAAADc/xAAAAAAAAYAAADc/xEAAAAAAAYAAADd/wwAAAAAAAYAAADd/w0AAAAAAAYAAADd/w4AAAAAAAYAAADd/w8AAAAAAAYAAADd/xAAAAAAAAYAAADd/xEAAAAAAAYAAADe/wwAAAAAAAYAAADe/w0AAAAAAAYAAADe/w4AAAAAAAYAAADe/w8AAAAAAAYAAADe/xAAAAAAAAYAAADe/xEAAAAAAAYAAADf/wwAAAAAAAYAAADf/w0AAAAAAAYAAADf/w4AAAAAAAYAAADf/w8AAAAAAAYAAADf/xAAAAAAAAYAAADf/xEAAAAAAAYAAADg/wwAAAAAAAYAAADg/w0AAAAAAAYAAADg/w4AAAAAAAYAAADg/w8AAAAAAAYAAADg/xAAAAAAAAYAAADg/xEAAAAAAAYAAADh/wwAAAAAAAYAAADh/w0AAAAAAAYAAADh/w4AAAAAAAYAAADh/w8AAAAAAAYAAADh/xAAAAAAAAYAAADh/xEAAAAAAAYAAADi/wwAAAAAAAYAAADi/w0AAAAAAAYAAADi/w4AAAAAAAYAAADi/w8AAAAAAAYAAADi/xAAAAAAAAYAAADi/xEAAAAAAAYAAADj/wwAAAAAAAYAAADj/w0AAAAAAAYAAADj/w4AAAAAAAYAAADj/w8AAAAAAAYAAADj/xAAAAAAAAYAAADj/xEAAAAAAAYAAADk/wwAAAAAAAYAAADk/w0AAAAAAAYAAADk/w4AAAAAAAYAAADk/w8AAAAAAAYAAADk/xAAAAAAAAYAAADk/xEAAAAAAAYAAADl/wwAAAAAAAYAAADl/w0AAAAAAAYAAADl/w4AAAAAAAYAAADl/w8AAAAAAAYAAADl/xAAAAAAAAYAAADl/xEAAAAAAAYAAADm/wwAAAAAAAYAAADm/w0AAAAAAAYAAADm/w4AAAAAAAYAAADm/w8AAAAAAAYAAADm/xAAAAAAAAYAAADm/xEAAAAAAAYAAADn/wwAAAAAAAYAAADn/w0AAAAAAAYAAADn/w4AAAAAAAYAAADn/w8AAAAAAAYAAADn/xAAAAAAAAYAAADn/xEAAAAAAAYAAADo/wwAAAAAAAYAAADo/w0AAAAAAAYAAADo/w4AAAAAAAYAAADo/w8AAAAAAAYAAADo/xAAAAAAAAYAAADo/xEAAAAAAAYAAADp/wwAAAAAAAYAAADp/w0AAAAAAAYAAADp/w4AAAAAAAYAAADp/w8AAAAAAAYAAADp/xAAAAAAAAYAAADp/xEAAAAAAAYAAADq/wwAAAAAAAYAAADq/w0AAAAAAAYAAADq/w4AAAAAAAYAAADq/w8AAAAAAAYAAADq/xAAAAAAAAYAAADq/xEAAAAAAAYAAADr/wwAAAAAAAYAAADr/w0AAAAAAAYAAADr/w4AAAAAAAYAAADr/w8AAAAAAAYAAADr/xAAAAAAAAYAAADr/xEAAAAAAAYAAADs/wwAAAAAAAYAAADs/w0AAAAAAAYAAADs/w4AAAAAAAYAAADs/w8AAAAAAAYAAADs/xAAAAAAAAYAAADs/xEAAAAAAAYAAADt/wwAAAAAAAYAAADt/w0AAAAAAAYAAADt/w4AAAAAAAYAAADt/w8AAAAAAAYAAADt/xAAAAAAAAYAAADt/xEAAAAAAAYAAADu/wwAAAAAAAYAAADu/w0AAAAAAAYAAADu/w4AAAAAAAYAAADu/w8AAAAAAAYAAADu/xAAAAAAAAYAAADu/xEAAAAAAAYAAADv/wwAAAAAAAYAAADv/w0AAAAAAAYAAADv/w4AAAAAAAYAAADv/w8AAAAAAAYAAADv/xAAAAAAAAYAAADv/xEAAAAAAAYAAADw/wwAAAAAAAYAAADw/w0AAAAAAAYAAADw/w4AAAAAAAYAAADw/w8AAAAAAAYAAADw/xAAAAAAAAYAAADw/xEAAAAAAAYAAADx/wwAAAAAAAYAAADx/w0AAAAAAAYAAADx/w4AAAAAAAYAAADx/w8AAAAAAAYAAADx/xAAAAAAAAYAAADx/xEAAAAAAAYAAADy/wwAAAAAAAYAAADy/w0AAAAAAAYAAADy/w4AAAAAAAYAAADy/w8AAAAAAAYAAADy/xAAAAAAAAYAAADy/xEAAAAAAAYAAADz/wwAAAAAAAYAAADz/w0AAAAAAAYAAADz/w4AAAAAAAYAAADz/w8AAAAAAAYAAADz/xAAAAAAAAYAAADz/xEAAAAAAAYAAAD0/wwAAAAAAAYAAAD0/w0AAAAAAAYAAAD0/w4AAAAAAAYAAAD0/w8AAAAAAAYAAAD0/xAAAAAAAAYAAAD0/xEAAAAAAAYAAAD1/wwAAAAAAAYAAAD1/w0AAAAAAAYAAAD1/w4AAAAAAAYAAAD1/w8AAAAAAAYAAAD1/xAAAAAAAAYAAAD1/xEAAAAAAAYAAAD2/wwAAAAAAAYAAAD2/w0AAAAAAAYAAAD2/w4AAAAAAAYAAAD2/w8AAAAAAAYAAAD2/xAAAAAAAAYAAAD2/xEAAAAAAAYAAAD3/wwAAAAAAAYAAAD3/w0AAAAAAAYAAAD3/w4AAAAAAAYAAAD3/w8AAAAAAAYAAAD3/xAAAAAAAAYAAAD3/xEAAAAAAAYAAAD4/wwAAAAAAAYAAAD4/w0AAAAAAAYAAAD4/w4AAAAAAAYAAAD4/w8AAAAAAAYAAAD4/xAAAAAAAAYAAAD4/xEAAAAAAAYAAAD5/wwAAAAAAAYAAAD5/w0AAAAAAAYAAAD5/w4AAAAAAAYAAAD5/w8AAAAAAAYAAAD5/xAAAAAAAAYAAAD5/xEAAAAAAAYAAAD6/wwAAAAAAAYAAAD6/w0AAAAAAAYAAAD6/w4AAAAAAAYAAAD6/w8AAAAAAAYAAAD6/xAAAAAAAAYAAAD6/xEAAAAAAAYAAAD7/wwAAAAAAAYAAAD7/w0AAAAAAAYAAAD7/w4AAAAAAAYAAAD7/w8AAAAAAAYAAAD7/xAAAAAAAAYAAAD7/xEAAAAAAAYAAAD8/wwAAAAAAAYAAAD8/w0AAAAAAAYAAAD8/w4AAAAAAAYAAAD8/w8AAAAAAAYAAAD8/xAAAAAAAAYAAAD8/xEAAAAAAAYAAAD9/wwAAAAAAAYAAAD9/w0AAAAAAAYAAAD9/w4AAAAAAAYAAAD9/w8AAAAAAAYAAAD9/xAAAAAAAAYAAAD9/xEAAAAAAAYAAAD+/wwAAAAAAAYAAAD+/w0AAAAAAAYAAAD+/w4AAAAAAAYAAAD+/w8AAAAAAAYAAAD+/xAAAAAAAAYAAAD+/xEAAAAAAAYAAAD//wwAAAAAAAYAAAD//w0AAAAAAAYAAAD//w4AAAAAAAYAAAD//w8AAAAAAAYAAAD//xAAAAAAAAYAAAD//xEAAAAAAAYAAAAAAAwAAAAAAAYAAAAAAA0AAAAAAAYAAAAAAA4AAAAAAAYAAAAAAA8AAAAAAAYAAAAAABAAAAAAAAYAAAAAABEAAAAAAAYAAAABAAwAAAAAAAYAAAABAA0AAAAAAAYAAAABAA4AAAAAAAYAAAABAA8AAAAAAAYAAAABABAAAAAAAAYAAAABABEAAAAAAAYAAAACAAwAAAAAAAYAAAACAA0AAAAAAAYAAAACAA4AAAAAAAYAAAACAA8AAAAAAAYAAAACABAAAAAAAAYAAAACABEAAAAAAAYAAAADAAwAAAAAAAYAAAADAA0AAAAAAAYAAAADAA4AAAAAAAYAAAADAA8AAAAAAAYAAAADABAAAAAAAAYAAAADABEAAAAAAAYAAAAEAAwAAAAAAAYAAAAEAA0AAAAAAAYAAAAEAA4AAAAAAAYAAAAEAA8AAAAAAAYAAAAEABAAAAAAAAYAAAAEABEAAAAAAAYAAAAFAAwAAAAAAAYAAAAFAA0AAAAAAAYAAAAFAA4AAAAAAAYAAAAFAA8AAAAAAAYAAAAFABAAAAAAAAYAAAAFABEAAAAAAAYAAAAGAAwAAAAAAAYAAAAGAA0AAAAAAAYAAAAGAA4AAAAAAAYAAAAGAA8AAAAAAAYAAAAGABAAAAAAAAYAAAAGABEAAAAAAAYAAAAHAAwAAAAAAAYAAAAHAA0AAAAAAAYAAAAHAA4AAAAAAAYAAAAHAA8AAAAAAAYAAAAHABAAAAAAAAYAAAAHABEAAAAAAAYAAAAIAAwAAAAAAAYAAAAIAA0AAAAAAAYAAAAIAA4AAAAAAAYAAAAIAA8AAAAAAAYAAAAIABAAAAAAAAYAAAAIABEAAAAAAAYAAAAJAAwAAAAAAAYAAAAJAA0AAAAAAAYAAAAJAA4AAAAAAAYAAAAJAA8AAAAAAAYAAAAJABAAAAAAAAYAAAAJABEAAAAAAAYAAAAKAAwAAAAAAAYAAAAKAA0AAAAAAAYAAAAKAA4AAAAAAAYAAAAKAA8AAAAAAAYAAAAKABAAAAAAAAYAAAAKABEAAAAAAAYAAAALAAwAAAAAAAYAAAALAA0AAAAAAAYAAAALAA4AAAAAAAYAAAALAA8AAAAAAAYAAAALABAAAAAAAAYAAAALABEAAAAAAAYAAAAMAAwAAAAAAAYAAAAMAA0AAAAAAAYAAAAMAA4AAAAAAAYAAAAMAA8AAAAAAAYAAAAMABAAAAAAAAYAAAAMABEAAAAAAAYAAAANAAwAAAAAAAYAAAANAA0AAAAAAAYAAAANAA4AAAAAAAYAAAANAA8AAAAAAAYAAAANABAAAAAAAAYAAAANABEAAAAAAAYAAAAOAAwAAAAAAAYAAAAOAA0AAAAAAAYAAAAOAA4AAAAAAAYAAAAOAA8AAAAAAAYAAAAOABAAAAAAAAYAAAAOABEAAAAAAAYAAAAPAAwAAAAAAAYAAAAPAA0AAAAAAAYAAAAPAA4AAAAAAAYAAAAPAA8AAAAAAAYAAAAPABAAAAAAAAYAAAAPABEAAAAAAAYAAAAQAAwAAAAAAAYAAAAQAA0AAAAAAAYAAAAQAA4AAAAAAAYAAAAQAA8AAAAAAAYAAAAQABAAAAAAAAYAAAAQABEAAAAAAAYAAAARAAwAAAAAAAYAAAARAA0AAAAAAAYAAAARAA4AAAAAAAYAAAARAA8AAAAAAAYAAAARABAAAAAAAAYAAAARABEAAAAAAAYAAAASAAwAAAAAAAYAAAASAA0AAAAAAAYAAAASAA4AAAAAAAYAAAASAA8AAAAAAAYAAAASABAAAAAAAAYAAAASABEAAAAAAAYAAAATAAwAAAAAAAYAAAATAA0AAAAAAAYAAAATAA4AAAAAAAYAAAATAA8AAAAAAAYAAAATABAAAAAAAAYAAAATABEAAAAAAAYAAAAUAAwAAAAAAAYAAAAUAA0AAAAAAAYAAAAUAA4AAAAAAAYAAAAUAA8AAAAAAAYAAAAUABAAAAAAAAYAAAAUABEAAAAAAAYAAAAVAAwAAAAAAAYAAAAVAA0AAAAAAAYAAAAVAA4AAAAAAAYAAAAVAA8AAAAAAAYAAAAVABAAAAAAAAYAAAAVABEAAAAAAAYAAAAWAAwAAAAAAAYAAAAWAA0AAAAAAAYAAAAWAA4AAAAAAAYAAAAWAA8AAAAAAAYAAAAWABAAAAAAAAYAAAAWABEAAAAAAAYAAAAXAAwAAAAAAAYAAAAXAA0AAAAAAAYAAAAXAA4AAAAAAAYAAAAXAA8AAAAAAAYAAAAXABAAAAAAAAYAAAAXABEAAAAAAAYAAAAYAAwAAAAAAAYAAAAYAA0AAAAAAAYAAAAYAA4AAAAAAAYAAAAYAA8AAAAAAAYAAAAYABAAAAAAAAYAAAAYABEAAAAAAAYAAAAZAAwAAAAAAAYAAAAZAA0AAAAAAAYAAAAZAA4AAAAAAAYAAAAZAA8AAAAAAAYAAAAZABAAAAAAAAYAAAAZABEAAAAAAAYAAAAaAAwAAAAAAAYAAAAaAA0AAAAAAAYAAAAaAA4AAAAAAAYAAAAaAA8AAAAAAAYAAAAaABAAAAAAAAYAAAAaABEAAAAAAAYAAAAbAAwAAAAAAAYAAAAbAA0AAAAAAAYAAAAbAA4AAAAAAAYAAAAbAA8AAAAAAAYAAAAbABAAAAAAAAYAAAAbABEAAAAAAAYAAAAcAAwAAAAAAAYAAAAcAA0AAAAAAAYAAAAcAA4AAAAAAAYAAAAcAA8AAAAAAAYAAAAcABAAAAAAAAYAAAAcABEAAAAAAAYAAAAdAAwAAAAAAAYAAAAdAA0AAAAAAAYAAAAdAA4AAAAAAAYAAAAdAA8AAAAAAAYAAAAdABAAAAAAAAYAAAAdABEAAAAAAAYAAAAeAAwAAAAAAAYAAAAeAA0AAAAAAAYAAAAeAA4AAAAAAAYAAAAeAA8AAAAAAAYAAAAeABAAAAAAAAYAAAAeABEAAAAAAAYAAAAfAAwAAAAAAAYAAAAfAA0AAAAAAAYAAAAfAA4AAAAAAAYAAAAfAA8AAAAAAAYAAAAfABAAAAAAAAYAAAAfABEAAAAAAAYAAAAgAAwAAAAAAAYAAAAgAA0AAAAAAAYAAAAgAA4AAAAAAAYAAAAgAA8AAAAAAAYAAAAgABAAAAAAAAYAAAAgABEAAAAAAAYAAAAhAAwAAAAAAAYAAAAhAA0AAAAAAAYAAAAhAA4AAAAAAAYAAAAhAA8AAAAAAAYAAAAhABAAAAAAAAYAAAAhABEAAAAAAAYAAAAiAAwAAAAAAAYAAAAiAA0AAAAAAAYAAAAiAA4AAAAAAAYAAAAiAA8AAAAAAAYAAAAiABAAAAAAAAYAAAAiABEAAAAAAAYAAAAjAAwAAAAAAAYAAAAjAA0AAAAAAAYAAAAjAA4AAAAAAAYAAAAjAA8AAAAAAAYAAAAjABAAAAAAAAYAAAAjABEAAAAAAAYAAAAkAAwAAAAAAAYAAAAkAA0AAAAAAAYAAAAkAA4AAAAAAAYAAAAkAA8AAAAAAAYAAAAkABAAAAAAAAYAAAAkABEAAAAAAAYAAAAlAAwAAAAAAAYAAAAlAA0AAAAAAAYAAAAlAA4AAAAAAAYAAAAlAA8AAAAAAAYAAAAlABAAAAAAAAYAAAAlABEAAAAAAAYAAAAmAAwAAAAAAAYAAAAmAA0AAAAAAAYAAAAmAA4AAAAAAAYAAAAmAA8AAAAAAAYAAAAmABAAAAAAAAYAAAAmABEAAAAAAAYAAAAnAAwAAAAAAAYAAAAnAA0AAAAAAAYAAAAnAA4AAAAAAAYAAAAnAA8AAAAAAAYAAAAnABAAAAAAAAYAAAAnABEAAAAAAAYAAAAoAAwAAAAAAAYAAAAoAA0AAAAAAAYAAAAoAA4AAAAAAAYAAAAoAA8AAAAAAAYAAAAoABAAAAAAAAYAAAAoABEAAAAAAAYAAAApAAwAAAAAAAYAAAApAA0AAAAAAAYAAAApAA4AAAAAAAYAAAApAA8AAAAAAAYAAAApABAAAAAAAAYAAAApABEAAAAAAAYAAAAqAAwAAAAAAAYAAAAqAA0AAAAAAAYAAAAqAA4AAAAAAAYAAAAqAA8AAAAAAAYAAAAqABAAAAAAAAYAAAAqABEAAAAAAAYAAAArAAwAAAAAAAYAAAArAA0AAAAAAAYAAAArAA4AAAAAAAYAAAArAA8AAAAAAAYAAAArABAAAAAAAAYAAAArABEAAAAAAAYAAAAsAAwAAAAAAAYAAAAsAA0AAAAAAAYAAAAsAA4AAAAAAAYAAAAsAA8AAAAAAAYAAAAsABAAAAAAAAYAAAAsABEAAAAAAAYAAAAtAAwAAAAAAAYAAAAtAA0AAAAAAAYAAAAtAA4AAAAAAAYAAAAtAA8AAAAAAAYAAAAtABAAAAAAAAYAAAAtABEAAAAAAAYAAAAuAAwAAAAAAAYAAAAuAA0AAAAAAAYAAAAuAA4AAAAAAAYAAAAuAA8AAAAAAAYAAAAuABAAAAAAAAYAAAAuABEAAAAAAAYAAAAvAAwAAAAAAAYAAAAvAA0AAAAAAAYAAAAvAA4AAAAAAAYAAAAvAA8AAAAAAAYAAAAvABAAAAAAAAYAAAAvABEAAAAAAAYAAAAwAAwAAAAAAAYAAAAwAA0AAAAAAAYAAAAwAA4AAAAAAAYAAAAwAA8AAAAAAAYAAAAwABAAAAAAAAYAAAAwABEAAAAAAAYAAAAxAAwAAAAAAAYAAAAxAA0AAAAAAAYAAAAxAA4AAAAAAAYAAAAxAA8AAAAAAAYAAAAxABAAAAAAAAYAAAAxABEAAAAAAAYAAAAyAAwAAAAAAAYAAAAyAA0AAAAAAAYAAAAyAA4AAAAAAAYAAAAyAA8AAAAAAAYAAAAyABAAAAAAAAYAAAAyABEAAAAAAAYAAAAzAAwAAAAAAAYAAAAzAA0AAAAAAAYAAAAzAA4AAAAAAAYAAAAzAA8AAAAAAAYAAAAzABAAAAAAAAYAAAAzABEAAAAAAAYAAAA0AAwAAAAAAAYAAAA0AA0AAAAAAAYAAAA0AA4AAAAAAAYAAAA0AA8AAAAAAAYAAAA0ABAAAAAAAAYAAAA0ABEAAAAAAAYAAAA1AAwAAAAAAAYAAAA1AA0AAAAAAAYAAAA1AA4AAAAAAAYAAAA1AA8AAAAAAAYAAAA1ABAAAAAAAAYAAAA1ABEAAAAAAAYAAAA2AAwAAAAAAAYAAAA2AA0AAAAAAAYAAAA2AA4AAAAAAAYAAAA2AA8AAAAAAAYAAAA2ABAAAAAAAAYAAAA2ABEAAAAAAAYAAAA3AAwAAAAAAAYAAAA3AA0AAAAAAAYAAAA3AA4AAAAAAAYAAAA3AA8AAAAAAAYAAAA3ABAAAAAAAAYAAAA3ABEAAAAAAAYAAAA4AAwAAAAAAAYAAAA4AA0AAAAAAAYAAAA4AA4AAAAAAAYAAAA4AA8AAAAAAAYAAAA4ABAAAAAAAAYAAAA4ABEAAAAAAAYAAAA5AAwAAAAAAAYAAAA5AA0AAAAAAAYAAAA5AA4AAAAAAAYAAAA5AA8AAAAAAAYAAAA5ABAAAAAAAAYAAAA5ABEAAAAAAAYAAAA6AAwAAAAAAAYAAAA6AA0AAAAAAAYAAAA6AA4AAAAAAAYAAAA6AA8AAAAAAAYAAAA6ABAAAAAAAAYAAAA6ABEAAAAAAAYAAAA7AAwAAAAAAAYAAAA7AA0AAAAAAAYAAAA7AA4AAAAAAAYAAAA7AA8AAAAAAAYAAAA7ABAAAAAAAAYAAAA7ABEAAAAAAAYAAAA8AAwAAAAAAAYAAAA8AA0AAAAAAAYAAAA8AA4AAAAAAAYAAAA8AA8AAAAAAAYAAAA8ABAAAAAAAAYAAAA8ABEAAAAAAAYAAAA9AAwAAAAAAAYAAAA9AA0AAAAAAAYAAAA9AA4AAAAAAAYAAAA9AA8AAAAAAAYAAAA9ABAAAAAAAAYAAAA9ABEAAAAAAAYAAAA+AAwAAAAAAAYAAAA+AA0AAAAAAAYAAAA+AA4AAAAAAAYAAAA+AA8AAAAAAAYAAAA+ABAAAAAAAAYAAAA+ABEAAAAAAAYAAAA/AAwAAAAAAAYAAAA/AA0AAAAAAAYAAAA/AA4AAAAAAAYAAAA/AA8AAAAAAAYAAAA/ABAAAAAAAAYAAAA/ABEAAAAAAAYAAABAAAwAAAAAAAYAAABAAA0AAAAAAAYAAABAAA4AAAAAAAYAAABAAA8AAAAAAAYAAABAABAAAAAAAAYAAABAABEAAAAAAAYAAABBAAwAAAAAAAYAAABBAA0AAAAAAAYAAABBAA4AAAAAAAYAAABBAA8AAAAAAAYAAABBABAAAAAAAAYAAABBABEAAAAAAAYAAABCAAwAAAAAAAYAAABCAA0AAAAAAAYAAABCAA4AAAAAAAYAAABCAA8AAAAAAAYAAABCABAAAAAAAAYAAABCABEAAAAAAAYAAABDAAwAAAAAAAYAAABDAA0AAAAAAAYAAABDAA4AAAAAAAYAAABDAA8AAAAAAAYAAABDABAAAAAAAAYAAABDABEAAAAAAAYAAABEAAwAAAAAAAYAAABEAA0AAAAAAAYAAABEAA4AAAAAAAYAAABEAA8AAAAAAAYAAABEABAAAAAAAAYAAABEABEAAAAAAAYAAABFAAwAAAAAAAYAAABFAA0AAAAAAAYAAABFAA4AAAAAAAYAAABFAA8AAAAAAAYAAABFABAAAAAAAAYAAABFABEAAAAAAAYAAABGAAwAAAAAAAYAAABGAA0AAAAAAAYAAABGAA4AAAAAAAYAAABGAA8AAAAAAAYAAABGABAAAAAAAAYAAABGABEAAAAAAAYAAABHAAwAAAAAAAYAAABHAA0AAAAAAAYAAABHAA4AAAAAAAYAAABHAA8AAAAAAAYAAABHABAAAAAAAAYAAABHABEAAAAAAAYAAADG//X/AAAAAAIAAADG//b/AAAAAAIAAADG//f/AAAAAAIAAADG//j/AAAAAAIAAADG//n/AAAAAAIAAADH//X/AAAAAAIAAADH//b/AAAAAAIAAADH//f/AAAAAAIAAADH//j/AAAAAAIAAADH//n/AAAAAAIAAADI//X/AAAAAAIAAADI//b/AAAAAAIAAADI//f/AAAAAAIAAADI//j/AAAAAAIAAADI//n/AAAAAAIAAADJ//X/AAAAAAIAAADJ//b/AAAAAAIAAADJ//f/AAAAAAIAAADJ//j/AAAAAAIAAADJ//n/AAAAAAIAAADK//X/AAAAAAIAAADK//b/AAAAAAIAAADK//f/AAAAAAIAAADK//j/AAAAAAIAAADK//n/AAAAAAIAAADL//X/AAAAAAIAAADL//b/AAAAAAIAAADL//f/AAAAAAIAAADL//j/AAAAAAIAAADL//n/AAAAAAIAAADM//X/AAAAAAIAAADM//b/AAAAAAIAAADM//f/AAAAAAIAAADM//j/AAAAAAIAAADM//n/AAAAAAIAAADN//X/AAAAAAIAAADN//b/AAAAAAIAAADN//f/AAAAAAIAAADN//j/AAAAAAIAAADN//n/AAAAAAIAAADO//X/AAAAAAIAAADO//b/AAAAAAIAAADO//f/AAAAAAIAAADO//j/AAAAAAIAAADO//n/AAAAAAIAAADP//X/AAAAAAIAAADP//b/AAAAAAIAAADP//f/AAAAAAIAAADP//j/AAAAAAIAAADP//n/AAAAAAIAAADQ//X/AAAAAAIAAADQ//b/AAAAAAIAAADQ//f/AAAAAAIAAADQ//j/AAAAAAIAAADQ//n/AAAAAAIAAADR//X/AAAAAAIAAADR//b/AAAAAAIAAADR//f/AAAAAAIAAADR//j/AAAAAAIAAADR//n/AAAAAAIAAADS//X/AAAAAAIAAADS//b/AAAAAAIAAADS//f/AAAAAAIAAADS//j/AAAAAAIAAADS//n/AAAAAAIAAADT//X/AAAAAAIAAADT//b/AAAAAAIAAADT//f/AAAAAAIAAADT//j/AAAAAAIAAADT//n/AAAAAAIAAADU//X/AAAAAAIAAADU//b/AAAAAAIAAADU//f/AAAAAAIAAADU//j/AAAAAAIAAADU//n/AAAAAAIAAADV//X/AAAAAAIAAADV//b/AAAAAAIAAADV//f/AAAAAAIAAADV//j/AAAAAAIAAADV//n/AAAAAAIAAADW//X/AAAAAAIAAADW//b/AAAAAAIAAADW//f/AAAAAAIAAADW//j/AAAAAAIAAADW//n/AAAAAAIAAADX//X/AAAAAAIAAADX//b/AAAAAAIAAADX//f/AAAAAAIAAADX//j/AAAAAAIAAADX//n/AAAAAAIAAADY//X/AAAAAAIAAADY//b/AAAAAAIAAADY//f/AAAAAAIAAADY//j/AAAAAAIAAADY//n/AAAAAAIAAADZ//X/AAAAAAIAAADZ//b/AAAAAAIAAADZ//f/AAAAAAIAAADZ//j/AAAAAAIAAADZ//n/AAAAAAIAAADa//X/AAAAAAIAAADa//b/AAAAAAIAAADa//f/AAAAAAIAAADa//j/AAAAAAIAAADa//n/AAAAAAIAAADb//X/AAAAAAIAAADb//b/AAAAAAIAAADb//f/AAAAAAIAAADb//j/AAAAAAIAAADb//n/AAAAAAIAAADc//X/AAAAAAIAAADc//b/AAAAAAIAAADc//f/AAAAAAIAAADc//j/AAAAAAIAAADc//n/AAAAAAIAAADd//X/AAAAAAIAAADd//b/AAAAAAIAAADd//f/AAAAAAIAAADd//j/AAAAAAIAAADd//n/AAAAAAIAAADe//X/AAAAAAIAAADe//b/AAAAAAIAAADe//f/AAAAAAIAAADe//j/AAAAAAIAAADe//n/AAAAAAIAAADf//X/AAAAAAIAAADf//b/AAAAAAIAAADf//f/AAAAAAIAAADf//j/AAAAAAIAAADf//n/AAAAAAIAAADg//X/AAAAAAIAAADg//b/AAAAAAIAAADg//f/AAAAAAIAAADg//j/AAAAAAIAAADg//n/AAAAAAIAAADh//X/AAAAAAIAAADh//b/AAAAAAIAAADh//f/AAAAAAIAAADh//j/AAAAAAIAAADh//n/AAAAAAIAAADi//X/AAAAAAIAAADi//b/AAAAAAIAAADi//f/AAAAAAIAAADi//j/AAAAAAIAAADi//n/AAAAAAIAAADj//X/AAAAAAIAAADj//b/AAAAAAIAAADj//f/AAAAAAIAAADj//j/AAAAAAIAAADj//n/AAAAAAIAAADk//X/AAAAAAIAAADk//b/AAAAAAIAAADk//f/AAAAAAIAAADk//j/AAAAAAIAAADk//n/AAAAAAIAAADl//X/AAAAAAIAAADl//b/AAAAAAIAAADl//f/AAAAAAIAAADl//j/AAAAAAIAAADl//n/AAAAAAIAAADm//X/AAAAAAIAAADm//b/AAAAAAIAAADm//f/AAAAAAIAAADm//j/AAAAAAIAAADm//n/AAAAAAIAAADn//X/AAAAAAIAAADn//b/AAAAAAIAAADn//f/AAAAAAIAAADn//j/AAAAAAIAAADn//n/AAAAAAIAAADo//X/AAAAAAIAAADo//b/AAAAAAIAAADo//f/AAAAAAIAAADo//j/AAAAAAIAAADo//n/AAAAAAIAAADp//X/AAAAAAIAAADp//b/AAAAAAIAAADp//f/AAAAAAIAAADp//j/AAAAAAIAAADp//n/AAAAAAIAAADq//X/AAAAAAIAAADq//b/AAAAAAIAAADq//f/AAAAAAIAAADq//j/AAAAAAIAAADq//n/AAAAAAIAAADr//X/AAAAAAIAAADr//b/AAAAAAIAAADr//f/AAAAAAIAAADr//j/AAAAAAIAAADr//n/AAAAAAIAAADs//X/AAAAAAIAAADs//b/AAAAAAIAAADs//f/AAAAAAIAAADs//j/AAAAAAIAAADs//n/AAAAAAIAAADt//X/AAAAAAIAAADt//b/AAAAAAIAAADt//f/AAAAAAIAAADt//j/AAAAAAIAAADt//n/AAAAAAIAAADu//X/AAAAAAIAAADu//b/AAAAAAIAAADu//f/AAAAAAIAAADu//j/AAAAAAIAAADu//n/AAAAAAIAAADv//X/AAAAAAIAAADv//b/AAAAAAIAAADv//f/AAAAAAIAAADv//j/AAAAAAIAAADv//n/AAAAAAIAAADw//X/AAAAAAIAAADw//b/AAAAAAIAAADw//f/AAAAAAIAAADw//j/AAAAAAIAAADw//n/AAAAAAIAAADx//X/AAAAAAIAAADx//b/AAAAAAIAAADx//f/AAAAAAIAAADx//j/AAAAAAIAAADx//n/AAAAAAIAAADy//X/AAAAAAIAAADy//b/AAAAAAIAAADy//f/AAAAAAIAAADy//j/AAAAAAIAAADy//n/AAAAAAIAAADz//X/AAAAAAIAAADz//b/AAAAAAIAAADz//f/AAAAAAIAAADz//j/AAAAAAIAAADz//n/AAAAAAIAAAD0//X/AAAAAAIAAAD0//b/AAAAAAIAAAD0//f/AAAAAAIAAAD0//j/AAAAAAIAAAD0//n/AAAAAAIAAAD1//X/AAAAAAIAAAD1//b/AAAAAAIAAAD1//f/AAAAAAIAAAD1//j/AAAAAAIAAAD1//n/AAAAAAIAAAD2//X/AAAAAAIAAAD2//b/AAAAAAIAAAD2//f/AAAAAAIAAAD2//j/AAAAAAIAAAD2//n/AAAAAAIAAAD3//X/AAAAAAIAAAD3//b/AAAAAAIAAAD3//f/AAAAAAIAAAD3//j/AAAAAAIAAAD3//n/AAAAAAIAAAD4//X/AAAAAAIAAAD4//b/AAAAAAIAAAD4//f/AAAAAAIAAAD4//j/AAAAAAIAAAD4//n/AAAAAAIAAAD5//X/AAAAAAIAAAD5//b/AAAAAAIAAAD5//f/AAAAAAIAAAD5//j/AAAAAAIAAAD5//n/AAAAAAIAAAD6//X/AAAAAAIAAAD6//b/AAAAAAIAAAD6//f/AAAAAAIAAAD6//j/AAAAAAIAAAD6//n/AAAAAAIAAAD7//X/AAAAAAIAAAD7//b/AAAAAAIAAAD7//f/AAAAAAIAAAD7//j/AAAAAAIAAAD7//n/AAAAAAIAAAD8//X/AAAAAAIAAAD8//b/AAAAAAIAAAD8//f/AAAAAAIAAAD8//j/AAAAAAIAAAD8//n/AAAAAAIAAAD9//X/AAAAAAIAAAD9//b/AAAAAAIAAAD9//f/AAAAAAIAAAD9//j/AAAAAAIAAAD9//n/AAAAAAIAAAD+//X/AAAAAAIAAAD+//b/AAAAAAIAAAD+//f/AAAAAAIAAAD+//j/AAAAAAIAAAD+//n/AAAAAAIAAAD///X/AAAAAAIAAAD///b/AAAAAAIAAAD///f/AAAAAAIAAAD///j/AAAAAAIAAAD///n/AAAAAAIAAAAAAPX/AAAAAAIAAAAAAPb/AAAAAAIAAAAAAPf/AAAAAAIAAAAAAPj/AAAAAAIAAAAAAPn/AAAAAAIAAAABAPX/AAAAAAIAAAABAPb/AAAAAAIAAAABAPf/AAAAAAIAAAABAPj/AAAAAAIAAAABAPn/AAAAAAIAAAACAPX/AAAAAAIAAAACAPb/AAAAAAIAAAACAPf/AAAAAAIAAAACAPj/AAAAAAIAAAACAPn/AAAAAAIAAAADAPX/AAAAAAIAAAADAPb/AAAAAAIAAAADAPf/AAAAAAIAAAADAPj/AAAAAAIAAAADAPn/AAAAAAIAAAAEAPX/AAAAAAIAAAAEAPb/AAAAAAIAAAAEAPf/AAAAAAIAAAAEAPj/AAAAAAIAAAAEAPn/AAAAAAIAAAAFAPX/AAAAAAIAAAAFAPb/AAAAAAIAAAAFAPf/AAAAAAIAAAAFAPj/AAAAAAIAAAAFAPn/AAAAAAIAAAAGAPX/AAAAAAIAAAAGAPb/AAAAAAIAAAAGAPf/AAAAAAIAAAAGAPj/AAAAAAIAAAAGAPn/AAAAAAIAAAAHAPX/AAAAAAIAAAAHAPb/AAAAAAIAAAAHAPf/AAAAAAIAAAAHAPj/AAAAAAIAAAAHAPn/AAAAAAIAAAAIAPX/AAAAAAIAAAAIAPb/AAAAAAIAAAAIAPf/AAAAAAIAAAAIAPj/AAAAAAIAAAAIAPn/AAAAAAIAAAAJAPX/AAAAAAIAAAAJAPb/AAAAAAIAAAAJAPf/AAAAAAIAAAAJAPj/AAAAAAIAAAAJAPn/AAAAAAIAAAAKAPX/AAAAAAIAAAAKAPb/AAAAAAIAAAAKAPf/AAAAAAIAAAAKAPj/AAAAAAIAAAAKAPn/AAAAAAIAAAALAPX/AAAAAAIAAAALAPb/AAAAAAIAAAALAPf/AAAAAAIAAAALAPj/AAAAAAIAAAALAPn/AAAAAAIAAAAMAPX/AAAAAAIAAAAMAPb/AAAAAAIAAAAMAPf/AAAAAAIAAAAMAPj/AAAAAAIAAAAMAPn/AAAAAAIAAAANAPX/AAAAAAIAAAANAPb/AAAAAAIAAAANAPf/AAAAAAIAAAANAPj/AAAAAAIAAAANAPn/AAAAAAIAAAAOAPX/AAAAAAIAAAAOAPb/AAAAAAIAAAAOAPf/AAAAAAIAAAAOAPj/AAAAAAIAAAAOAPn/AAAAAAIAAAAPAPX/AAAAAAIAAAAPAPb/AAAAAAIAAAAPAPf/AAAAAAIAAAAPAPj/AAAAAAIAAAAPAPn/AAAAAAIAAAAQAPX/AAAAAAIAAAAQAPb/AAAAAAIAAAAQAPf/AAAAAAIAAAAQAPj/AAAAAAIAAAAQAPn/AAAAAAIAAAARAPX/AAAAAAIAAAARAPb/AAAAAAIAAAARAPf/AAAAAAIAAAARAPj/AAAAAAIAAAARAPn/AAAAAAIAAAASAPX/AAAAAAIAAAASAPb/AAAAAAIAAAASAPf/AAAAAAIAAAASAPj/AAAAAAIAAAASAPn/AAAAAAIAAAATAPX/AAAAAAIAAAATAPb/AAAAAAIAAAATAPf/AAAAAAIAAAATAPj/AAAAAAIAAAATAPn/AAAAAAIAAAAUAPX/AAAAAAIAAAAUAPb/AAAAAAIAAAAUAPf/AAAAAAIAAAAUAPj/AAAAAAIAAAAUAPn/AAAAAAIAAAAVAPX/AAAAAAIAAAAVAPb/AAAAAAIAAAAVAPf/AAAAAAIAAAAVAPj/AAAAAAIAAAAVAPn/AAAAAAIAAAAWAPX/AAAAAAIAAAAWAPb/AAAAAAIAAAAWAPf/AAAAAAIAAAAWAPj/AAAAAAIAAAAWAPn/AAAAAAIAAAAXAPX/AAAAAAIAAAAXAPb/AAAAAAIAAAAXAPf/AAAAAAIAAAAXAPj/AAAAAAIAAAAXAPn/AAAAAAIAAAAYAPX/AAAAAAIAAAAYAPb/AAAAAAIAAAAYAPf/AAAAAAIAAAAYAPj/AAAAAAIAAAAYAPn/AAAAAAIAAAAZAPX/AAAAAAIAAAAZAPb/AAAAAAIAAAAZAPf/AAAAAAIAAAAZAPj/AAAAAAIAAAAZAPn/AAAAAAIAAAAaAPX/AAAAAAIAAAAaAPb/AAAAAAIAAAAaAPf/AAAAAAIAAAAaAPj/AAAAAAIAAAAaAPn/AAAAAAIAAAAbAPX/AAAAAAIAAAAbAPb/AAAAAAIAAAAbAPf/AAAAAAIAAAAbAPj/AAAAAAIAAAAbAPn/AAAAAAIAAAAcAPX/AAAAAAIAAAAcAPb/AAAAAAIAAAAcAPf/AAAAAAIAAAAcAPj/AAAAAAIAAAAcAPn/AAAAAAIAAAAdAPX/AAAAAAIAAAAdAPb/AAAAAAIAAAAdAPf/AAAAAAIAAAAdAPj/AAAAAAIAAAAdAPn/AAAAAAIAAAAeAPX/AAAAAAIAAAAeAPb/AAAAAAIAAAAeAPf/AAAAAAIAAAAeAPj/AAAAAAIAAAAeAPn/AAAAAAIAAAAfAPX/AAAAAAIAAAAfAPb/AAAAAAIAAAAfAPf/AAAAAAIAAAAfAPj/AAAAAAIAAAAfAPn/AAAAAAIAAAAgAPX/AAAAAAIAAAAgAPb/AAAAAAIAAAAgAPf/AAAAAAIAAAAgAPj/AAAAAAIAAAAgAPn/AAAAAAIAAAAhAPX/AAAAAAIAAAAhAPb/AAAAAAIAAAAhAPf/AAAAAAIAAAAhAPj/AAAAAAIAAAAhAPn/AAAAAAIAAAAiAPX/AAAAAAIAAAAiAPb/AAAAAAIAAAAiAPf/AAAAAAIAAAAiAPj/AAAAAAIAAAAiAPn/AAAAAAIAAAAjAPX/AAAAAAIAAAAjAPb/AAAAAAIAAAAjAPf/AAAAAAIAAAAjAPj/AAAAAAIAAAAjAPn/AAAAAAIAAAAkAPX/AAAAAAIAAAAkAPb/AAAAAAIAAAAkAPf/AAAAAAIAAAAkAPj/AAAAAAIAAAAkAPn/AAAAAAIAAAAlAPX/AAAAAAIAAAAlAPb/AAAAAAIAAAAlAPf/AAAAAAIAAAAlAPj/AAAAAAIAAAAlAPn/AAAAAAIAAAAmAPX/AAAAAAIAAAAmAPb/AAAAAAIAAAAmAPf/AAAAAAIAAAAmAPj/AAAAAAIAAAAmAPn/AAAAAAIAAAAnAPX/AAAAAAIAAAAnAPb/AAAAAAIAAAAnAPf/AAAAAAIAAAAnAPj/AAAAAAIAAAAnAPn/AAAAAAIAAAAoAPX/AAAAAAIAAAAoAPb/AAAAAAIAAAAoAPf/AAAAAAIAAAAoAPj/AAAAAAIAAAAoAPn/AAAAAAIAAAApAPX/AAAAAAIAAAApAPb/AAAAAAIAAAApAPf/AAAAAAIAAAApAPj/AAAAAAIAAAApAPn/AAAAAAIAAAAqAPX/AAAAAAIAAAAqAPb/AAAAAAIAAAAqAPf/AAAAAAIAAAAqAPj/AAAAAAIAAAAqAPn/AAAAAAIAAAArAPX/AAAAAAIAAAArAPb/AAAAAAIAAAArAPf/AAAAAAIAAAArAPj/AAAAAAIAAAArAPn/AAAAAAIAAAAsAPX/AAAAAAIAAAAsAPb/AAAAAAIAAAAsAPf/AAAAAAIAAAAsAPj/AAAAAAIAAAAsAPn/AAAAAAIAAAAtAPX/AAAAAAIAAAAtAPb/AAAAAAIAAAAtAPf/AAAAAAIAAAAtAPj/AAAAAAIAAAAtAPn/AAAAAAIAAAAuAPX/AAAAAAIAAAAuAPb/AAAAAAIAAAAuAPf/AAAAAAIAAAAuAPj/AAAAAAIAAAAuAPn/AAAAAAIAAAAvAPX/AAAAAAIAAAAvAPb/AAAAAAIAAAAvAPf/AAAAAAIAAAAvAPj/AAAAAAIAAAAvAPn/AAAAAAIAAAAwAPX/AAAAAAIAAAAwAPb/AAAAAAIAAAAwAPf/AAAAAAIAAAAwAPj/AAAAAAIAAAAwAPn/AAAAAAIAAAAxAPX/AAAAAAIAAAAxAPb/AAAAAAIAAAAxAPf/AAAAAAIAAAAxAPj/AAAAAAIAAAAxAPn/AAAAAAIAAAAyAPX/AAAAAAIAAAAyAPb/AAAAAAIAAAAyAPf/AAAAAAIAAAAyAPj/AAAAAAIAAAAyAPn/AAAAAAIAAAAzAPX/AAAAAAIAAAAzAPb/AAAAAAIAAAAzAPf/AAAAAAIAAAAzAPj/AAAAAAIAAAAzAPn/AAAAAAIAAAA0APX/AAAAAAIAAAA0APb/AAAAAAIAAAA0APf/AAAAAAIAAAA0APj/AAAAAAIAAAA0APn/AAAAAAIAAAA1APX/AAAAAAIAAAA1APb/AAAAAAIAAAA1APf/AAAAAAIAAAA1APj/AAAAAAIAAAA1APn/AAAAAAIAAAA2APX/AAAAAAIAAAA2APb/AAAAAAIAAAA2APf/AAAAAAIAAAA2APj/AAAAAAIAAAA2APn/AAAAAAIAAAA3APX/AAAAAAIAAAA3APb/AAAAAAIAAAA3APf/AAAAAAIAAAA3APj/AAAAAAIAAAA3APn/AAAAAAIAAAA4APX/AAAAAAIAAAA4APb/AAAAAAIAAAA4APf/AAAAAAIAAAA4APj/AAAAAAIAAAA4APn/AAAAAAIAAAA5APX/AAAAAAIAAAA5APb/AAAAAAIAAAA5APf/AAAAAAIAAAA5APj/AAAAAAIAAAA5APn/AAAAAAIAAAA6APX/AAAAAAIAAAA6APb/AAAAAAIAAAA6APf/AAAAAAIAAAA6APj/AAAAAAIAAAA6APn/AAAAAAIAAAA7APX/AAAAAAIAAAA7APb/AAAAAAIAAAA7APf/AAAAAAIAAAA7APj/AAAAAAIAAAA7APn/AAAAAAIAAAA8APX/AAAAAAIAAAA8APb/AAAAAAIAAAA8APf/AAAAAAIAAAA8APj/AAAAAAIAAAA8APn/AAAAAAIAAAA9APX/AAAAAAIAAAA9APb/AAAAAAIAAAA9APf/AAAAAAIAAAA9APj/AAAAAAIAAAA9APn/AAAAAAIAAAA+APX/AAAAAAIAAAA+APb/AAAAAAIAAAA+APf/AAAAAAIAAAA+APj/AAAAAAIAAAA+APn/AAAAAAIAAAA/APX/AAAAAAIAAAA/APb/AAAAAAIAAAA/APf/AAAAAAIAAAA/APj/AAAAAAIAAAA/APn/AAAAAAIAAABAAPX/AAAAAAIAAABAAPb/AAAAAAIAAABAAPf/AAAAAAIAAABAAPj/AAAAAAIAAABAAPn/AAAAAAIAAABBAPX/AAAAAAIAAABBAPb/AAAAAAIAAABBAPf/AAAAAAIAAABBAPj/AAAAAAIAAABBAPn/AAAAAAIAAABCAPX/AAAAAAIAAABCAPb/AAAAAAIAAABCAPf/AAAAAAIAAABCAPj/AAAAAAIAAABCAPn/AAAAAAIAAABDAPX/AAAAAAIAAABDAPb/AAAAAAIAAABDAPf/AAAAAAIAAABDAPj/AAAAAAIAAABDAPn/AAAAAAIAAABEAPX/AAAAAAIAAABEAPb/AAAAAAIAAABEAPf/AAAAAAIAAABEAPj/AAAAAAIAAABEAPn/AAAAAAIAAABFAPX/AAAAAAIAAABFAPb/AAAAAAIAAABFAPf/AAAAAAIAAABFAPj/AAAAAAIAAABFAPn/AAAAAAIAAABGAPX/AAAAAAIAAABGAPb/AAAAAAIAAABGAPf/AAAAAAIAAABGAPj/AAAAAAIAAABGAPn/AAAAAAIAAABHAPX/AAAAAAIAAABHAPb/AAAAAAIAAABHAPf/AAAAAAIAAABHAPj/AAAAAAIAAABHAPn/AAAAAAIAAADG//T/AAAAAAIAAADH//T/AAAAAAIAAADI//T/AAAAAAIAAADJ//T/AAAAAAIAAADK//T/AAAAAAIAAADL//T/AAAAAAIAAADM//T/AAAAAAIAAADN//T/AAAAAAIAAADO//T/AAAAAAIAAADP//T/AAAAAAIAAADQ//T/AAAAAAIAAADR//T/AAAAAAIAAADS//T/AAAAAAIAAADT//T/AAAAAAIAAADU//T/AAAAAAIAAADV//T/AAAAAAIAAADW//T/AAAAAAIAAADX//T/AAAAAAIAAADY//T/AAAAAAIAAADZ//T/AAAAAAIAAADa//T/AAAAAAIAAADb//T/AAAAAAIAAADc//T/AAAAAAIAAADd//T/AAAAAAIAAADe//T/AAAAAAIAAADf//T/AAAAAAIAAADg//T/AAAAAAIAAADh//T/AAAAAAIAAADi//T/AAAAAAIAAADj//T/AAAAAAIAAADk//T/AAAAAAIAAADl//T/AAAAAAIAAADm//T/AAAAAAIAAADn//T/AAAAAAIAAADo//T/AAAAAAIAAADp//T/AAAAAAIAAADq//T/AAAAAAIAAADr//T/AAAAAAIAAADs//T/AAAAAAIAAADt//T/AAAAAAIAAADu//T/AAAAAAIAAADv//T/AAAAAAIAAADw//T/AAAAAAIAAADx//T/AAAAAAIAAADy//T/AAAAAAIAAADz//T/AAAAAAIAAAD0//T/AAAAAAIAAAD1//T/AAAAAAIAAAD2//T/AAAAAAIAAAD3//T/AAAAAAIAAAD4//T/AAAAAAIAAAD5//T/AAAAAAIAAAD6//T/AAAAAAIAAAD7//T/AAAAAAIAAAD8//T/AAAAAAIAAAD9//T/AAAAAAIAAAD+//T/AAAAAAIAAAD///T/AAAAAAIAAAAAAPT/AAAAAAIAAAABAPT/AAAAAAIAAAACAPT/AAAAAAIAAAADAPT/AAAAAAIAAAAEAPT/AAAAAAIAAAAFAPT/AAAAAAIAAAAGAPT/AAAAAAIAAAAHAPT/AAAAAAIAAAAIAPT/AAAAAAIAAAAJAPT/AAAAAAIAAAAKAPT/AAAAAAIAAAALAPT/AAAAAAIAAAAMAPT/AAAAAAIAAAANAPT/AAAAAAIAAAAOAPT/AAAAAAIAAAAPAPT/AAAAAAIAAAAQAPT/AAAAAAIAAAARAPT/AAAAAAIAAAASAPT/AAAAAAIAAAATAPT/AAAAAAIAAAAUAPT/AAAAAAIAAAAVAPT/AAAAAAIAAAAWAPT/AAAAAAIAAAAXAPT/AAAAAAIAAAAYAPT/AAAAAAIAAAAZAPT/AAAAAAIAAAAaAPT/AAAAAAIAAAAbAPT/AAAAAAIAAAAcAPT/AAAAAAIAAAAdAPT/AAAAAAIAAAAeAPT/AAAAAAIAAAAfAPT/AAAAAAIAAAAgAPT/AAAAAAIAAAAhAPT/AAAAAAIAAAAiAPT/AAAAAAIAAAAjAPT/AAAAAAIAAAAkAPT/AAAAAAIAAAAlAPT/AAAAAAIAAAAmAPT/AAAAAAIAAAAnAPT/AAAAAAIAAAAoAPT/AAAAAAIAAAApAPT/AAAAAAIAAAAqAPT/AAAAAAIAAAArAPT/AAAAAAIAAAAsAPT/AAAAAAIAAAAtAPT/AAAAAAIAAAAuAPT/AAAAAAIAAAAvAPT/AAAAAAIAAAAwAPT/AAAAAAIAAAAxAPT/AAAAAAIAAAAyAPT/AAAAAAIAAAAzAPT/AAAAAAIAAAA0APT/AAAAAAIAAAA1APT/AAAAAAIAAAA2APT/AAAAAAIAAAA3APT/AAAAAAIAAAA4APT/AAAAAAIAAAA5APT/AAAAAAIAAAA6APT/AAAAAAIAAAA7APT/AAAAAAIAAAA8APT/AAAAAAIAAAA9APT/AAAAAAIAAAA+APT/AAAAAAIAAAA/APT/AAAAAAIAAABAAPT/AAAAAAIAAABBAPT/AAAAAAIAAABCAPT/AAAAAAIAAABDAPT/AAAAAAIAAABEAPT/AAAAAAIAAABFAPT/AAAAAAIAAABGAPT/AAAAAAIAAABHAPT/AAAAAAIAAADG/+3/AAAAAAAAAADG/+7/AAAAAAAAAADG/+//AAAAAAAAAADG//D/AAAAAAAAAADG//H/AAAAAAEAAADG//L/AAAAAAIAAADG//P/AAAAAAIAAADH/+3/AAAAAAAAAADH/+7/AAAAAAAAAADH/+//AAAAAAAAAADH//D/AAAAAAAAAADH//H/AAAAAAEAAADH//L/AAAAAAIAAADH//P/AAAAAAIAAADI/+3/AAAAAAAAAADI/+7/AAAAAAAAAADI/+//AAAAAAAAAADI//D/AAAAAAAAAADI//H/AAAAAAEAAADI//L/AAAAAAIAAADI//P/AAAAAAIAAADJ/+3/AAAAAAAAAADJ/+7/AAAAAAAAAADJ/+//AAAAAAAAAADJ//D/AAAAAAAAAADJ//H/AAAAAAEAAADJ//L/AAAAAAIAAADJ//P/AAAAAAIAAADK/+3/AAAAAAAAAADK/+7/AAAAAAAAAADK/+//AAAAAAAAAADK//D/AAAAAAAAAADK//H/AAAAAAEAAADK//L/AAAAAAIAAADK//P/AAAAAAIAAADL/+3/AAAAAAAAAADL/+7/AAAAAAAAAADL/+//AAAAAAAAAADL//D/AAAAAAAAAADL//H/AAAAAAEAAADL//L/AAAAAAIAAADL//P/AAAAAAIAAADM/+3/AAAAAAAAAADM/+7/AAAAAAAAAADM/+//AAAAAAAAAADM//D/AAAAAAAAAADM//H/AAAAAAEAAADM//L/AAAAAAIAAADM//P/AAAAAAIAAADN/+3/AAAAAAAAAADN/+7/AAAAAAAAAADN/+//AAAAAAAAAADN//D/AAAAAAAAAADN//H/AAAAAAEAAADN//L/AAAAAAIAAADN//P/AAAAAAIAAADO/+3/AAAAAAAAAADO/+7/AAAAAAAAAADO/+//AAAAAAAAAADO//D/AAAAAAAAAADO//H/AAAAAAEAAADO//L/AAAAAAIAAADO//P/AAAAAAIAAADP/+3/AAAAAAAAAADP/+7/AAAAAAAAAADP/+//AAAAAAAAAADP//D/AAAAAAAAAADP//H/AAAAAAEAAADP//L/AAAAAAIAAADP//P/AAAAAAIAAADQ/+3/AAAAAAAAAADQ/+7/AAAAAAAAAADQ/+//AAAAAAAAAADQ//D/AAAAAAAAAADQ//H/AAAAAAEAAADQ//L/AAAAAAIAAADQ//P/AAAAAAIAAADR/+3/AAAAAAAAAADR/+7/AAAAAAAAAADR/+//AAAAAAAAAADR//D/AAAAAAAAAADR//H/AAAAAAEAAADR//L/AAAAAAIAAADR//P/AAAAAAIAAADS/+3/AAAAAAAAAADS/+7/AAAAAAAAAADS/+//AAAAAAAAAADS//D/AAAAAAAAAADS//H/AAAAAAEAAADS//L/AAAAAAIAAADS//P/AAAAAAIAAADT/+3/AAAAAAAAAADT/+7/AAAAAAAAAADT/+//AAAAAAAAAADT//D/AAAAAAAAAADT//H/AAAAAAEAAADT//L/AAAAAAIAAADT//P/AAAAAAIAAADU/+3/AAAAAAAAAADU/+7/AAAAAAAAAADU/+//AAAAAAAAAADU//D/AAAAAAAAAADU//H/AAAAAAEAAADU//L/AAAAAAIAAADU//P/AAAAAAIAAADV/+3/AAAAAAAAAADV/+7/AAAAAAAAAADV/+//AAAAAAAAAADV//D/AAAAAAAAAADV//H/AAAAAAEAAADV//L/AAAAAAIAAADV//P/AAAAAAIAAADW/+3/AAAAAAAAAADW/+7/AAAAAAAAAADW/+//AAAAAAAAAADW//D/AAAAAAAAAADW//H/AAAAAAEAAADW//L/AAAAAAIAAADW//P/AAAAAAIAAADX/+3/AAAAAAAAAADX/+7/AAAAAAAAAADX/+//AAAAAAAAAADX//D/AAAAAAAAAADX//H/AAAAAAEAAADX//L/AAAAAAIAAADX//P/AAAAAAIAAADY/+3/AAAAAAAAAADY/+7/AAAAAAAAAADY/+//AAAAAAAAAADY//D/AAAAAAAAAADY//H/AAAAAAEAAADY//L/AAAAAAIAAADY//P/AAAAAAIAAADZ/+3/AAAAAAAAAADZ/+7/AAAAAAAAAADZ/+//AAAAAAAAAADZ//D/AAAAAAAAAADZ//H/AAAAAAEAAADZ//L/AAAAAAIAAADZ//P/AAAAAAIAAADa/+3/AAAAAAAAAADa/+7/AAAAAAAAAADa/+//AAAAAAAAAADa//D/AAAAAAAAAADa//H/AAAAAAEAAADa//L/AAAAAAIAAADa//P/AAAAAAIAAADb/+3/AAAAAAAAAADb/+7/AAAAAAAAAADb/+//AAAAAAAAAADb//D/AAAAAAAAAADb//H/AAAAAAEAAADb//L/AAAAAAIAAADb//P/AAAAAAIAAADc/+3/AAAAAAAAAADc/+7/AAAAAAAAAADc/+//AAAAAAAAAADc//D/AAAAAAAAAADc//H/AAAAAAEAAADc//L/AAAAAAIAAADc//P/AAAAAAIAAADd/+3/AAAAAAAAAADd/+7/AAAAAAAAAADd/+//AAAAAAAAAADd//D/AAAAAAAAAADd//H/AAAAAAEAAADd//L/AAAAAAIAAADd//P/AAAAAAIAAADe/+3/AAAAAAAAAADe/+7/AAAAAAAAAADe/+//AAAAAAAAAADe//D/AAAAAAAAAADe//H/AAAAAAEAAADe//L/AAAAAAIAAADe//P/AAAAAAIAAADf/+3/AAAAAAAAAADf/+7/AAAAAAAAAADf/+//AAAAAAAAAADf//D/AAAAAAAAAADf//H/AAAAAAEAAADf//L/AAAAAAIAAADf//P/AAAAAAIAAADg/+3/AAAAAAAAAADg/+7/AAAAAAAAAADg/+//AAAAAAAAAADg//D/AAAAAAAAAADg//H/AAAAAAEAAADg//L/AAAAAAIAAADg//P/AAAAAAIAAADh/+3/AAAAAAAAAADh/+7/AAAAAAAAAADh/+//AAAAAAAAAADh//D/AAAAAAAAAADh//H/AAAAAAEAAADh//L/AAAAAAIAAADh//P/AAAAAAIAAADi/+3/AAAAAAAAAADi/+7/AAAAAAAAAADi/+//AAAAAAAAAADi//D/AAAAAAAAAADi//H/AAAAAAEAAADi//L/AAAAAAIAAADi//P/AAAAAAIAAADj/+3/AAAAAAAAAADj/+7/AAAAAAAAAADj/+//AAAAAAAAAADj//D/AAAAAAAAAADj//H/AAAAAAEAAADj//L/AAAAAAIAAADj//P/AAAAAAIAAADk/+3/AAAAAAAAAADk/+7/AAAAAAAAAADk/+//AAAAAAAAAADk//D/AAAAAAAAAADk//H/AAAAAAEAAADk//L/AAAAAAIAAADk//P/AAAAAAIAAADl/+3/AAAAAAAAAADl/+7/AAAAAAAAAADl/+//AAAAAAAAAADl//D/AAAAAAAAAADl//H/AAAAAAEAAADl//L/AAAAAAIAAADl//P/AAAAAAIAAADm/+3/AAAAAAAAAADm/+7/AAAAAAAAAADm/+//AAAAAAAAAADm//D/AAAAAAAAAADm//H/AAAAAAEAAADm//L/AAAAAAIAAADm//P/AAAAAAIAAADn/+3/AAAAAAAAAADn/+7/AAAAAAAAAADn/+//AAAAAAAAAADn//D/AAAAAAAAAADn//H/AAAAAAEAAADn//L/AAAAAAIAAADn//P/AAAAAAIAAADo/+3/AAAAAAAAAADo/+7/AAAAAAAAAADo/+//AAAAAAAAAADo//D/AAAAAAAAAADo//H/AAAAAAEAAADo//L/AAAAAAIAAADo//P/AAAAAAIAAADp/+3/AAAAAAAAAADp/+7/AAAAAAAAAADp/+//AAAAAAAAAADp//D/AAAAAAAAAADp//H/AAAAAAEAAADp//L/AAAAAAIAAADp//P/AAAAAAIAAADq/+3/AAAAAAAAAADq/+7/AAAAAAAAAADq/+//AAAAAAAAAADq//D/AAAAAAAAAADq//H/AAAAAAEAAADq//L/AAAAAAIAAADq//P/AAAAAAIAAADr/+3/AAAAAAAAAADr/+7/AAAAAAAAAADr/+//AAAAAAAAAADr//D/AAAAAAAAAADr//H/AAAAAAEAAADr//L/AAAAAAIAAADr//P/AAAAAAIAAADs/+3/AAAAAAAAAADs/+7/AAAAAAAAAADs/+//AAAAAAAAAADs//D/AAAAAAAAAADs//H/AAAAAAEAAADs//L/AAAAAAIAAADs//P/AAAAAAIAAADt/+3/AAAAAAAAAADt/+7/AAAAAAAAAADt/+//AAAAAAAAAADt//D/AAAAAAAAAADt//H/AAAAAAEAAADt//L/AAAAAAIAAADt//P/AAAAAAIAAADu/+3/AAAAAAAAAADu/+7/AAAAAAAAAADu/+//AAAAAAAAAADu//D/AAAAAAAAAADu//H/AAAAAAEAAADu//L/AAAAAAIAAADu//P/AAAAAAIAAADv/+3/AAAAAAAAAADv/+7/AAAAAAAAAADv/+//AAAAAAAAAADv//D/AAAAAAAAAADv//H/AAAAAAEAAADv//L/AAAAAAIAAADv//P/AAAAAAIAAADw/+3/AAAAAAAAAADw/+7/AAAAAAAAAADw/+//AAAAAAAAAADw//D/AAAAAAAAAADw//H/AAAAAAEAAADw//L/AAAAAAIAAADw//P/AAAAAAIAAADx/+3/AAAAAAAAAADx/+7/AAAAAAAAAADx/+//AAAAAAAAAADx//D/AAAAAAAAAADx//H/AAAAAAEAAADx//L/AAAAAAIAAADx//P/AAAAAAIAAADy/+3/AAAAAAAAAADy/+7/AAAAAAAAAADy/+//AAAAAAAAAADy//D/AAAAAAAAAADy//H/AAAAAAEAAADy//L/AAAAAAIAAADy//P/AAAAAAIAAADz/+3/AAAAAAAAAADz/+7/AAAAAAAAAADz/+//AAAAAAAAAADz//D/AAAAAAAAAADz//H/AAAAAAEAAADz//L/AAAAAAIAAADz//P/AAAAAAIAAAD0/+3/AAAAAAAAAAD0/+7/AAAAAAAAAAD0/+//AAAAAAAAAAD0//D/AAAAAAAAAAD0//H/AAAAAAEAAAD0//L/AAAAAAIAAAD0//P/AAAAAAIAAAD1/+3/AAAAAAAAAAD1/+7/AAAAAAAAAAD1/+//AAAAAAAAAAD1//D/AAAAAAAAAAD1//H/AAAAAAEAAAD1//L/AAAAAAIAAAD1//P/AAAAAAIAAAD2/+3/AAAAAAAAAAD2/+7/AAAAAAAAAAD2/+//AAAAAAAAAAD2//D/AAAAAAAAAAD2//H/AAAAAAEAAAD2//L/AAAAAAIAAAD2//P/AAAAAAIAAAD3/+3/AAAAAAAAAAD3/+7/AAAAAAAAAAD3/+//AAAAAAAAAAD3//D/AAAAAAAAAAD3//H/AAAAAAEAAAD3//L/AAAAAAIAAAD3//P/AAAAAAIAAAD4/+3/AAAAAAAAAAD4/+7/AAAAAAAAAAD4/+//AAAAAAAAAAD4//D/AAAAAAAAAAD4//H/AAAAAAEAAAD4//L/AAAAAAIAAAD4//P/AAAAAAIAAAD5/+3/AAAAAAAAAAD5/+7/AAAAAAAAAAD5/+//AAAAAAAAAAD5//D/AAAAAAAAAAD5//H/AAAAAAEAAAD5//L/AAAAAAIAAAD5//P/AAAAAAIAAAD6/+3/AAAAAAAAAAD6/+7/AAAAAAAAAAD6/+//AAAAAAAAAAD6//D/AAAAAAAAAAD6//H/AAAAAAEAAAD6//L/AAAAAAIAAAD6//P/AAAAAAIAAAD7/+3/AAAAAAAAAAD7/+7/AAAAAAAAAAD7/+//AAAAAAAAAAD7//D/AAAAAAAAAAD7//H/AAAAAAEAAAD7//L/AAAAAAIAAAD7//P/AAAAAAIAAAD8/+3/AAAAAAAAAAD8/+7/AAAAAAAAAAD8/+//AAAAAAAAAAD8//D/AAAAAAAAAAD8//H/AAAAAAEAAAD8//L/AAAAAAIAAAD8//P/AAAAAAIAAAD9/+3/AAAAAAAAAAD9/+7/AAAAAAAAAAD9/+//AAAAAAAAAAD9//D/AAAAAAAAAAD9//H/AAAAAAEAAAD9//L/AAAAAAIAAAD9//P/AAAAAAIAAAD+/+3/AAAAAAAAAAD+/+7/AAAAAAAAAAD+/+//AAAAAAAAAAD+//D/AAAAAAAAAAD+//H/AAAAAAEAAAD+//L/AAAAAAIAAAD+//P/AAAAAAIAAAD//+3/AAAAAAAAAAD//+7/AAAAAAAAAAD//+//AAAAAAAAAAD///D/AAAAAAAAAAD///H/AAAAAAEAAAD///L/AAAAAAIAAAD///P/AAAAAAIAAAAAAO3/AAAAAAAAAAAAAO7/AAAAAAAAAAAAAO//AAAAAAAAAAAAAPD/AAAAAAAAAAAAAPH/AAAAAAEAAAAAAPL/AAAAAAIAAAAAAPP/AAAAAAIAAAABAO3/AAAAAAAAAAABAO7/AAAAAAAAAAABAO//AAAAAAAAAAABAPD/AAAAAAAAAAABAPH/AAAAAAEAAAABAPL/AAAAAAIAAAABAPP/AAAAAAIAAAACAO3/AAAAAAAAAAACAO7/AAAAAAAAAAACAO//AAAAAAAAAAACAPD/AAAAAAAAAAACAPH/AAAAAAEAAAACAPL/AAAAAAIAAAACAPP/AAAAAAIAAAADAO3/AAAAAAAAAAADAO7/AAAAAAAAAAADAO//AAAAAAAAAAADAPD/AAAAAAAAAAADAPH/AAAAAAEAAAADAPL/AAAAAAIAAAADAPP/AAAAAAIAAAAEAO3/AAAAAAAAAAAEAO7/AAAAAAAAAAAEAO//AAAAAAAAAAAEAPD/AAAAAAAAAAAEAPH/AAAAAAEAAAAEAPL/AAAAAAIAAAAEAPP/AAAAAAIAAAAFAO3/AAAAAAAAAAAFAO7/AAAAAAAAAAAFAO//AAAAAAAAAAAFAPD/AAAAAAAAAAAFAPH/AAAAAAEAAAAFAPL/AAAAAAIAAAAFAPP/AAAAAAIAAAAGAO3/AAAAAAAAAAAGAO7/AAAAAAAAAAAGAO//AAAAAAAAAAAGAPD/AAAAAAAAAAAGAPH/AAAAAAEAAAAGAPL/AAAAAAIAAAAGAPP/AAAAAAIAAAAHAO3/AAAAAAAAAAAHAO7/AAAAAAAAAAAHAO//AAAAAAAAAAAHAPD/AAAAAAAAAAAHAPH/AAAAAAEAAAAHAPL/AAAAAAIAAAAHAPP/AAAAAAIAAAAIAO3/AAAAAAAAAAAIAO7/AAAAAAAAAAAIAO//AAAAAAAAAAAIAPD/AAAAAAAAAAAIAPH/AAAAAAEAAAAIAPL/AAAAAAIAAAAIAPP/AAAAAAIAAAAJAO3/AAAAAAAAAAAJAO7/AAAAAAAAAAAJAO//AAAAAAAAAAAJAPD/AAAAAAAAAAAJAPH/AAAAAAEAAAAJAPL/AAAAAAIAAAAJAPP/AAAAAAIAAAAKAO3/AAAAAAAAAAAKAO7/AAAAAAAAAAAKAO//AAAAAAAAAAAKAPD/AAAAAAAAAAAKAPH/AAAAAAEAAAAKAPL/AAAAAAIAAAAKAPP/AAAAAAIAAAALAO3/AAAAAAAAAAALAO7/AAAAAAAAAAALAO//AAAAAAAAAAALAPD/AAAAAAAAAAALAPH/AAAAAAEAAAALAPL/AAAAAAIAAAALAPP/AAAAAAIAAAAMAO3/AAAAAAAAAAAMAO7/AAAAAAAAAAAMAO//AAAAAAAAAAAMAPD/AAAAAAAAAAAMAPH/AAAAAAEAAAAMAPL/AAAAAAIAAAAMAPP/AAAAAAIAAAANAO3/AAAAAAAAAAANAO7/AAAAAAAAAAANAO//AAAAAAAAAAANAPD/AAAAAAAAAAANAPH/AAAAAAEAAAANAPL/AAAAAAIAAAANAPP/AAAAAAIAAAAOAO3/AAAAAAAAAAAOAO7/AAAAAAAAAAAOAO//AAAAAAAAAAAOAPD/AAAAAAAAAAAOAPH/AAAAAAEAAAAOAPL/AAAAAAIAAAAOAPP/AAAAAAIAAAAPAO3/AAAAAAAAAAAPAO7/AAAAAAAAAAAPAO//AAAAAAAAAAAPAPD/AAAAAAAAAAAPAPH/AAAAAAEAAAAPAPL/AAAAAAIAAAAPAPP/AAAAAAIAAAAQAO3/AAAAAAAAAAAQAO7/AAAAAAAAAAAQAO//AAAAAAAAAAAQAPD/AAAAAAAAAAAQAPH/AAAAAAEAAAAQAPL/AAAAAAIAAAAQAPP/AAAAAAIAAAARAO3/AAAAAAAAAAARAO7/AAAAAAAAAAARAO//AAAAAAAAAAARAPD/AAAAAAAAAAARAPH/AAAAAAEAAAARAPL/AAAAAAIAAAARAPP/AAAAAAIAAAASAO3/AAAAAAAAAAASAO7/AAAAAAAAAAASAO//AAAAAAAAAAASAPD/AAAAAAAAAAASAPH/AAAAAAEAAAASAPL/AAAAAAIAAAASAPP/AAAAAAIAAAATAO3/AAAAAAAAAAATAO7/AAAAAAAAAAATAO//AAAAAAAAAAATAPD/AAAAAAAAAAATAPH/AAAAAAEAAAATAPL/AAAAAAIAAAATAPP/AAAAAAIAAAAUAO3/AAAAAAAAAAAUAO7/AAAAAAAAAAAUAO//AAAAAAAAAAAUAPD/AAAAAAAAAAAUAPH/AAAAAAEAAAAUAPL/AAAAAAIAAAAUAPP/AAAAAAIAAAAVAO3/AAAAAAAAAAAVAO7/AAAAAAAAAAAVAO//AAAAAAAAAAAVAPD/AAAAAAAAAAAVAPH/AAAAAAEAAAAVAPL/AAAAAAIAAAAVAPP/AAAAAAIAAAAWAO3/AAAAAAAAAAAWAO7/AAAAAAAAAAAWAO//AAAAAAAAAAAWAPD/AAAAAAAAAAAWAPH/AAAAAAEAAAAWAPL/AAAAAAIAAAAWAPP/AAAAAAIAAAAXAO3/AAAAAAAAAAAXAO7/AAAAAAAAAAAXAO//AAAAAAAAAAAXAPD/AAAAAAAAAAAXAPH/AAAAAAEAAAAXAPL/AAAAAAIAAAAXAPP/AAAAAAIAAAAYAO3/AAAAAAAAAAAYAO7/AAAAAAAAAAAYAO//AAAAAAAAAAAYAPD/AAAAAAAAAAAYAPH/AAAAAAEAAAAYAPL/AAAAAAIAAAAYAPP/AAAAAAIAAAAZAO3/AAAAAAAAAAAZAO7/AAAAAAAAAAAZAO//AAAAAAAAAAAZAPD/AAAAAAAAAAAZAPH/AAAAAAEAAAAZAPL/AAAAAAIAAAAZAPP/AAAAAAIAAAAaAO3/AAAAAAAAAAAaAO7/AAAAAAAAAAAaAO//AAAAAAAAAAAaAPD/AAAAAAAAAAAaAPH/AAAAAAEAAAAaAPL/AAAAAAIAAAAaAPP/AAAAAAIAAAAbAO3/AAAAAAAAAAAbAO7/AAAAAAAAAAAbAO//AAAAAAAAAAAbAPD/AAAAAAAAAAAbAPH/AAAAAAEAAAAbAPL/AAAAAAIAAAAbAPP/AAAAAAIAAAAcAO3/AAAAAAAAAAAcAO7/AAAAAAAAAAAcAO//AAAAAAAAAAAcAPD/AAAAAAAAAAAcAPH/AAAAAAEAAAAcAPL/AAAAAAIAAAAcAPP/AAAAAAIAAAAdAO3/AAAAAAAAAAAdAO7/AAAAAAAAAAAdAO//AAAAAAAAAAAdAPD/AAAAAAAAAAAdAPH/AAAAAAEAAAAdAPL/AAAAAAIAAAAdAPP/AAAAAAIAAAAeAO3/AAAAAAAAAAAeAO7/AAAAAAAAAAAeAO//AAAAAAAAAAAeAPD/AAAAAAAAAAAeAPH/AAAAAAEAAAAeAPL/AAAAAAIAAAAeAPP/AAAAAAIAAAAfAO3/AAAAAAAAAAAfAO7/AAAAAAAAAAAfAO//AAAAAAAAAAAfAPD/AAAAAAAAAAAfAPH/AAAAAAEAAAAfAPL/AAAAAAIAAAAfAPP/AAAAAAIAAAAgAO3/AAAAAAAAAAAgAO7/AAAAAAAAAAAgAO//AAAAAAAAAAAgAPD/AAAAAAAAAAAgAPH/AAAAAAEAAAAgAPL/AAAAAAIAAAAgAPP/AAAAAAIAAAAhAO3/AAAAAAAAAAAhAO7/AAAAAAAAAAAhAO//AAAAAAAAAAAhAPD/AAAAAAAAAAAhAPH/AAAAAAEAAAAhAPL/AAAAAAIAAAAhAPP/AAAAAAIAAAAiAO3/AAAAAAAAAAAiAO7/AAAAAAAAAAAiAO//AAAAAAAAAAAiAPD/AAAAAAAAAAAiAPH/AAAAAAEAAAAiAPL/AAAAAAIAAAAiAPP/AAAAAAIAAAAjAO3/AAAAAAAAAAAjAO7/AAAAAAAAAAAjAO//AAAAAAAAAAAjAPD/AAAAAAAAAAAjAPH/AAAAAAEAAAAjAPL/AAAAAAIAAAAjAPP/AAAAAAIAAAAkAO3/AAAAAAAAAAAkAO7/AAAAAAAAAAAkAO//AAAAAAAAAAAkAPD/AAAAAAAAAAAkAPH/AAAAAAEAAAAkAPL/AAAAAAIAAAAkAPP/AAAAAAIAAAAlAO3/AAAAAAAAAAAlAO7/AAAAAAAAAAAlAO//AAAAAAAAAAAlAPD/AAAAAAAAAAAlAPH/AAAAAAEAAAAlAPL/AAAAAAIAAAAlAPP/AAAAAAIAAAAmAO3/AAAAAAAAAAAmAO7/AAAAAAAAAAAmAO//AAAAAAAAAAAmAPD/AAAAAAAAAAAmAPH/AAAAAAEAAAAmAPL/AAAAAAIAAAAmAPP/AAAAAAIAAAAnAO3/AAAAAAAAAAAnAO7/AAAAAAAAAAAnAO//AAAAAAAAAAAnAPD/AAAAAAAAAAAnAPH/AAAAAAEAAAAnAPL/AAAAAAIAAAAnAPP/AAAAAAIAAAAoAO3/AAAAAAAAAAAoAO7/AAAAAAAAAAAoAO//AAAAAAAAAAAoAPD/AAAAAAAAAAAoAPH/AAAAAAEAAAAoAPL/AAAAAAIAAAAoAPP/AAAAAAIAAAApAO3/AAAAAAAAAAApAO7/AAAAAAAAAAApAO//AAAAAAAAAAApAPD/AAAAAAAAAAApAPH/AAAAAAEAAAApAPL/AAAAAAIAAAApAPP/AAAAAAIAAAAqAO3/AAAAAAAAAAAqAO7/AAAAAAAAAAAqAO//AAAAAAAAAAAqAPD/AAAAAAAAAAAqAPH/AAAAAAEAAAAqAPL/AAAAAAIAAAAqAPP/AAAAAAIAAAArAO3/AAAAAAAAAAArAO7/AAAAAAAAAAArAO//AAAAAAAAAAArAPD/AAAAAAAAAAArAPH/AAAAAAEAAAArAPL/AAAAAAIAAAArAPP/AAAAAAIAAAAsAO3/AAAAAAAAAAAsAO7/AAAAAAAAAAAsAO//AAAAAAAAAAAsAPD/AAAAAAAAAAAsAPH/AAAAAAEAAAAsAPL/AAAAAAIAAAAsAPP/AAAAAAIAAAAtAO3/AAAAAAAAAAAtAO7/AAAAAAAAAAAtAO//AAAAAAAAAAAtAPD/AAAAAAAAAAAtAPH/AAAAAAEAAAAtAPL/AAAAAAIAAAAtAPP/AAAAAAIAAAAuAO3/AAAAAAAAAAAuAO7/AAAAAAAAAAAuAO//AAAAAAAAAAAuAPD/AAAAAAAAAAAuAPH/AAAAAAEAAAAuAPL/AAAAAAIAAAAuAPP/AAAAAAIAAAAvAO3/AAAAAAAAAAAvAO7/AAAAAAAAAAAvAO//AAAAAAAAAAAvAPD/AAAAAAAAAAAvAPH/AAAAAAEAAAAvAPL/AAAAAAIAAAAvAPP/AAAAAAIAAAAwAO3/AAAAAAAAAAAwAO7/AAAAAAAAAAAwAO//AAAAAAAAAAAwAPD/AAAAAAAAAAAwAPH/AAAAAAEAAAAwAPL/AAAAAAIAAAAwAPP/AAAAAAIAAAAxAO3/AAAAAAAAAAAxAO7/AAAAAAAAAAAxAO//AAAAAAAAAAAxAPD/AAAAAAAAAAAxAPH/AAAAAAEAAAAxAPL/AAAAAAIAAAAxAPP/AAAAAAIAAAAyAO3/AAAAAAAAAAAyAO7/AAAAAAAAAAAyAO//AAAAAAAAAAAyAPD/AAAAAAAAAAAyAPH/AAAAAAEAAAAyAPL/AAAAAAIAAAAyAPP/AAAAAAIAAAAzAO3/AAAAAAAAAAAzAO7/AAAAAAAAAAAzAO//AAAAAAAAAAAzAPD/AAAAAAAAAAAzAPH/AAAAAAEAAAAzAPL/AAAAAAIAAAAzAPP/AAAAAAIAAAA0AO3/AAAAAAAAAAA0AO7/AAAAAAAAAAA0AO//AAAAAAAAAAA0APD/AAAAAAAAAAA0APH/AAAAAAEAAAA0APL/AAAAAAIAAAA0APP/AAAAAAIAAAA1AO3/AAAAAAAAAAA1AO7/AAAAAAAAAAA1AO//AAAAAAAAAAA1APD/AAAAAAAAAAA1APH/AAAAAAEAAAA1APL/AAAAAAIAAAA1APP/AAAAAAIAAAA2AO3/AAAAAAAAAAA2AO7/AAAAAAAAAAA2AO//AAAAAAAAAAA2APD/AAAAAAAAAAA2APH/AAAAAAEAAAA2APL/AAAAAAIAAAA2APP/AAAAAAIAAAA3AO3/AAAAAAAAAAA3AO7/AAAAAAAAAAA3AO//AAAAAAAAAAA3APD/AAAAAAAAAAA3APH/AAAAAAEAAAA3APL/AAAAAAIAAAA3APP/AAAAAAIAAAA4AO3/AAAAAAAAAAA4AO7/AAAAAAAAAAA4AO//AAAAAAAAAAA4APD/AAAAAAAAAAA4APH/AAAAAAEAAAA4APL/AAAAAAIAAAA4APP/AAAAAAIAAAA5AO3/AAAAAAAAAAA5AO7/AAAAAAAAAAA5AO//AAAAAAAAAAA5APD/AAAAAAAAAAA5APH/AAAAAAEAAAA5APL/AAAAAAIAAAA5APP/AAAAAAIAAAA6AO3/AAAAAAAAAAA6AO7/AAAAAAAAAAA6AO//AAAAAAAAAAA6APD/AAAAAAAAAAA6APH/AAAAAAEAAAA6APL/AAAAAAIAAAA6APP/AAAAAAIAAAA7AO3/AAAAAAAAAAA7AO7/AAAAAAAAAAA7AO//AAAAAAAAAAA7APD/AAAAAAAAAAA7APH/AAAAAAEAAAA7APL/AAAAAAIAAAA7APP/AAAAAAIAAAA8AO3/AAAAAAAAAAA8AO7/AAAAAAAAAAA8AO//AAAAAAAAAAA8APD/AAAAAAAAAAA8APH/AAAAAAEAAAA8APL/AAAAAAIAAAA8APP/AAAAAAIAAAA9AO3/AAAAAAAAAAA9AO7/AAAAAAAAAAA9AO//AAAAAAAAAAA9APD/AAAAAAAAAAA9APH/AAAAAAEAAAA9APL/AAAAAAIAAAA9APP/AAAAAAIAAAA+AO3/AAAAAAAAAAA+AO7/AAAAAAAAAAA+AO//AAAAAAAAAAA+APD/AAAAAAAAAAA+APH/AAAAAAEAAAA+APL/AAAAAAIAAAA+APP/AAAAAAIAAAA/AO3/AAAAAAAAAAA/AO7/AAAAAAAAAAA/AO//AAAAAAAAAAA/APD/AAAAAAAAAAA/APH/AAAAAAEAAAA/APL/AAAAAAIAAAA/APP/AAAAAAIAAABAAO3/AAAAAAAAAABAAO7/AAAAAAAAAABAAO//AAAAAAAAAABAAPD/AAAAAAAAAABAAPH/AAAAAAEAAABAAPL/AAAAAAIAAABAAPP/AAAAAAIAAABBAO3/AAAAAAAAAABBAO7/AAAAAAAAAABBAO//AAAAAAAAAABBAPD/AAAAAAAAAABBAPH/AAAAAAEAAABBAPL/AAAAAAIAAABBAPP/AAAAAAIAAABCAO3/AAAAAAAAAABCAO7/AAAAAAAAAABCAO//AAAAAAAAAABCAPD/AAAAAAAAAABCAPH/AAAAAAEAAABCAPL/AAAAAAIAAABCAPP/AAAAAAIAAABDAO3/AAAAAAAAAABDAO7/AAAAAAAAAABDAO//AAAAAAAAAABDAPD/AAAAAAAAAABDAPH/AAAAAAEAAABDAPL/AAAAAAIAAABDAPP/AAAAAAIAAABEAO3/AAAAAAAAAABEAO7/AAAAAAAAAABEAO//AAAAAAAAAABEAPD/AAAAAAAAAABEAPH/AAAAAAEAAABEAPL/AAAAAAIAAABEAPP/AAAAAAIAAABFAO3/AAAAAAAAAABFAO7/AAAAAAAAAABFAO//AAAAAAAAAABFAPD/AAAAAAAAAABFAPH/AAAAAAEAAABFAPL/AAAAAAIAAABFAPP/AAAAAAIAAABGAO3/AAAAAAAAAABGAO7/AAAAAAAAAABGAO//AAAAAAAAAABGAPD/AAAAAAAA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AAAMABIAAAAAAAYAAAAMABMAAAAAAAYAAAANABIAAAAAAAYAAAANABMAAAAAAAYAAAAOABIAAAAAAAYAAAAOABMAAAAAAAYAAAAPABIAAAAAAAYAAAAPABMAAAAAAAYAAAAQABIAAAAAAAYAAAAQABMAAAAAAAYAAAARABIAAAAAAAYAAAARABMAAAAAAAYAAAASABIAAAAAAAYAAAASABMAAAAAAAYAAAATABIAAAAAAAYAAAATABMAAAAAAAYAAAAUABIAAAAAAAYAAAAUABMAAAAAAAYAAAAVABIAAAAAAAYAAAAVABMAAAAAAAYAAAAWABIAAAAAAAYAAAAWABMAAAAAAAYAAAAXABIAAAAAAAYAAAAXABMAAAAAAAYAAAAYABIAAAAAAAYAAAAYABMAAAAAAAYAAAAZABIAAAAAAAYAAAAZABMAAAAAAAYAAAAaABIAAAAAAAYAAAAaABMAAAAAAAYAAAAbABIAAAAAAAYAAAAbABMAAAAAAAYAAAAcABIAAAAAAAYAAAAcABMAAAAAAAYAAAAdABIAAAAAAAYAAAAdABMAAAAAAAYAAAAeABIAAAAAAAYAAAAeABMAAAAAAAYAAAAfABIAAAAAAAYAAAAfABMAAAAAAAYAAAAgABIAAAAAAAYAAAAgABMAAAAAAAYAAAAhABIAAAAAAAYAAAAhABMAAAAAAAYAAAAiABIAAAAAAAYAAAAiABMAAAAAAAYAAAAjABIAAAAAAAYAAAAjABMAAAAAAAYAAAAkABIAAAAAAAYAAAAkABMAAAAAAAYAAAAlABIAAAAAAAYAAAAlABMAAAAAAAYAAAAmABIAAAAAAAYAAAAmABMAAAAAAAYAAAAnABIAAAAAAAYAAAAnABMAAAAAAAYAAAAoABIAAAAAAAYAAAAoABMAAAAAAAYAAAApABIAAAAAAAYAAAApABMAAAAAAAYAAAAqABIAAAAAAAYAAAAqABMAAAAAAAYAAAArABIAAAAAAAYAAAArABMAAAAAAAYAAAAsABIAAAAAAAYAAAAsABMAAAAAAAYAAAAtABIAAAAAAAYAAAAtABMAAAAAAAYAAAAuABIAAAAAAAYAAAAuABMAAAAAAAYAAAAvABIAAAAAAAYAAAAvABMAAAAAAAYAAAAwABIAAAAAAAYAAAAwABMAAAAAAAYAAAAxABIAAAAAAAYAAAAxABMAAAAAAAYAAAAyABIAAAAAAAYAAAAyABMAAAAAAAYAAAAzABIAAAAAAAYAAAAzABMAAAAAAAYAAAA0ABIAAAAAAAYAAAA0ABMAAAAAAAYAAAA1ABIAAAAAAAYAAAA1ABMAAAAAAAYAAAA2ABIAAAAAAAYAAAA2ABMAAAAAAAYAAAA3ABIAAAAAAAYAAAA3ABMAAAAAAAYAAAA4ABIAAAAAAAYAAAA4ABMAAAAAAAYAAAA5ABIAAAAAAAYAAAA5ABMAAAAAAAYAAAA6ABIAAAAAAAYAAAA6ABMAAAAAAAYAAAA7ABIAAAAAAAYAAAA7ABMAAAAAAAYAAAA8ABIAAAAAAAYAAAA8ABMAAAAAAAYAAAA9ABIAAAAAAAYAAAA9ABMAAAAAAAYAAAA+ABIAAAAAAAYAAAA+ABMAAAAAAAYAAAA/ABIAAAAAAAYAAAA/ABMAAAAAAAYAAABAABIAAAAAAAYAAABAABMAAAAAAAYAAABBABIAAAAAAAYAAABBABMAAAAAAAYAAABCABIAAAAAAAYAAABCABMAAAAAAAYAAABDABIAAAAAAAYAAABDABMAAAAAAAYAAABEABIAAAAAAAYAAABEABMAAAAAAAYAAABFABIAAAAAAAYAAABFABMAAAAAAAYAAABGABIAAAAAAAYAAABGABMAAAAAAAYAAABHABIAAAAAAAYAAABHABMAAAAAAAYAAADG/xQAAAAAAAYAAADG/xUAAAAAAAYAAADG/xYAAAAAAAYAAADH/xQAAAAAAAYAAADH/xUAAAAAAAYAAADH/xYAAAAAAAYAAADI/xQAAAAAAAYAAADI/xUAAAAAAAYAAADI/xYAAAAAAAYAAADJ/xQAAAAAAAYAAADJ/xUAAAAAAAYAAADJ/xYAAAAAAAYAAADK/xQAAAAAAAYAAADK/xUAAAAAAAYAAADK/xYAAAAAAAYAAADL/xQAAAAAAAYAAADL/xUAAAAAAAYAAADL/xYAAAAAAAYAAADM/xQAAAAAAAYAAADM/xUAAAAAAAYAAADM/xYAAAAAAAYAAADN/xQAAAAAAAYAAADN/xUAAAAAAAYAAADN/xYAAAAAAAYAAADO/xQAAAAAAAYAAADO/xUAAAAAAAYAAADO/xYAAAAAAAYAAADP/xQAAAAAAAYAAADP/xUAAAAAAAYAAADP/xYAAAAAAAYAAADQ/xQAAAAAAAYAAADQ/xUAAAAAAAYAAADQ/xYAAAAAAAYAAADR/xQAAAAAAAYAAADR/xUAAAAAAAYAAADR/xYAAAAAAAYAAADS/xQAAAAAAAYAAADS/xUAAAAAAAYAAADS/xYAAAAAAAYAAADT/xQAAAAAAAYAAADT/xUAAAAAAAYAAADT/xYAAAAAAAYAAADU/xQAAAAAAAYAAADU/xUAAAAAAAYAAADU/xYAAAAAAAYAAADV/xQAAAAAAAYAAADV/xUAAAAAAAYAAADV/xYAAAAAAAYAAADW/xQAAAAAAAYAAADW/xUAAAAAAAYAAADW/xYAAAAAAAYAAADX/xQAAAAAAAYAAADX/xUAAAAAAAYAAADX/xYAAAAAAAYAAADY/xQAAAAAAAYAAADY/xUAAAAAAAYAAADY/xYAAAAAAAYAAADZ/xQAAAAAAAYAAADZ/xUAAAAAAAYAAADZ/xYAAAAAAAYAAADa/xQAAAAAAAYAAADa/xUAAAAAAAYAAADa/xYAAAAAAAYAAADb/xQAAAAAAAYAAADb/xUAAAAAAAYAAADb/xYAAAAAAAYAAADc/xQAAAAAAAYAAADc/xUAAAAAAAYAAADc/xYAAAAAAAYAAADd/xQAAAAAAAYAAADd/xUAAAAAAAYAAADd/xYAAAAAAAYAAADe/xQAAAAAAAYAAADe/xUAAAAAAAYAAADe/xYAAAAAAAYAAADf/xQAAAAAAAYAAADf/xUAAAAAAAYAAADf/xYAAAAAAAYAAADg/xQAAAAAAAYAAADg/xUAAAAAAAYAAADg/xYAAAAAAAYAAADh/xQAAAAAAAYAAADh/xUAAAAAAAYAAADh/xYAAAAAAAYAAADi/xQAAAAAAAYAAADi/xUAAAAAAAYAAADi/xYAAAAAAAYAAADj/xQAAAAAAAYAAADj/xUAAAAAAAYAAADj/xYAAAAAAAYAAADk/xQAAAAAAAYAAADk/xUAAAAAAAYAAADk/xYAAAAAAAYAAADl/xQAAAAAAAYAAADl/xUAAAAAAAYAAADl/xYAAAAAAAYAAADm/xQAAAAAAAYAAADm/xUAAAAAAAYAAADm/xYAAAAAAAYAAADn/xQAAAAAAAYAAADn/xUAAAAAAAYAAADn/xYAAAAAAAYAAADo/xQAAAAAAAYAAADo/xUAAAAAAAYAAADo/xYAAAAAAAYAAADp/xQAAAAAAAYAAADp/xUAAAAAAAYAAADp/xYAAAAAAAYAAADq/xQAAAAAAAYAAADq/xUAAAAAAAYAAADq/xYAAAAAAAYAAADr/xQAAAAAAAYAAADr/xUAAAAAAAYAAADr/xYAAAAAAAYAAADs/xQAAAAAAAYAAADs/xUAAAAAAAYAAADs/xYAAAAAAAYAAADt/xQAAAAAAAYAAADt/xUAAAAAAAYAAADt/xYAAAAAAAYAAADu/xQAAAAAAAYAAADu/xUAAAAAAAYAAADu/xYAAAAAAAYAAADv/xQAAAAAAAYAAADv/xUAAAAAAAYAAADv/xYAAAAAAAYAAADw/xQAAAAAAAYAAADw/xUAAAAAAAYAAADw/xYAAAAAAAYAAADx/xQAAAAAAAYAAADx/xUAAAAAAAYAAADx/xYAAAAAAAYAAADy/xQAAAAAAAYAAADy/xUAAAAAAAYAAADy/xYAAAAAAAYAAADz/xQAAAAAAAYAAADz/xUAAAAAAAYAAADz/xYAAAAAAAYAAAD0/xQAAAAAAAYAAAD0/xUAAAAAAAYAAAD0/xYAAAAAAAYAAAD1/xQAAAAAAAYAAAD1/xUAAAAAAAYAAAD1/xYAAAAAAAYAAAD2/xQAAAAAAAYAAAD2/xUAAAAAAAYAAAD2/xYAAAAAAAYAAAD3/xQAAAAAAAYAAAD3/xUAAAAAAAYAAAD3/xYAAAAAAAYAAAD4/xQAAAAAAAYAAAD4/xUAAAAAAAYAAAD4/xYAAAAAAAYAAAD5/xQAAAAAAAYAAAD5/xUAAAAAAAYAAAD5/xYAAAAAAAYAAAD6/xQAAAAAAAYAAAD6/xUAAAAAAAYAAAD6/xYAAAAAAAYAAAD7/xQAAAAAAAYAAAD7/xUAAAAAAAYAAAD7/xYAAAAAAAYAAAD8/xQAAAAAAAYAAAD8/xUAAAAAAAYAAAD8/xYAAAAAAAYAAAD9/xQAAAAAAAYAAAD9/xUAAAAAAAYAAAD9/xYAAAAAAAYAAAD+/xQAAAAAAAYAAAD+/xUAAAAAAAYAAAD+/xYAAAAAAAYAAAD//xQAAAAAAAYAAAD//xUAAAAAAAYAAAD//xYAAAAAAAYAAAAAABQAAAAAAAYAAAAAABUAAAAAAAYAAAAAABYAAAAAAAYAAAABABQAAAAAAAYAAAABABUAAAAAAAYAAAABABYAAAAAAAYAAAACABQAAAAAAAYAAAACABUAAAAAAAYAAAACABYAAAAAAAYAAAADABQAAAAAAAYAAAADABUAAAAAAAYAAAADABYAAAAAAAYAAAAEABQAAAAAAAYAAAAEABUAAAAAAAYAAAAEABYAAAAAAAYAAAAFABQAAAAAAAYAAAAFABUAAAAAAAYAAAAFABYAAAAAAAYAAAAGABQAAAAAAAYAAAAGABUAAAAAAAYAAAAGABYAAAAAAAYAAAAHABQAAAAAAAYAAAAHABUAAAAAAAYAAAAHABYAAAAAAAYAAAAIABQAAAAAAAYAAAAIABUAAAAAAAYAAAAIABYAAAAAAAYAAAAJABQAAAAAAAYAAAAJABUAAAAAAAYAAAAJABYAAAAAAAYAAAAKABQAAAAAAAYAAAAKABUAAAAAAAYAAAAKABYAAAAAAAYAAAALABQAAAAAAAYAAAALABUAAAAAAAYAAAALABYAAAAAAAYAAAAMABQAAAAAAAYAAAAMABUAAAAAAAYAAAAMABYAAAAAAAYAAAANABQAAAAAAAYAAAANABUAAAAAAAYAAAANABYAAAAAAAYAAAAOABQAAAAAAAYAAAAOABUAAAAAAAYAAAAOABYAAAAAAAYAAAAPABQAAAAAAAYAAAAPABUAAAAAAAYAAAAPABYAAAAAAAYAAAAQABQAAAAAAAYAAAAQABUAAAAAAAYAAAAQABYAAAAAAAYAAAARABQAAAAAAAYAAAARABUAAAAAAAYAAAARABYAAAAAAAYAAAASABQAAAAAAAYAAAASABUAAAAAAAYAAAASABYAAAAAAAYAAAATABQAAAAAAAYAAAATABUAAAAAAAYAAAATABYAAAAAAAYAAAAUABQAAAAAAAYAAAAUABUAAAAAAAYAAAAUABYAAAAAAAYAAAAVABQAAAAAAAYAAAAVABUAAAAAAAYAAAAVABYAAAAAAAYAAAAWABQAAAAAAAYAAAAWABUAAAAAAAYAAAAWABYAAAAAAAYAAAAXABQAAAAAAAYAAAAXABUAAAAAAAYAAAAXABYAAAAAAAYAAAAYABQAAAAAAAYAAAAYABUAAAAAAAYAAAAYABYAAAAAAAYAAAAZABQAAAAAAAYAAAAZABUAAAAAAAYAAAAZABYAAAAAAAYAAAAaABQAAAAAAAYAAAAaABUAAAAAAAYAAAAaABYAAAAAAAYAAAAbABQAAAAAAAYAAAAbABUAAAAAAAYAAAAbABYAAAAAAAYAAAAcABQAAAAAAAYAAAAcABUAAAAAAAYAAAAcABYAAAAAAAYAAAAdABQAAAAAAAYAAAAdABUAAAAAAAYAAAAdABYAAAAAAAYAAAAeABQAAAAAAAYAAAAeABUAAAAAAAYAAAAeABYAAAAAAAYAAAAfABQAAAAAAAYAAAAfABUAAAAAAAYAAAAfABYAAAAAAAYAAAAgABQAAAAAAAYAAAAgABUAAAAAAAYAAAAgABYAAAAAAAYAAAAhABQAAAAAAAYAAAAhABUAAAAAAAYAAAAhABYAAAAAAAYAAAAiABQAAAAAAAYAAAAiABUAAAAAAAYAAAAiABYAAAAAAAYAAAAjABQAAAAAAAYAAAAjABUAAAAAAAYAAAAjABYAAAAAAAYAAAAkABQAAAAAAAYAAAAkABUAAAAAAAYAAAAkABYAAAAAAAYAAAAlABQAAAAAAAYAAAAlABUAAAAAAAYAAAAlABYAAAAAAAYAAAAmABQAAAAAAAYAAAAmABUAAAAAAAYAAAAmABYAAAAAAAYAAAAnABQAAAAAAAYAAAAnABUAAAAAAAYAAAAnABYAAAAAAAYAAAAoABQAAAAAAAYAAAAoABUAAAAAAAYAAAAoABYAAAAAAAYAAAApABQAAAAAAAYAAAApABUAAAAAAAYAAAApABYAAAAAAAYAAAAqABQAAAAAAAYAAAAqABUAAAAAAAYAAAAqABYAAAAAAAYAAAArABQAAAAAAAYAAAArABUAAAAAAAYAAAArABYAAAAAAAYAAAAsABQAAAAAAAYAAAAsABUAAAAAAAYAAAAsABYAAAAAAAYAAAAtABQAAAAAAAYAAAAtABUAAAAAAAYAAAAtABYAAAAAAAYAAAAuABQAAAAAAAYAAAAuABUAAAAAAAYAAAAuABYAAAAAAAYAAAAvABQAAAAAAAYAAAAvABUAAAAAAAYAAAAvABYAAAAAAAYAAAAwABQAAAAAAAYAAAAwABUAAAAAAAYAAAAwABYAAAAAAAYAAAAxABQAAAAAAAYAAAAxABUAAAAAAAYAAAAxABYAAAAAAAYAAAAyABQAAAAAAAYAAAAyABUAAAAAAAYAAAAyABYAAAAAAAYAAAAzABQAAAAAAAYAAAAzABUAAAAAAAYAAAAzABYAAAAAAAYAAAA0ABQAAAAAAAYAAAA0ABUAAAAAAAYAAAA0ABYAAAAAAAYAAAA1ABQAAAAAAAYAAAA1ABUAAAAAAAYAAAA1ABYAAAAAAAYAAAA2ABQAAAAAAAYAAAA2ABUAAAAAAAYAAAA2ABYAAAAAAAYAAAA3ABQAAAAAAAYAAAA3ABUAAAAAAAYAAAA3ABYAAAAAAAYAAAA4ABQAAAAAAAYAAAA4ABUAAAAAAAYAAAA4ABYAAAAAAAYAAAA5ABQAAAAAAAYAAAA5ABUAAAAAAAYAAAA5ABYAAAAAAAYAAAA6ABQAAAAAAAYAAAA6ABUAAAAAAAYAAAA6ABYAAAAAAAYAAAA7ABQAAAAAAAYAAAA7ABUAAAAAAAYAAAA7ABYAAAAAAAYAAAA8ABQAAAAAAAYAAAA8ABUAAAAAAAYAAAA8ABYAAAAAAAYAAAA9ABQAAAAAAAYAAAA9ABUAAAAAAAYAAAA9ABYAAAAAAAYAAAA+ABQAAAAAAAYAAAA+ABUAAAAAAAYAAAA+ABYAAAAAAAYAAAA/ABQAAAAAAAYAAAA/ABUAAAAAAAYAAAA/ABYAAAAAAAYAAABAABQAAAAAAAYAAABAABUAAAAAAAYAAABAABYAAAAAAAYAAABBABQAAAAAAAYAAABBABUAAAAAAAYAAABBABYAAAAAAAYAAABCABQAAAAAAAYAAABCABUAAAAAAAYAAABCABYAAAAAAAYAAABDABQAAAAAAAYAAABDABUAAAAAAAYAAABDABYAAAAAAAYAAABEABQAAAAAAAYAAABEABUAAAAAAAYAAABEABYAAAAAAAYAAABFABQAAAAAAAYAAABFABUAAAAAAAYAAABFABYAAAAAAAYAAABGABQAAAAAAAYAAABGABUAAAAAAAYAAABGABYAAAAAAAYAAABHABQAAAAAAAYAAABHABUAAAAAAAYAAABHABYAAAAAAAYAAADG/+b/AAAAAAAAAADG/+f/AAAAAAAAAADG/+j/AAAAAAAAAADG/+n/AAAAAAAAAADG/+r/AAAAAAAAAADG/+v/AAAAAAAAAADG/+z/AAAAAAAAAADH/+b/AAAAAAAAAADH/+f/AAAAAAAAAADH/+j/AAAAAAAAAADH/+n/AAAAAAAAAADH/+r/AAAAAAAAAADH/+v/AAAAAAAAAADH/+z/AAAAAAAAAADI/+b/AAAAAAAAAADI/+f/AAAAAAAAAADI/+j/AAAAAAAAAADI/+n/AAAAAAAAAADI/+r/AAAAAAAAAADI/+v/AAAAAAAAAADI/+z/AAAAAAAAAADJ/+b/AAAAAAAAAADJ/+f/AAAAAAAAAADJ/+j/AAAAAAAAAADJ/+n/AAAAAAAAAADJ/+r/AAAAAAAAAADJ/+v/AAAAAAAAAADJ/+z/AAAAAAAAAADK/+b/AAAAAAAAAADK/+f/AAAAAAAAAADK/+j/AAAAAAAAAADK/+n/AAAAAAAAAADK/+r/AAAAAAAAAADK/+v/AAAAAAAAAADK/+z/AAAAAAAAAADL/+b/AAAAAAAAAADL/+f/AAAAAAAAAADL/+j/AAAAAAAAAADL/+n/AAAAAAAAAADL/+r/AAAAAAAAAADL/+v/AAAAAAAAAADL/+z/AAAAAAAAAADM/+b/AAAAAAAAAADM/+f/AAAAAAAAAADM/+j/AAAAAAAAAADM/+n/AAAAAAAAAADM/+r/AAAAAAAAAADM/+v/AAAAAAAAAADM/+z/AAAAAAAAAADN/+b/AAAAAAAAAADN/+f/AAAAAAAAAADN/+j/AAAAAAAAAADN/+n/AAAAAAAAAADN/+r/AAAAAAAAAADN/+v/AAAAAAAAAADN/+z/AAAAAAAAAADO/+b/AAAAAAAAAADO/+f/AAAAAAAAAADO/+j/AAAAAAAAAADO/+n/AAAAAAAAAADO/+r/AAAAAAAAAADO/+v/AAAAAAAAAADO/+z/AAAAAAAAAADP/+b/AAAAAAAAAADP/+f/AAAAAAAAAADP/+j/AAAAAAAAAADP/+n/AAAAAAAAAADP/+r/AAAAAAAAAADP/+v/AAAAAAAAAADP/+z/AAAAAAAAAADQ/+b/AAAAAAAAAADQ/+f/AAAAAAAAAADQ/+j/AAAAAAAAAADQ/+n/AAAAAAAAAADQ/+r/AAAAAAAAAADQ/+v/AAAAAAAAAADQ/+z/AAAAAAAAAADR/+b/AAAAAAAAAADR/+f/AAAAAAAAAADR/+j/AAAAAAAAAADR/+n/AAAAAAAAAADR/+r/AAAAAAAAAADR/+v/AAAAAAAAAADR/+z/AAAAAAAAAADS/+b/AAAAAAAAAADS/+f/AAAAAAAAAADS/+j/AAAAAAAAAADS/+n/AAAAAAAAAADS/+r/AAAAAAAAAADS/+v/AAAAAAAAAADS/+z/AAAAAAAAAADT/+b/AAAAAAAAAADT/+f/AAAAAAAAAADT/+j/AAAAAAAAAADT/+n/AAAAAAAAAADT/+r/AAAAAAAAAADT/+v/AAAAAAAAAADT/+z/AAAAAAAAAADU/+b/AAAAAAAAAADU/+f/AAAAAAAAAADU/+j/AAAAAAAAAADU/+n/AAAAAAAAAADU/+r/AAAAAAAAAADU/+v/AAAAAAAAAADU/+z/AAAAAAAAAADV/+b/AAAAAAAAAADV/+f/AAAAAAAAAADV/+j/AAAAAAAAAADV/+n/AAAAAAAAAADV/+r/AAAAAAAAAADV/+v/AAAAAAAAAADV/+z/AAAAAAAAAADW/+b/AAAAAAAAAADW/+f/AAAAAAAAAADW/+j/AAAAAAAAAADW/+n/AAAAAAAAAADW/+r/AAAAAAAAAADW/+v/AAAAAAAAAADW/+z/AAAAAAAAAADX/+b/AAAAAAAAAADX/+f/AAAAAAAAAADX/+j/AAAAAAAAAADX/+n/AAAAAAAAAADX/+r/AAAAAAAAAADX/+v/AAAAAAAAAADX/+z/AAAAAAAAAADY/+b/AAAAAAAAAADY/+f/AAAAAAAAAADY/+j/AAAAAAAAAADY/+n/AAAAAAAAAADY/+r/AAAAAAAAAADY/+v/AAAAAAAAAADY/+z/AAAAAAAAAADZ/+b/AAAAAAAAAADZ/+f/AAAAAAAAAADZ/+j/AAAAAAAAAADZ/+n/AAAAAAAAAADZ/+r/AAAAAAAAAADZ/+v/AAAAAAAAAADZ/+z/AAAAAAAAAADa/+b/AAAAAAAAAADa/+f/AAAAAAAAAADa/+j/AAAAAAAAAADa/+n/AAAAAAAAAADa/+r/AAAAAAAAAADa/+v/AAAAAAAAAADa/+z/AAAAAAAAAADb/+b/AAAAAAAAAADb/+f/AAAAAAAAAADb/+j/AAAAAAAAAADb/+n/AAAAAAAAAADb/+r/AAAAAAAAAADb/+v/AAAAAAAAAADb/+z/AAAAAAAAAADc/+b/AAAAAAAAAADc/+f/AAAAAAAAAADc/+j/AAAAAAAAAADc/+n/AAAAAAAAAADc/+r/AAAAAAAAAADc/+v/AAAAAAAAAADc/+z/AAAAAAAAAADd/+b/AAAAAAAAAADd/+f/AAAAAAAAAADd/+j/AAAAAAAAAADd/+n/AAAAAAAAAADd/+r/AAAAAAAAAADd/+v/AAAAAAAAAADd/+z/AAAAAAAAAADe/+b/AAAAAAAAAADe/+f/AAAAAAAAAADe/+j/AAAAAAAAAADe/+n/AAAAAAAAAADe/+r/AAAAAAAAAADe/+v/AAAAAAAAAADe/+z/AAAAAAAAAADf/+b/AAAAAAAAAADf/+f/AAAAAAAAAADf/+j/AAAAAAAAAADf/+n/AAAAAAAAAADf/+r/AAAAAAAAAADf/+v/AAAAAAAAAADf/+z/AAAAAAAAAADg/+b/AAAAAAAAAADg/+f/AAAAAAAAAADg/+j/AAAAAAAAAADg/+n/AAAAAAAAAADg/+r/AAAAAAAAAADg/+v/AAAAAAAAAADg/+z/AAAAAAAAAADh/+b/AAAAAAAAAADh/+f/AAAAAAAAAADh/+j/AAAAAAAAAADh/+n/AAAAAAAAAADh/+r/AAAAAAAAAADh/+v/AAAAAAAAAADh/+z/AAAAAAAAAADi/+b/AAAAAAAAAADi/+f/AAAAAAAAAADi/+j/AAAAAAAAAADi/+n/AAAAAAAAAADi/+r/AAAAAAAAAADi/+v/AAAAAAAAAADi/+z/AAAAAAAAAADj/+b/AAAAAAAAAADj/+f/AAAAAAAAAADj/+j/AAAAAAAAAADj/+n/AAAAAAAAAADj/+r/AAAAAAAAAADj/+v/AAAAAAAAAADj/+z/AAAAAAAAAADk/+b/AAAAAAAAAADk/+f/AAAAAAAAAADk/+j/AAAAAAAAAADk/+n/AAAAAAAAAADk/+r/AAAAAAAAAADk/+v/AAAAAAAAAADk/+z/AAAAAAAAAADl/+b/AAAAAAAAAADl/+f/AAAAAAAAAADl/+j/AAAAAAAAAADl/+n/AAAAAAAAAADl/+r/AAAAAAAAAADl/+v/AAAAAAAAAADl/+z/AAAAAAAAAADm/+b/AAAAAAAAAADm/+f/AAAAAAAAAADm/+j/AAAAAAAAAADm/+n/AAAAAAAAAADm/+r/AAAAAAAAAADm/+v/AAAAAAAAAADm/+z/AAAAAAAAAADn/+b/AAAAAAAAAADn/+f/AAAAAAAAAADn/+j/AAAAAAAAAADn/+n/AAAAAAAAAADn/+r/AAAAAAAAAADn/+v/AAAAAAAAAADn/+z/AAAAAAAAAADo/+b/AAAAAAAAAADo/+f/AAAAAAAAAADo/+j/AAAAAAAAAADo/+n/AAAAAAAAAADo/+r/AAAAAAAAAADo/+v/AAAAAAAAAADo/+z/AAAAAAAAAADp/+b/AAAAAAAAAADp/+f/AAAAAAAAAADp/+j/AAAAAAAAAADp/+n/AAAAAAAAAADp/+r/AAAAAAAAAADp/+v/AAAAAAAAAADp/+z/AAAAAAAAAADq/+b/AAAAAAAAAADq/+f/AAAAAAAAAADq/+j/AAAAAAAAAADq/+n/AAAAAAAAAADq/+r/AAAAAAAAAADq/+v/AAAAAAAAAADq/+z/AAAAAAAAAADr/+b/AAAAAAAAAADr/+f/AAAAAAAAAADr/+j/AAAAAAAAAADr/+n/AAAAAAAAAADr/+r/AAAAAAAAAADr/+v/AAAAAAAAAADr/+z/AAAAAAAAAADs/+b/AAAAAAAAAADs/+f/AAAAAAAAAADs/+j/AAAAAAAAAADs/+n/AAAAAAAAAADs/+r/AAAAAAAAAADs/+v/AAAAAAAAAADs/+z/AAAAAAAAAADt/+b/AAAAAAAAAADt/+f/AAAAAAAAAADt/+j/AAAAAAAAAADt/+n/AAAAAAAAAADt/+r/AAAAAAAAAADt/+v/AAAAAAAAAADt/+z/AAAAAAAAAADu/+b/AAAAAAAAAADu/+f/AAAAAAAAAADu/+j/AAAAAAAAAADu/+n/AAAAAAAAAADu/+r/AAAAAAAAAADu/+v/AAAAAAAAAADu/+z/AAAAAAAAAADv/+b/AAAAAAAAAADv/+f/AAAAAAAAAADv/+j/AAAAAAAAAADv/+n/AAAAAAAAAADv/+r/AAAAAAAAAADv/+v/AAAAAAAAAADv/+z/AAAAAAAAAADw/+b/AAAAAAAAAADw/+f/AAAAAAAAAADw/+j/AAAAAAAAAADw/+n/AAAAAAAAAADw/+r/AAAAAAAAAADw/+v/AAAAAAAAAADw/+z/AAAAAAAAAADx/+b/AAAAAAAAAADx/+f/AAAAAAAAAADx/+j/AAAAAAAAAADx/+n/AAAAAAAAAADx/+r/AAAAAAAAAADx/+v/AAAAAAAAAADx/+z/AAAAAAAAAADy/+b/AAAAAAAAAADy/+f/AAAAAAAAAADy/+j/AAAAAAAAAADy/+n/AAAAAAAAAADy/+r/AAAAAAAAAADy/+v/AAAAAAAAAADy/+z/AAAAAAAAAADz/+b/AAAAAAAAAADz/+f/AAAAAAAAAADz/+j/AAAAAAAAAADz/+n/AAAAAAAAAADz/+r/AAAAAAAAAADz/+v/AAAAAAAAAADz/+z/AAAAAAAAAAD0/+b/AAAAAAAAAAD0/+f/AAAAAAAAAAD0/+j/AAAAAAAAAAD0/+n/AAAAAAAAAAD0/+r/AAAAAAAAAAD0/+v/AAAAAAAAAAD0/+z/AAAAAAAAAAD1/+b/AAAAAAAAAAD1/+f/AAAAAAAAAAD1/+j/AAAAAAAAAAD1/+n/AAAAAAAAAAD1/+r/AAAAAAAAAAD1/+v/AAAAAAAAAAD1/+z/AAAAAAAAAAD2/+b/AAAAAAAAAAD2/+f/AAAAAAAAAAD2/+j/AAAAAAAAAAD2/+n/AAAAAAAAAAD2/+r/AAAAAAAAAAD2/+v/AAAAAAAAAAD2/+z/AAAAAAAAAAD3/+b/AAAAAAAAAAD3/+f/AAAAAAAAAAD3/+j/AAAAAAAAAAD3/+n/AAAAAAAAAAD3/+r/AAAAAAAAAAD3/+v/AAAAAAAAAAD3/+z/AAAAAAAAAAD4/+b/AAAAAAAAAAD4/+f/AAAAAAAAAAD4/+j/AAAAAAAAAAD4/+n/AAAAAAAAAAD4/+r/AAAAAAAAAAD4/+v/AAAAAAAAAAD4/+z/AAAAAAAAAAD5/+b/AAAAAAAAAAD5/+f/AAAAAAAAAAD5/+j/AAAAAAAAAAD5/+n/AAAAAAAAAAD5/+r/AAAAAAAAAAD5/+v/AAAAAAAAAAD5/+z/AAAAAAAAAAD6/+b/AAAAAAAAAAD6/+f/AAAAAAAAAAD6/+j/AAAAAAAAAAD6/+n/AAAAAAAAAAD6/+r/AAAAAAAAAAD6/+v/AAAAAAAAAAD6/+z/AAAAAAAAAAD7/+b/AAAAAAAAAAD7/+f/AAAAAAAAAAD7/+j/AAAAAAAAAAD7/+n/AAAAAAAAAAD7/+r/AAAAAAAAAAD7/+v/AAAAAAAAAAD7/+z/AAAAAAAAAAD8/+b/AAAAAAAAAAD8/+f/AAAAAAAAAAD8/+j/AAAAAAAAAAD8/+n/AAAAAAAAAAD8/+r/AAAAAAAAAAD8/+v/AAAAAAAAAAD8/+z/AAAAAAAAAAD9/+b/AAAAAAAAAAD9/+f/AAAAAAAAAAD9/+j/AAAAAAAAAAD9/+n/AAAAAAAAAAD9/+r/AAAAAAAAAAD9/+v/AAAAAAAAAAD9/+z/AAAAAAAAAAD+/+b/AAAAAAAAAAD+/+f/AAAAAAAAAAD+/+j/AAAAAAAAAAD+/+n/AAAAAAAAAAD+/+r/AAAAAAAAAAD+/+v/AAAAAAAAAAD+/+z/AAAAAAAAAAD//+b/AAAAAAAAAAD//+f/AAAAAAAAAAD//+j/AAAAAAAAAAD//+n/AAAAAAAAAAD//+r/AAAAAAAAAAD//+v/AAAAAAAAAAD//+z/AAAAAAAAAAAAAOb/AAAAAAAAAAAAAOf/AAAAAAAAAAAAAOj/AAAAAAAAAAAAAOn/AAAAAAAAAAAAAOr/AAAAAAAAAAAAAOv/AAAAAAAAAAAAAOz/AAAAAAAAAAABAOb/AAAAAAAAAAABAOf/AAAAAAAAAAABAOj/AAAAAAAAAAABAOn/AAAAAAAAAAABAOr/AAAAAAAAAAABAOv/AAAAAAAAAAABAOz/AAAAAAAAAAACAOb/AAAAAAAAAAACAOf/AAAAAAAAAAACAOj/AAAAAAAAAAACAOn/AAAAAAAAAAACAOr/AAAAAAAAAAACAOv/AAAAAAAAAAACAOz/AAAAAAAAAAADAOb/AAAAAAAAAAADAOf/AAAAAAAAAAADAOj/AAAAAAAAAAADAOn/AAAAAAAAAAADAOr/AAAAAAAAAAADAOv/AAAAAAAAAAADAOz/AAAAAAAAAAAEAOb/AAAAAAAAAAAEAOf/AAAAAAAAAAAEAOj/AAAAAAAAAAAEAOn/AAAAAAAAAAAEAOr/AAAAAAAAAAAEAOv/AAAAAAAAAAAEAOz/AAAAAAAAAAAFAOb/AAAAAAAAAAAFAOf/AAAAAAAAAAAFAOj/AAAAAAAAAAAFAOn/AAAAAAAAAAAFAOr/AAAAAAAAAAAFAOv/AAAAAAAAAAAFAOz/AAAAAAAAAAAGAOb/AAAAAAAAAAAGAOf/AAAAAAAAAAAGAOj/AAAAAAAAAAAGAOn/AAAAAAAAAAAGAOr/AAAAAAAAAAAGAOv/AAAAAAAAAAAGAOz/AAAAAAAAAAAHAOb/AAAAAAAAAAAHAOf/AAAAAAAAAAAHAOj/AAAAAAAAAAAHAOn/AAAAAAAAAAAHAOr/AAAAAAAAAAAHAOv/AAAAAAAAAAAHAOz/AAAAAAAAAAAIAOb/AAAAAAAAAAAIAOf/AAAAAAAAAAAIAOj/AAAAAAAAAAAIAOn/AAAAAAAAAAAIAOr/AAAAAAAAAAAIAOv/AAAAAAAAAAAIAOz/AAAAAAAAAAAJAOb/AAAAAAAAAAAJAOf/AAAAAAAAAAAJAOj/AAAAAAAAAAAJAOn/AAAAAAAAAAAJAOr/AAAAAAAAAAAJAOv/AAAAAAAAAAAJAOz/AAAAAAAAAAAKAOb/AAAAAAAAAAAKAOf/AAAAAAAAAAAKAOj/AAAAAAAAAAAKAOn/AAAAAAAAAAAKAOr/AAAAAAAAAAAKAOv/AAAAAAAAAAAKAOz/AAAAAAAAAAALAOb/AAAAAAAAAAALAOf/AAAAAAAAAAALAOj/AAAAAAAAAAALAOn/AAAAAAAAAAALAOr/AAAAAAAAAAALAOv/AAAAAAAAAAALAOz/AAAAAAAAAAAMAOb/AAAAAAAAAAAMAOf/AAAAAAAAAAAMAOj/AAAAAAAAAAAMAOn/AAAAAAAAAAAMAOr/AAAAAAAAAAAMAOv/AAAAAAAAAAAMAOz/AAAAAAAAAAANAOb/AAAAAAAAAAANAOf/AAAAAAAAAAANAOj/AAAAAAAAAAANAOn/AAAAAAAAAAANAOr/AAAAAAAAAAANAOv/AAAAAAAAAAANAOz/AAAAAAAAAAAOAOb/AAAAAAAAAAAOAOf/AAAAAAAAAAAOAOj/AAAAAAAAAAAOAOn/AAAAAAAAAAAOAOr/AAAAAAAAAAAOAOv/AAAAAAAAAAAOAOz/AAAAAAAAAAAPAOb/AAAAAAAAAAAPAOf/AAAAAAAAAAAPAOj/AAAAAAAAAAAPAOn/AAAAAAAAAAAPAOr/AAAAAAAAAAAPAOv/AAAAAAAAAAAPAOz/AAAAAAAAAAAQAOb/AAAAAAAAAAAQAOf/AAAAAAAAAAAQAOj/AAAAAAAAAAAQAOn/AAAAAAAAAAAQAOr/AAAAAAAAAAAQAOv/AAAAAAAAAAAQAOz/AAAAAAAAAAARAOb/AAAAAAAAAAARAOf/AAAAAAAAAAARAOj/AAAAAAAAAAARAOn/AAAAAAAAAAARAOr/AAAAAAAAAAARAOv/AAAAAAAAAAARAOz/AAAAAAAAAAASAOb/AAAAAAAAAAASAOf/AAAAAAAAAAASAOj/AAAAAAAAAAASAOn/AAAAAAAAAAASAOr/AAAAAAAAAAASAOv/AAAAAAAAAAASAOz/AAAAAAAAAAATAOb/AAAAAAAAAAATAOf/AAAAAAAAAAATAOj/AAAAAAAAAAATAOn/AAAAAAAAAAATAOr/AAAAAAAAAAATAOv/AAAAAAAAAAATAOz/AAAAAAAAAAAUAOb/AAAAAAAAAAAUAOf/AAAAAAAAAAAUAOj/AAAAAAAAAAAUAOn/AAAAAAAAAAAUAOr/AAAAAAAAAAAUAOv/AAAAAAAAAAAUAOz/AAAAAAAAAAAVAOb/AAAAAAAAAAAVAOf/AAAAAAAAAAAVAOj/AAAAAAAAAAAVAOn/AAAAAAAAAAAVAOr/AAAAAAAAAAAVAOv/AAAAAAAAAAAVAOz/AAAAAAAAAAAWAOb/AAAAAAAAAAAWAOf/AAAAAAAAAAAWAOj/AAAAAAAAAAAWAOn/AAAAAAAAAAAWAOr/AAAAAAAAAAAWAOv/AAAAAAAAAAAWAOz/AAAAAAAAAAAXAOb/AAAAAAAAAAAXAOf/AAAAAAAAAAAXAOj/AAAAAAAAAAAXAOn/AAAAAAAAAAAXAOr/AAAAAAAAAAAXAOv/AAAAAAAAAAAXAOz/AAAAAAAAAAAYAOb/AAAAAAAAAAAYAOf/AAAAAAAAAAAYAOj/AAAAAAAAAAAYAOn/AAAAAAAAAAAYAOr/AAAAAAAAAAAYAOv/AAAAAAAAAAAYAOz/AAAAAAAAAAAZAOb/AAAAAAAAAAAZAOf/AAAAAAAAAAAZAOj/AAAAAAAAAAAZAOn/AAAAAAAAAAAZAOr/AAAAAAAAAAAZAOv/AAAAAAAAAAAZAOz/AAAAAAAAAAAaAOb/AAAAAAAAAAAaAOf/AAAAAAAAAAAaAOj/AAAAAAAAAAAaAOn/AAAAAAAAAAAaAOr/AAAAAAAAAAAaAOv/AAAAAAAAAAAaAOz/AAAAAAAAAAAbAOb/AAAAAAAAAAAbAOf/AAAAAAAAAAAbAOj/AAAAAAAAAAAbAOn/AAAAAAAAAAAbAOr/AAAAAAAAAAAbAOv/AAAAAAAAAAAbAOz/AAAAAAAAAAAcAOb/AAAAAAAAAAAcAOf/AAAAAAAAAAAcAOj/AAAAAAAAAAAcAOn/AAAAAAAAAAAcAOr/AAAAAAAAAAAcAOv/AAAAAAAAAAAcAOz/AAAAAAAAAAAdAOb/AAAAAAAAAAAdAOf/AAAAAAAAAAAdAOj/AAAAAAAAAAAdAOn/AAAAAAAAAAAdAOr/AAAAAAAAAAAdAOv/AAAAAAAAAAAdAOz/AAAAAAAAAAAeAOb/AAAAAAAAAAAeAOf/AAAAAAAAAAAeAOj/AAAAAAAAAAAeAOn/AAAAAAAAAAAeAOr/AAAAAAAAAAAeAOv/AAAAAAAAAAAeAOz/AAAAAAAAAAAfAOb/AAAAAAAAAAAfAOf/AAAAAAAAAAAfAOj/AAAAAAAAAAAfAOn/AAAAAAAAAAAfAOr/AAAAAAAAAAAfAOv/AAAAAAAAAAAfAOz/AAAAAAAAAAAgAOb/AAAAAAAAAAAgAOf/AAAAAAAAAAAgAOj/AAAAAAAAAAAgAOn/AAAAAAAAAAAgAOr/AAAAAAAAAAAgAOv/AAAAAAAAAAAgAOz/AAAAAAAAAAAhAOb/AAAAAAAAAAAhAOf/AAAAAAAAAAAhAOj/AAAAAAAAAAAhAOn/AAAAAAAAAAAhAOr/AAAAAAAAAAAhAOv/AAAAAAAAAAAhAOz/AAAAAAAAAAAiAOb/AAAAAAAAAAAiAOf/AAAAAAAAAAAiAOj/AAAAAAAAAAAiAOn/AAAAAAAAAAAiAOr/AAAAAAAAAAAiAOv/AAAAAAAAAAAiAOz/AAAAAAAAAAAjAOb/AAAAAAAAAAAjAOf/AAAAAAAAAAAjAOj/AAAAAAAAAAAjAOn/AAAAAAAAAAAjAOr/AAAAAAAAAAAjAOv/AAAAAAAAAAAjAOz/AAAAAAAAAAAkAOb/AAAAAAAAAAAkAOf/AAAAAAAAAAAkAOj/AAAAAAAAAAAkAOn/AAAAAAAAAAAkAOr/AAAAAAAAAAAkAOv/AAAAAAAAAAAkAOz/AAAAAAAAAAAlAOb/AAAAAAAAAAAlAOf/AAAAAAAAAAAlAOj/AAAAAAAAAAAlAOn/AAAAAAAAAAAlAOr/AAAAAAAAAAAlAOv/AAAAAAAAAAAlAOz/AAAAAAAAAAAmAOb/AAAAAAAAAAAmAOf/AAAAAAAAAAAmAOj/AAAAAAAAAAAmAOn/AAAAAAAAAAAmAOr/AAAAAAAAAAAmAOv/AAAAAAAAAAAmAOz/AAAAAAAAAAAnAOb/AAAAAAAAAAAnAOf/AAAAAAAAAAAnAOj/AAAAAAAAAAAnAOn/AAAAAAAAAAAnAOr/AAAAAAAAAAAnAOv/AAAAAAAAAAAnAOz/AAAAAAAAAAAoAOb/AAAAAAAAAAAoAOf/AAAAAAAAAAAoAOj/AAAAAAAAAAAoAOn/AAAAAAAAAAAoAOr/AAAAAAAAAAAoAOv/AAAAAAAAAAAoAOz/AAAAAAAAAAApAOb/AAAAAAAAAAApAOf/AAAAAAAAAAApAOj/AAAAAAAAAAApAOn/AAAAAAAAAAApAOr/AAAAAAAAAAApAOv/AAAAAAAAAAApAOz/AAAAAAAAAAAqAOb/AAAAAAAAAAAqAOf/AAAAAAAAAAAqAOj/AAAAAAAAAAAqAOn/AAAAAAAAAAAqAOr/AAAAAAAAAAAqAOv/AAAAAAAAAAAqAOz/AAAAAAAAAAArAOb/AAAAAAAAAAArAOf/AAAAAAAAAAArAOj/AAAAAAAAAAArAOn/AAAAAAAAAAArAOr/AAAAAAAAAAArAOv/AAAAAAAAAAArAOz/AAAAAAAAAAAsAOb/AAAAAAAAAAAsAOf/AAAAAAAAAAAsAOj/AAAAAAAAAAAsAOn/AAAAAAAAAAAsAOr/AAAAAAAAAAAsAOv/AAAAAAAAAAAsAOz/AAAAAAAAAAAtAOb/AAAAAAAAAAAtAOf/AAAAAAAAAAAtAOj/AAAAAAAAAAAtAOn/AAAAAAAAAAAtAOr/AAAAAAAAAAAtAOv/AAAAAAAAAAAtAOz/AAAAAAAAAAAuAOb/AAAAAAAAAAAuAOf/AAAAAAAAAAAuAOj/AAAAAAAAAAAuAOn/AAAAAAAAAAAuAOr/AAAAAAAAAAAuAOv/AAAAAAAAAAAuAOz/AAAAAAAAAAAvAOb/AAAAAAAAAAAvAOf/AAAAAAAAAAAvAOj/AAAAAAAAAAAvAOn/AAAAAAAAAAAvAOr/AAAAAAAAAAAvAOv/AAAAAAAAAAAvAOz/AAAAAAAAAAAwAOb/AAAAAAAAAAAwAOf/AAAAAAAAAAAwAOj/AAAAAAAAAAAwAOn/AAAAAAAAAAAwAOr/AAAAAAAAAAAwAOv/AAAAAAAAAAAwAOz/AAAAAAAAAAAxAOb/AAAAAAAAAAAxAOf/AAAAAAAAAAAxAOj/AAAAAAAAAAAxAOn/AAAAAAAAAAAxAOr/AAAAAAAAAAAxAOv/AAAAAAAAAAAxAOz/AAAAAAAAAAAyAOb/AAAAAAAAAAAyAOf/AAAAAAAAAAAyAOj/AAAAAAAAAAAyAOn/AAAAAAAAAAAyAOr/AAAAAAAAAAAyAOv/AAAAAAAAAAAyAOz/AAAAAAAAAAAzAOb/AAAAAAAAAAAzAOf/AAAAAAAAAAAzAOj/AAAAAAAAAAAzAOn/AAAAAAAAAAAzAOr/AAAAAAAAAAAzAOv/AAAAAAAAAAAzAOz/AAAAAAAAAAA0AOb/AAAAAAAAAAA0AOf/AAAAAAAAAAA0AOj/AAAAAAAAAAA0AOn/AAAAAAAAAAA0AOr/AAAAAAAAAAA0AOv/AAAAAAAAAAA0AOz/AAAAAAAAAAA1AOb/AAAAAAAAAAA1AOf/AAAAAAAAAAA1AOj/AAAAAAAAAAA1AOn/AAAAAAAAAAA1AOr/AAAAAAAAAAA1AOv/AAAAAAAAAAA1AOz/AAAAAAAAAAA2AOb/AAAAAAAAAAA2AOf/AAAAAAAAAAA2AOj/AAAAAAAAAAA2AOn/AAAAAAAAAAA2AOr/AAAAAAAAAAA2AOv/AAAAAAAAAAA2AOz/AAAAAAAAAAA3AOb/AAAAAAAAAAA3AOf/AAAAAAAAAAA3AOj/AAAAAAAAAAA3AOn/AAAAAAAAAAA3AOr/AAAAAAAAAAA3AOv/AAAAAAAAAAA3AOz/AAAAAAAAAAA4AOb/AAAAAAAAAAA4AOf/AAAAAAAAAAA4AOj/AAAAAAAAAAA4AOn/AAAAAAAAAAA4AOr/AAAAAAAAAAA4AOv/AAAAAAAAAAA4AOz/AAAAAAAAAAA5AOb/AAAAAAAAAAA5AOf/AAAAAAAAAAA5AOj/AAAAAAAAAAA5AOn/AAAAAAAAAAA5AOr/AAAAAAAAAAA5AOv/AAAAAAAAAAA5AOz/AAAAAAAAAAA6AOb/AAAAAAAAAAA6AOf/AAAAAAAAAAA6AOj/AAAAAAAAAAA6AOn/AAAAAAAAAAA6AOr/AAAAAAAAAAA6AOv/AAAAAAAAAAA6AOz/AAAAAAAAAAA7AOb/AAAAAAAAAAA7AOf/AAAAAAAAAAA7AOj/AAAAAAAAAAA7AOn/AAAAAAAAAAA7AOr/AAAAAAAAAAA7AOv/AAAAAAAAAAA7AOz/AAAAAAAAAAA8AOb/AAAAAAAAAAA8AOf/AAAAAAAAAAA8AOj/AAAAAAAAAAA8AOn/AAAAAAAAAAA8AOr/AAAAAAAAAAA8AOv/AAAAAAAAAAA8AOz/AAAAAAAAAAA9AOb/AAAAAAAAAAA9AOf/AAAAAAAAAAA9AOj/AAAAAAAAAAA9AOn/AAAAAAAAAAA9AOr/AAAAAAAAAAA9AOv/AAAAAAAAAAA9AOz/AAAAAAAAAAA+AOb/AAAAAAAAAAA+AOf/AAAAAAAAAAA+AOj/AAAAAAAAAAA+AOn/AAAAAAAAAAA+AOr/AAAAAAAAAAA+AOv/AAAAAAAAAAA+AOz/AAAAAAAAAAA/AOb/AAAAAAAAAAA/AOf/AAAAAAAAAAA/AOj/AAAAAAAAAAA/AOn/AAAAAAAAAAA/AOr/AAAAAAAAAAA/AOv/AAAAAAAAAAA/AOz/AAAAAAAAAABAAOb/AAAAAAAAAABAAOf/AAAAAAAAAABAAOj/AAAAAAAAAABAAOn/AAAAAAAAAABAAOr/AAAAAAAAAABAAOv/AAAAAAAAAABAAOz/AAAAAAAAAABBAOb/AAAAAAAAAABBAOf/AAAAAAAAAABBAOj/AAAAAAAAAABBAOn/AAAAAAAAAABBAOr/AAAAAAAAAABBAOv/AAAAAAAAAABBAOz/AAAAAAAAAABCAOb/AAAAAAAAAABCAOf/AAAAAAAAAABCAOj/AAAAAAAAAABCAOn/AAAAAAAAAABCAOr/AAAAAAAAAABCAOv/AAAAAAAAAABCAOz/AAAAAAAAAABDAOb/AAAAAAAAAABDAOf/AAAAAAAAAABDAOj/AAAAAAAAAABDAOn/AAAAAAAAAABDAOr/AAAAAAAAAABDAOv/AAAAAAAAAABDAOz/AAAAAAAAAABEAOb/AAAAAAAAAABEAOf/AAAAAAAAAABEAOj/AAAAAAAAAABEAOn/AAAAAAAAAABEAOr/AAAAAAAAAABEAOv/AAAAAAAAAABEAOz/AAAAAAAAAABFAOb/AAAAAAAAAABFAOf/AAAAAAAAAABFAOj/AAAAAAAAAABFAOn/AAAAAAAAAABFAOr/AAAAAAAAAABFAOv/AAAAAAAAAABFAOz/AAAAAAAAAABGAOb/AAAAAAAAAABGAOf/AAAAAAAAAABGAOj/AAAAAAAAAABGAOn/AAAAAAAAAABGAOr/AAAAAAAAAABGAOv/AAAAAAAAAABGAOz/AAAAAAAAAABHAOv/AAAAAAAAAABHAOz/AAAAAAAAAABHAOb/AAAAAAAAAABHAOf/AAAAAAAAAABHAOj/AAAAAAAAAABHAOn/AAAAAAAAAABHAOr/AAAAAAAAAAA=")
+tile_set = SubResource("TileSet_mh3mx")
+
+[node name="Decorations" type="TileMapLayer" parent="MainLevel" unique_id=1013745132]
+collision_enabled = false
+navigation_enabled = false
+tile_map_data = PackedByteArray("AAANAP7/AAAJAAIAAAANAP//AAAJAAMAAAAOAP3/AAAKAAEAAAAOAP7/AAAKAAIAAAAOAP//AAAKAAMAAAAPAP7/AAALAAIAAAAPAP//AAALAAMAAAD9//7/AAAJAAIAAAD9////AAAJAAMAAAD+//3/AAAKAAEAAAD+//7/AAAKAAIAAAD+////AAAKAAMAAAD///7/AAALAAIAAAD/////AAALAAMAAAAEAP//AAANAAEAAAAIAP//AAANAAEAAAAUAPz/AAANAAEAAAAVAPz/AAANAAEAAAARAPr/AAANAAMAAADx//j/AAANAAMAAAD3/wEAAAAMAAEAAAD2//T/AQAAAAAAAAD2//X/AQAAAAEAAAD2//b/AQAAAAIAAAD3//T/AQABAAAAAAD3//X/AQABAAEAAAD3//b/AQABAAIAAAD4//T/AQACAAAAAAD4//X/AQACAAEAAAD4//b/AQACAAIAAAAFAPX/AQAAAAMAAAAFAPb/AQAAAAQAAAAGAPX/AQABAAMAAAAGAPb/AQABAAQAAAAHAPX/AQACAAMAAAAHAPb/AQACAAQAAAAAAPX/AQADAAAAAAAAAPb/AQADAAEAAAABAPX/AQAEAAAAAAABAPb/AQAEAAEAAAALAPX/AQADAAIAAAALAPb/AQADAAMAAAAMAPX/AQAEAAIAAAAMAPb/AQAEAAMAAADy//f/AQADAAAAAADy//j/AQADAAEAAAD///f/AQADAAAAAAD///j/AQADAAEAAAAZAAEAAAAOAAEAAAAZAAIAAAAOAAIAAAAZAAMAAAAOAAMAAAAZAAQAAAAQAAEAAAARAAEAAAAQAAEAAAAUAAEAAAAQAAEAAAAGAAIAAAAQAAEAAAAHAAIAAAARAAEAAAD3/wMAAAAOAAEAAAD3/wQAAAAQAAMAAAD3//r/AAAOAAIAAAD3//v/AAAQAAMAAAD6//r/AAAPAAIAAAD6//v/AAARAAMAAAADAPr/AAAPAAIAAAADAPv/AAARAAMAAADt/wAAAAAMAAIAAADt/wEAAAAMAAMAAAD4//v/AAAMAAIAAAD4//z/AAAMAAMAAADr//v/AAAMAAIAAADr//z/AAAMAAMAAADn//7/AAANAAIAAADn/wEAAAANAAIAAADo/wEAAAANAAIAAADp/wEAAAANAAIAAAAXAP//AAANAAIAAAAZAP//AAANAAIAAAAYAP//AAANAAIAAAD1/wEAAAANAAIAAAAUAP//AAAMAAEAAADv/wEAAAAMAAEAAAABAP7/AAAJAAIAAAABAP//AAAJAAMAAAACAP3/AAAKAAEAAAACAP7/AAAKAAIAAAACAP//AAAKAAMAAAADAP7/AAALAAIAAAADAP//AAALAAMAAADy/wAAAAAMAAIAAADy/wEAAAAMAAMAAAASAP7/AAAMAAIAAAASAP//AAAMAAMAAAD2//z/AAANAAMAAAD7//z/AAANAAMAAAAHAP3/AAAQAAIAAAADAP3/AAAQAAIAAAAAAP3/AAARAAIAAAD6//7/AAARAAIAAAD3//7/AAARAAIAAADu//z/AAARAAIAAADx//r/AAARAAIAAAALAPr/AAAOAAEAAAALAPv/AAAOAAIAAAALAPz/AAAOAAMAAAAFAPr/AAAPAAEAAAAFAPv/AAAPAAIAAADz//b/AAACAAMAAAD6//b/AAACAAIAAAACAPb/AAACAAIAAAAKAPb/AAAJAAQAAAAIAPb/AAACAAMAAAD1//b/AAACAAIAAAA=")
+tile_set = SubResource("TileSet_137d1")
+
+[node name="CharacterBody2D" parent="." unique_id=291437215 instance=ExtResource("2_7yn8b")]
+position = Vector2(-30, -11)
+
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=199392522]
+position = Vector2(-35, -13)
+
+[node name="KillZone" type="Area2D" parent="." unique_id=1362739158 node_paths=PackedStringArray("spawn_point")]
+position = Vector2(0, 22)
+collision_layer = 0
+script = ExtResource("4_qumfl")
+spawn_point = NodePath("../SpawnPoint")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillZone" unique_id=208155913]
+position = Vector2(112.5, 112)
+shape = SubResource("RectangleShape2D_ty7mm")
+debug_color = Color(0.91954654, 0.27070573, 0.21974039, 0.41960785)
+
+[node name="GroundSpawnPoints" type="Node2D" parent="." unique_id=1203800096]
+position = Vector2(-43, -7)
+
+[node name="Ground1" type="Marker2D" parent="GroundSpawnPoints" unique_id=1660813700]
+position = Vector2(-71, -54)
+
+[node name="Ground2" type="Marker2D" parent="GroundSpawnPoints" unique_id=123606920]
+position = Vector2(117, -70)
+
+[node name="Ground3" type="Marker2D" parent="GroundSpawnPoints" unique_id=341187053]
+position = Vector2(314, -5)
+
+[node name="Ground4" type="Marker2D" parent="GroundSpawnPoints" unique_id=2038107819]
+position = Vector2(-240, 25)
+
+[node name="AirSpawnPoints" type="Node2D" parent="." unique_id=1580955429]
+position = Vector2(21, -8)
+
+[node name="Air01" type="Marker2D" parent="AirSpawnPoints" unique_id=1553648385]
+position = Vector2(-136, -160)
+
+[node name="Air02" type="Marker2D" parent="AirSpawnPoints" unique_id=1946811713]
+position = Vector2(108, -158)
+
+[node name="CoinSpawnPoints" type="Node2D" parent="." unique_id=629128062]
+position = Vector2(-28, -194)
+
+[node name="Coin1" type="Marker2D" parent="CoinSpawnPoints" unique_id=1907775572]
+position = Vector2(56, 182)
+
+[node name="Coin2" type="Marker2D" parent="CoinSpawnPoints" unique_id=1299968120]
+position = Vector2(-175, 216)
+
+[node name="Coin3" type="Marker2D" parent="CoinSpawnPoints" unique_id=406738923]
+position = Vector2(76, 120)
+
+[node name="Coin4" type="Marker2D" parent="CoinSpawnPoints" unique_id=511503841]
+position = Vector2(-95, 133)
+
+[node name="Coin5" type="Marker2D" parent="CoinSpawnPoints" unique_id=1788514367]
+position = Vector2(350, 132)
+
+[node name="Coin6" type="Marker2D" parent="CoinSpawnPoints" unique_id=394494743]
+position = Vector2(297, 103)
+
+[node name="Coin7" type="Marker2D" parent="CoinSpawnPoints" unique_id=729461588]
+position = Vector2(-262, 105)
+
+[node name="Coin8" type="Marker2D" parent="CoinSpawnPoints" unique_id=311594578]
+position = Vector2(-135, 35)
+
+[node name="HeartSpawn" type="Marker2D" parent="." unique_id=1865384982]
+position = Vector2(-384, -25)
+
+[node name="ActiveEnemies" type="Node2D" parent="." unique_id=821523275]
+
+[node name="ActiveItems" type="Node2D" parent="." unique_id=64479277]
+
+[node name="WaveManager" type="Node" parent="." unique_id=593500637 node_paths=PackedStringArray("player", "ground_spawn_points", "air_spawn_points", "coin_spawn_points", "heart_spawn", "active_enemies", "active_items")]
+script = ExtResource("7_5t7yc")
+player = NodePath("../CharacterBody2D")
+ground_spawn_points = NodePath("../GroundSpawnPoints")
+air_spawn_points = NodePath("../AirSpawnPoints")
+coin_spawn_points = NodePath("../CoinSpawnPoints")
+heart_spawn = NodePath("../HeartSpawn")
+active_enemies = NodePath("../ActiveEnemies")
+active_items = NodePath("../ActiveItems")
+green_slime_scene = ExtResource("wm_GreenSlime")
+pink_slime_scene = ExtResource("wm_PinkSlime")
+bee_scene = ExtResource("wm_Bee")
+coin_scene = ExtResource("wm_Coin")
+heart_scene = ExtResource("wm_Heart")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1207980961 node_paths=PackedStringArray("player", "wave_manager")]
+script = ExtResource("mdk_HUD")
+player = NodePath("../CharacterBody2D")
+wave_manager = NodePath("../WaveManager")
+
+[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=629796049]
+script = ExtResource("mdk_Pause")

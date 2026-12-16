@@ -1,0 +1,7 @@
+Archivos de código/configuración revisados: 33.
+Rutas de recursos e identificadores internos: sin referencias faltantes detectadas.
+Map: 4 terrestres, 2 aéreos, 8 de monedas; 5 escenas y 7 referencias conectadas.
+Datos de los 3 TileMapLayer: idénticos al ZIP original.
+Imágenes originales verificadas byte a byte: 1230.
+Regiones y nombres de las animaciones de las 6 escenas de objetos: preservados.
+Prueba de ejecución: NO REALIZADA (Godot no instalado).
